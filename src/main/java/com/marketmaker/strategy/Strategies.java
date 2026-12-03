@@ -1,0 +1,65 @@
+package com.marketmaker.strategy;
+import java.util.Set;
+public final class Strategies {
+  public static final Set<String> NAMES =
+      Set.of("FIXED", "INVENTORY", "VOLATILITY", "AVELLANEDA", "ADAPTIVE");
+  private Strategies() {}
+  /** Integer-tick approximation to A-S with gamma=.05, k=.5 and normalized remaining horizon. */
+  public static MarketMakingStrategy create(String name, boolean defenseEnabled) {
+    return create(name, StrategyOptions.defaults(defenseEnabled));
+  }
+  public static MarketMakingStrategy create(String name, StrategyOptions options) {
+    return create(name, options, StrategyParameters.defaults());
+  }
+  public static MarketMakingStrategy create(
+      String name, StrategyOptions options, StrategyParameters parameters) {
+    java.util.Objects.requireNonNull(options);
+    java.util.Objects.requireNonNull(parameters);
+    if (!NAMES.contains(name))
+      throw new IllegalArgumentException("unknown strategy: " + name);
+    return (m, inventory, remaining) -> {
+      double sigma = Math.max(0.5, m.volatility()), center = m.mid(), half = parameters.fixedHalfSpread();
+      long qty = parameters.baseSize();
+      switch (name) {
+        case "INVENTORY" -> {
+          if (options.inventorySkew())
+            center -= (inventory - 50) * 0.12;
+        }
+        case "VOLATILITY" -> {
+          if (options.volatilitySpread())
+            half = Math.max(parameters.fixedHalfSpread(), 1.5 * sigma);
+        }
+        case "AVELLANEDA", "ADAPTIVE" -> {
+          double horizon = Math.max(.05, Math.min(1, remaining / 1000.0)), variance = sigma * sigma;
+          if (options.inventorySkew())
+            center -= (inventory - 50) * parameters.riskAversion() * variance * horizon;
+          half = .5
+              * ((options.volatilitySpread() ? parameters.riskAversion() * variance * horizon : 0)
+                  + 2 / parameters.riskAversion()
+                      * Math.log1p(parameters.riskAversion() / parameters.arrivalDecay()));
+          if (name.equals("ADAPTIVE")) {
+            if (options.toxicityDefense())
+              center += m.microprice() - m.mid();
+            if (options.toxicityDefense()) {
+              half += m.toxicity() * 12 + Math.abs(m.imbalance()) * 3;
+              qty = Math.max(1, Math.round(parameters.baseSize() * (1 - .8 * m.toxicity())));
+            }
+            if (options.trendAdjustment())
+              center += Math.max(-8, Math.min(8, m.trend())) * .4;
+          }
+        }
+        default -> {
+        }
+      }
+      half = Math.min(100, Math.max(1, half));
+      center = Math.max(half + 1, Math.min(m.mid() + 100, Math.max(m.mid() - 100, center)));
+      long bid = Math.max(1, Math.round(center - half)), ask = Math.max(bid + 1, Math.round(center + half));
+      // Passive-only at the observed touch. Stale arrivals are checked independently by the exchange.
+      if (m.bestAsk() > 0)
+        bid = Math.min(bid, m.bestAsk() - 1);
+      if (m.bestBid() > 0)
+        ask = Math.max(ask, m.bestBid() + 1);
+      return new Quote(Math.max(1, bid), Math.max(bid + 1, ask), qty);
+    };
+  }
+}
