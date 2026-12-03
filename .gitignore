@@ -6,3 +6,5 @@ dashboard/.next/
 *.log
 .env*
 !.env.example
+.jqwik-database
+*.tsbuildinfo

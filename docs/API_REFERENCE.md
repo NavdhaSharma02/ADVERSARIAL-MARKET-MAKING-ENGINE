@@ -10,6 +10,7 @@ Local synthetic simulation only. Default bind127.0.0.1:8080; Next proxies /api t
 | POST /api/run | SimulationConfig JSON | started DashboardState |
 | POST /api/control | `{ "action": "pause" }` | state; actions pause/resume/stop/reset/replay |
 | POST /api/compare | SimulationConfig | five strategies under identical config; results summaries |
+| GET /api/benchmarks | none | saved benchmark JSON or404; reference host metrics, not live latency |
 | GET /api/export | none | attachment JSON current publication |
 
 Config example: `configs/sample.json`. Seed, duration in steps, strategy, regime, latencySteps, feeBps, volatility, liquidity and defenseEnabled are explicit. Dashboard maximum20,000 steps; comparison10,000. Constructor validation rejects invalid financial/model inputs. Invalid actions return400; bounded stream/comparison capacity returns429. Malformed JSON returns400 through Spring. No permissive cross-origin policy is enabled; use Next proxy.
@@ -18,4 +19,6 @@ DashboardState contains status, config, snapshot, history, summary and error. A 
 
 SimulationService owns an event-loop executor. Control commands serialize on the same owner. AtomicReference publishes immutable state. Stream consumers run separately in at most16 virtual I/O threads, use latest state without a growing queue, and skip intermediate updates if slow. Streaming is observational, not an audit-log transport. The API's wall-clock pacing does not enter the simulator's random stream. A paused run makes no virtual-time progress. Replay starts the same seed/config from the beginning.
 
-Stop currently halts progress and retains an inspectable simulated state; reset discards the local simulation. These are not live exchange cancellation guarantees. CLI completes all queued simulator actions according to core shutdown semantics; see CORE_DESIGN.md.
+Stop cancels accepted own orders, clears intentions, releases reservations and retains an inspectable terminal state; reset discards the local simulation. Neither is a live exchange cancellation protocol. CLI completes all queued simulator actions according to core shutdown semantics; see CORE_DESIGN.md.
+
+Optional run/comparison fields: opponentWeights (enum-name weights; empty means regime schedule), opponentQuantityMultiplier, riskAversion, arrivalDecay, baseSize and fixedHalfSpread. Validated core constructors reject nonfinite/out-of-range values. The stable nine-field config and exact submitted runOptions are exported separately. diagnostics contains public toxicity evidence and recent matured offline markouts. API history is sampled to about300/capped400; it removes repetitive depth and duplicate recent event/trade arrays. Current snapshot retains live depth. Unknown JSON fields and fractional values for integer fields reject rather than silently coerce. Next compression is disabled for incremental SSE startup; see the two-second gzip regression.

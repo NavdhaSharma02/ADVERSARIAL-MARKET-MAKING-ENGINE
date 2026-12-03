@@ -1,10 +1,12 @@
 package com.marketmaker.execution;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.marketmaker.accounting.Ledger;
 import com.marketmaker.domain.*;
 import com.marketmaker.risk.RiskManager;
 import org.junit.jupiter.api.Test;
+
 class FillProcessorTest {
   @Test
   void duplicatedExecutionReleasesReservationOnlyOnce() {
@@ -19,17 +21,20 @@ class FillProcessorTest {
     assertEquals(2, ledger.inventory());
     assertEquals(799, ledger.cash());
     ledger.verify(100);
-    assertThrows(IllegalArgumentException.class,
+    assertThrows(
+        IllegalArgumentException.class,
         () -> p.apply(new Execution("fill", 1, "m", "x", "MM", "X", Side.SELL, 101, 2)));
     assertEquals(799, ledger.cash());
   }
+
   @Test
   void invalidFillFailsBeforeAccountingMutation() {
     var ledger = new Ledger(1000, 0, 100);
     var risk = new RiskManager(RiskManager.Limits.defaults(), 0, ledger.initialEquity());
     risk.reserve(Order.limit("m", "MM", Side.BUY, 100, 2, 100), ledger, 100, 0, 0);
     var p = new FillProcessor("MM", ledger, risk, 0);
-    assertThrows(IllegalStateException.class,
+    assertThrows(
+        IllegalStateException.class,
         () -> p.apply(new Execution("f", 1, "m", "x", "MM", "X", Side.SELL, 101, 1)));
     assertEquals(1000, ledger.cash());
     assertEquals(200, risk.reservedCash());

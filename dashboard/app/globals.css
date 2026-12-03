@@ -190,7 +190,8 @@ td.numeric {
   font:
     9px Consolas,
     monospace;
-  opacity: 0.5;
+  opacity: 1;
+  color: var(--muted);
 }
 .sidebar-bottom {
   margin-top: auto;
@@ -236,7 +237,7 @@ td.numeric {
 }
 .breadcrumb span {
   margin: 0 13px;
-  color: #4d5561;
+  color: #9aa6b6;
 }
 .breadcrumb strong {
   color: #cbd1da;
@@ -277,7 +278,7 @@ main {
   color: #999faa;
 }
 .eyebrow span {
-  color: #5c646f;
+  color: #9aa6b6;
   margin-left: 6px;
 }
 h1 {
@@ -400,7 +401,7 @@ h1 {
 }
 .stat small {
   display: block;
-  color: #727d8d;
+  color: #9aa6b6;
   font-size: 9px;
   margin-top: 6px;
 }
@@ -475,7 +476,7 @@ h1 {
 }
 .observations {
   margin-left: auto;
-  color: #65717f;
+  color: #9aa6b6;
 }
 .metric-list {
   padding: 5px 20px;
@@ -671,7 +672,7 @@ input[type="checkbox"] {
 .checkbox small {
   display: block;
   font-size: 10px;
-  color: #758295;
+  color: #9aa6b6;
   margin-top: 3px;
 }
 .form-footer {
@@ -691,7 +692,7 @@ input[type="checkbox"] {
   font:
     52px/1 Consolas,
     monospace;
-  color: #665335;
+  color: #9aa6b6;
   letter-spacing: -4px;
 }
 .protocol h3 {
@@ -783,7 +784,7 @@ footer > span:last-child {
   font:
     8px Consolas,
     monospace;
-  color: #677382;
+  color: #9aa6b6;
   letter-spacing: 0.5px;
 }
 .skip-link {

@@ -1,44 +1,48 @@
-# Assessment requirements and traceability
+# Assessment traceability — final local delivery
 
-Primary source: **Yubi Engineering Campus Challenge: Guidelines & Protocol**, supplied four-page PDF, read in full on 2026-12-04. The PDF is not redistributed without permission. This matrix separates assessment mandates from the much more detailed project brief. Status is initially PENDING and must be replaced with observed evidence.
+Primary source: supplied **Yubi Engineering Campus Challenge: Guidelines & Protocol**, four pages. Read completely before implementation and re-read during final audit on2026-12-04. PDF is not redistributed. PASS means implemented and exercised in the stated local scope, not official tournament acceptance. No real-market profitability or formal verification is implied.
 
-## Assessment matrix
+## Exact assessment mandates
 
-| Exact requirement (short quotation) / page | Interpretation and implementation | Source / tests / verification | Status / limitations |
+| Exact requirement / page | Interpretation and actual implementation | Sources / automated evidence / command | Status and remaining limitations |
 |---|---|---|---|
-| “Adversarial Market-Making Agent” (1) | Java quoting strategies resilient to adverse selection; compare net performance honestly | strategy/, simulation/; scenario suite; `make benchmark` | PENDING; profitability not guaranteed |
-| “real-time leaderboard” / live final (1) | Design replaceable adapter; no official wire protocol supplied | adapter/; docs/TOURNAMENT_INTEGRATION.md | BLOCKED: tournament API, rules, dataset, credentials absent |
-| “Sunday, 5:00 PM IST” (1–2) | Freeze exact coordinator-approved SHA before cutoff | SUBMISSION.md; git log | BLOCKED: calendar date unspecified; confirm with coordinator; no push authorized |
-| Candidate, roll, problem identifier, repository URL, frozen SHA (1–2) | Aayush Dwivedi, 24BCT0058, VIT Vellore; Problem 3 | SUBMISSION.md | PENDING; repository accessibility and frozen SHA need final user review |
-| Root README.md, SUBMISSION.md, Dockerfile, src/, tests/ (2) | Preserve schema with meaningful executable tests | root structure; `make test` | PENDING |
-| “within 3 minutes” (2) | Build + sample evaluation + invariant check; separately measure cold and warm caches | Makefile; results/build-timings.json; `make run` | PENDING; downloads included in cold measurement |
-| “Strict Dependency Pinning” (2) | Maven wrapper, exact versions, npm lockfile, container digests | pom.xml; .mvn/; dashboard/package-lock.json; Dockerfile | PENDING |
-| “Empirical Proof via Invariant Verification” (2) | Unit/property/system tests with ledger, risk, matching assertions | src/test/; tests/; `make test` | PENDING |
-| “Dynamic & Adversarial Generalization” (2) | General equations and independent seeds, stress and opposing agents | scenarios; benchmark raw outputs | PENDING |
-| “Codebase Freeze post-5:00 PM IST” (2) | Never push frozen submission after deadline | deployment and submission instructions | PENDING: no deadline date or frozen branch supplied |
-| “800 words max” (3) | Exact eight sections + required header | SUBMISSION.md; scripts/check_submission.py | PENDING |
-| Sections 1–5: problem, use case, UI, architecture, invariants (3) | Explain actual implementation and limitations | SUBMISSION.md + linked detailed docs | PENDING |
-| Section 6: quantitative results + environment assumptions (3) | Actual financial/system results and reproducible commands | results/; docs/BENCHMARKS.md | PENDING |
-| Section 7: trade-offs and 10× bottlenecks (3) | Measure 1×/10×; distinguish measured limits from proposals | benchmarks/; docs/SCALABILITY.md | PENDING |
-| Section 8: AI tools and genuine flawed logic diagnosis (3) | Contemporaneous truthful audit; regression tests for real issues | docs/AI_ASSISTANCE_LOG.md | PENDING; no error story fabricated |
-| Correctness 35%, rigor 25%, performance 20%, defense 20% (4) | Prioritize invariants and evidence; prepare student explanations | docs/INVARIANTS.md; TECHNICAL_DEFENSE.md | PENDING |
+| “Adversarial Market-Making Agent” (1) | Five Java quoting policies, finite FIFO simulator, public-flow defense and opposing agents | strategy/, simulation/, adversarial/;279 scenario rows; `make benchmark` | PASS local; mean adaptive net+45.78, but all mean excess vs buy-and-hold negative; real/tournament profitability unverified |
+| Tournament “real-time leaderboard” and live final (1) | ExchangeAdapter and local MatchingEngine; official adapter checklist | adapter/; TOURNAMENT_INTEGRATION | BLOCKED: no official protocol, sandbox, instrument/rate/fee rules or dataset |
+| “Sunday, 5:00 PM IST” (1–2) | Freeze exact coordinator-approved commit before cutoff | SUBMISSION; DEPLOYMENT; git log | BLOCKED: Sunday has no calendar date; coordinator confirmation required; no push performed |
+| Candidate/roll/problem/repository/frozen SHA (1–2) | Aayush Dwivedi, VIT Vellore,24BCT0058, Problem3, configured origin URL | SUBMISSION; automated header check | PARTIAL: local commit ready; confirm repository reviewer access and send final frozen SHA separately |
+| Root README.md/SUBMISSION.md/Dockerfile/src/tests (2) | Required roots plus Maven, dashboard, configs/results/docs and executable system tests | root tree;43 Java methods+690 generated cases; root HTTP/replay/scenario scripts | PASS |
+| “within 3 minutes” (2) | `make run` builds/tests, evaluates sample, verifies deterministic replay and saves JSON | Makefile; build-timings.json; cold/warm logs | PASS measured77.83s cold/16.77s warm; preinstalled Java21/make/network; installation/image downloads excluded explicitly |
+| “Strict Dependency Pinning” (2) | Exact Maven parent/plugins/libraries, SHA256 wrapper, exact npm lock/runtime and digest-pinned container bases | pom/.mvn; package-lock; Dockerfiles; actual Compose build/start | PASS observed Linux/container builds; OS/network availability still prerequisite |
+| “Empirical Proof via Invariant Verification” (2) | Book/ledger/reservation checks each step; oracle/property/API/system/adversarial tests | INVARIANTS; TESTING; verification.json; `make test` | PASS empirical; not formal proof or remote-exchange recovery proof |
+| “Dynamic & Adversarial Generalization” (2) | Mathematical public-only strategies, disjoint seeds, individual/mixed adversaries, cost/latency/stress/ablation evaluation | Strategies; PublicMarket; OpponentModel; calibration/benchmark/stress JSON | PASS local unseen-seed evidence; not a calibrated real-market simulator |
+| “Codebase Freeze post-5:00 PM IST” (2) | Local checkpoints only; final hash supplied separately; no post-cutoff push | DEPLOYMENT and final delivery instructions | PARTIAL external process: coordinator date/access/freeze action remains |
+| “800 words max” (3) | Eight-section report with required candidate header | SUBMISSION; `python3 scripts/check_submission.py` | PASS599 words before final numeric timing insertion; checker is authoritative |
+| Sections1–5 problem/usecase/UI/architecture/invariants (3) | Actual implementation, equations, data structures, runtime and scope | SUBMISSION + linked detailed guides | PASS local write-up |
+| Section6 quantitative results/environment (3) | Honest financial losses/variance, actual JMH/full-step/JFR/scale measurements | BENCHMARKS; results; verification | PASS measured; shared-host timing and synthetic assumptions disclosed |
+| Section7 trade-offs and10× limits (3) | 2k→20k length,3 seeds/scale; filled100k stress; identity retention/source and sampling evidence | SCALABILITY; benchmark/stress/JFR artifacts | PASS measured run-length scale; arrival-rate/client saturation not tested |
+| Section8 AI tools+genuine flawed logic/fix (3) | Codex/T3 gpt-6.1-sol disclosure; actual independent overflow/clock/replay/UI/SSE/Docker findings and regressions | AI_ASSISTANCE_LOG; source/test history | PASS; AI-executed work not attributed to candidate personal review |
+| Correctness35%, rigor25%, performance20%, defense20% (4) | Independent gate, reproducible pinned runs, measurements and comprehensive teaching/defense material | INVARIANTS; TESTING; ADRs; BENCHMARKS; TECHNICAL_DEFENSE | PASS deliverables; candidate's actual mastery is not demonstrated by generated documents |
 
-## Inconsistencies and missing specifications
+## Extended brief traceability
 
-The submission-channel example calls Problem 4 a Low-Latency Smart Order Router, but the actual list names Problem 4 AI Voice Agent Safety. Invariant examples mention Problems 7 and 10, which do not exist in the five-problem list, and associate double-fills with Problem 4. These are illustrative examples, not extra requirements. We select **Problem 3 — Adversarial Market-Making Agent**.
-
-No official tournament interface, asset model, lot/tick rules, shorting rules, latency protocol or evaluation dataset is supplied. Synthetic simulation assumptions must be explicit. The Sunday deadline lacks a calendar date. The prompt requests a dashboard and extensive educational documentation beyond the PDF; these remain project requirements.
-
-## Extended project acceptance groups
-
-| Brief requirement group | Planned implementation and evidence | Status |
+| Requirement group | Implementation / relevant tests / verification | Status and limitations |
 |---|---|---|
-| Fixed-point FIFO book, matching, amendments, lifecycle, expiry, STP | domain/orderbook/matching + unit/property tests | PENDING |
-| Seeded discrete events, regimes, latency, fairness, replay | simulation + deterministic replay tests | PENDING |
-| Four baselines + adaptive strategy, volatility, microprice, toxicity | strategy and analytics + independent mathematical tests | PENDING |
-| Seven opposing behaviors and defensive ablations | adversarial + scenario benchmark | PENDING |
-| Independent reserved-capital risk gate, idempotent ledger | risk/accounting + adversarial tests | PENDING |
-| Seven connected dashboard views, controls, streaming, error states | dashboard + API integration/browser tests/screenshots | PENDING |
-| Multiseed scenario matrix, calibration separation, 10×, JMH/JFR | benchmarks and results with environment metadata | PENDING |
-| Local one-command evaluation and full-stack containers, CI | Makefile/Docker/Actions and actual commands | PENDING |
-| Learning guides, ADRs, interview/defense/resume and final audit | docs/ alongside implementation | PENDING |
+| Tick/lot, FIFO, limits/markets, partial/cancel/amend/expiry/STP/IDs | OrderBook, MatchingEngine, Order/Money; OrderBookTest/stateful oracle; `make test` | PASS; default simulator tick/lot1; custom increments through core constructor |
+| Deterministic duration/seed/regimes/shocks/liquidity/latency/fees | Simulator, SimulationConfig, OpponentConfig; replay/scenario/property tests | PASS local model; regular LP refresh and counterparty funding are stylized |
+| Fairness/no hidden strategy data/no guaranteed fills | PublicMarket interface; actual finite matching; common exogenous streams | PASS public boundary/FIFO; PARTIAL realistic fairness: refresh/competitor-latency sensitivities remain |
+| Fixed/inventory/volatility/AS baselines | Strategies/StrategyParameters; independent numerical/parameter tests; paired225 rows | PASS approximations documented; no AS optimality claim |
+| Adaptive fair value/volatility/inventory/spread/calibration | Weighted touch, EWMA, skew/sizing, cost/delay/depth buffers; calibration grids and feature ablations | PASS local; structural arrival-intensity estimation not implemented |
+| Seven opposing roles plus defensive patterns | OpponentModel/Config; every individual behavior and mixed schedules | PASS synthetic agents; no real-world abuse classifier claim |
+| Dedicated toxicity/evidence/markouts/false labels/economic ablations | ToxicityMonitor/MarkoutTracker; AnalyticsTest; raw detection/markout summaries | PASS heuristic diagnostic; no calibrated probability or optimal withdrawal policy |
+| Independent risk/reservations/accounting/emergency stop | RiskManager/Ledger/FillProcessor/Simulator.stop; overflow/duplicate/risk/circuit tests | PASS supported passive local model; no shorts/leverage/remote async settlement |
+| Twenty invariants/concurrency and failure boundaries | INVARIANTS table; assertions; generated oracle; concurrent API controls/readers | PASS empirical scope; arbitrary shared core mutation unsupported |
+| One writer/backpressure/slow observers | SimulationService; immutable state;16 stream slots; sampled400-history; gzip startup regression | PASS local; hostile HTTP flood/client saturation unverified |
+| Seven real dashboard views/controls/config/comparison/export/replay | Next app/types; REST/SSE; browser-qa script and actual screenshots | PASS container browser workflow; zero axe violations; no manual screen-reader/previous visual baseline |
+| Financial/system results/multiple seeds/JMH/JFR/10× | CLI/benchmarks/scripts;225+54+6 rows; filled100k; complete2-fork JMH | PASS measured; no annualized return Sharpe, peak-heap or hard-tail claim |
+| Historical replay adapter | Seed/config local replay; separate ExchangeAdapter boundary | PARTIAL optional: no compatible historical dataset adapter implemented |
+| Maven wrapper/pinned builds/Docker/Compose/Actions | Actual cold/warm/build/test and Compose startup; SHA-pinned CI configuration | PASS local/container; remote Actions execution unverified |
+| Required learning guides/ADRs/source map/AI log/interview/resume | Complete docs catalogue; code and evidence links; actual chronological log | PASS documents; personal study/review remains candidate responsibility |
+
+## Assessment inconsistencies
+
+The channel example calls Problem4 a Low-Latency Smart Order Router, while the list names Problem4 AI Voice Agent Safety. Invariant examples reference nonexistent Problems7/10 and associate double-fills with Problem4. These are illustrative inconsistencies, not extra problem statements. This project selects Problem3. No official API or real-market dataset was silently invented. The self-hash issue is disclosed in SUBMISSION/DEPLOYMENT; the final delivered SHA is supplied outside the commit content.

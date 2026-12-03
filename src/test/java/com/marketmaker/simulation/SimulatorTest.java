@@ -1,7 +1,9 @@
 package com.marketmaker.simulation;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
+
 class SimulatorTest {
   @Test
   void deterministicReplayAndSteppedRunAgree() {
@@ -15,6 +17,7 @@ class SimulatorTest {
     assertEquals(result, new Simulator(c).run());
     assertEquals(a.snapshot(), a.step());
   }
+
   @Test
   void allStrategiesRegimesAndDefenseAblationReconcile() {
     for (String strategy : com.marketmaker.strategy.Strategies.NAMES)
@@ -28,12 +31,14 @@ class SimulatorTest {
         assertEquals(0, last.reservedCash());
         assertEquals(0, last.reservedInventory());
         assertTrue(last.activeOrders().isEmpty());
-        assertEquals(last.equity() - 1500000, last.realizedPnl() + last.unrealizedPnl() - last.fees());
+        assertEquals(
+            last.equity() - 1500000, last.realizedPnl() + last.unrealizedPnl() - last.fees());
         assertEquals(true, r.summary().get("invariantsVerified"));
         assertTrue(last.events().size() <= 100);
         assertTrue(last.trades().size() <= 100);
       }
   }
+
   @Test
   void latencyIsRealAndReturnedViewsImmutable() {
     var s = new Simulator(new SimulationConfig(42, 100, "FIXED", "STABLE", 20, 1, 1, 10, true));
@@ -44,23 +49,52 @@ class SimulatorTest {
     assertTrue(s.step().orders() > 0);
     assertThrows(UnsupportedOperationException.class, () -> s.snapshot().events().clear());
   }
+
   @Test
   void eachOpponentAndExplicitAblationsWork() {
     for (var behavior : com.marketmaker.adversarial.OpponentModel.Behavior.values()) {
-      var s = new Simulator(new SimulationConfig(19, 100, "ADAPTIVE", "STABLE", 2, 1, 4, 5, true),
-          com.marketmaker.adversarial.OpponentConfig.only(behavior),
-          new com.marketmaker.strategy.StrategyOptions(false, false, false, false));
+      var s =
+          new Simulator(
+              new SimulationConfig(19, 100, "ADAPTIVE", "STABLE", 2, 1, 4, 5, true),
+              com.marketmaker.adversarial.OpponentConfig.only(behavior),
+              new com.marketmaker.strategy.StrategyOptions(false, false, false, false));
       assertEquals(true, s.run().summary().get("invariantsVerified"));
     }
   }
+
   @Test
   void historyBoundAndConfigurationValidation() {
-    var r = new Simulator(new SimulationConfig(42, 2200, "ADAPTIVE", "SHOCK", 0, 1, 2, 10, true)).run();
+    var r =
+        new Simulator(new SimulationConfig(42, 2200, "ADAPTIVE", "SHOCK", 0, 1, 2, 10, true)).run();
     assertTrue(r.history().size() <= 2000);
     assertEquals(2200, r.history().getLast().step());
-    assertThrows(IllegalArgumentException.class,
+    assertThrows(
+        IllegalArgumentException.class,
         () -> new SimulationConfig(0, 9, "FIXED", "STABLE", 0, 0, 1, 1, true));
-    assertThrows(IllegalArgumentException.class,
+    assertThrows(
+        IllegalArgumentException.class,
         () -> new SimulationConfig(0, 100, "FIXED", "STABLE", 0, 0, Double.NaN, 1, true));
+  }
+
+  @org.junit.jupiter.api.Test
+  void unchangedMidVolatilityDecaysOncePerVirtualStep() {
+    var sim = new Simulator(new SimulationConfig(42, 10, "FIXED", "STABLE", 0, 0, 0, 1000, true));
+    org.junit.jupiter.api.Assertions.assertEquals(1.0, sim.snapshot().volatility());
+    org.junit.jupiter.api.Assertions.assertEquals(Math.sqrt(.94), sim.step().volatility(), 1e-12);
+  }
+
+  @org.junit.jupiter.api.Test
+  void emergencyStopCancelsAcceptedOrdersAndReleasesReserves() {
+    var sim = new Simulator(new SimulationConfig(42, 1000, "FIXED", "STABLE", 0, 0, 0, 1000, true));
+    sim.step();
+    sim.stop();
+    assertTrue(sim.finished());
+    assertTrue(sim.snapshot().activeOrders().isEmpty());
+    assertEquals(0, sim.snapshot().reservedCash());
+    assertEquals(0, sim.snapshot().reservedInventory());
+    assertEquals(true, sim.run().summary().get("stoppedEarly"));
+    var immediate = new Simulator(SimulationConfig.defaults());
+    immediate.stop();
+    assertNull(immediate.run().summary().get("sharpe"));
   }
 }

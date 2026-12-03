@@ -8,6 +8,7 @@ FROM eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4e
 RUN addgroup -S amme && adduser -S -G amme amme
 WORKDIR /app
 COPY --from=build /build/target/amme-1.0.0-server.jar /app/server.jar
+COPY results/benchmark.json /app/results/benchmark.json
 USER amme
 ENV SERVER_ADDRESS=0.0.0.0
 EXPOSE 8080

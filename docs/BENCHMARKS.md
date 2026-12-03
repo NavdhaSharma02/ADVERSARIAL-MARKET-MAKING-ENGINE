@@ -1,0 +1,79 @@
+# Benchmarks and empirical evidence
+
+All outcomes are **synthetic**. No investment, tournament or production-performance claim follows. Raw configurations and results are preserved in results/.
+
+## Method and environment
+
+AMD Ryzen 5 5600H, Linux 7.3.6-3-cachyos, 12 logical processors, Temurin 21.0.12.1+1, 512 MiB heap. Shared host, no CPU pinning or governor isolation. Five warm-up runs use seeds 9000–9004. Evaluation has 225 paired-condition rows: nine regimes × five seeds 101–105 × five strategies, plus 54 opponent/ablation/cost/latency rows and six scale rows. Fixed iteration order and shared-host effects preclude causal speedup claims between strategies.
+
+Starting cash 10,000 major currency units plus 50 funded units at 100 gives equity 15,000. Default fee 1 bp rounds up per execution, latency is 2 virtual steps, liquidity 30, volatility 2 cents/sqrt(step). Final inventory is marked, not liquidated. Counterparty funding, liquidity refresh and competitor latency are stylized; read KNOWN_LIMITATIONS. No financing/shorting costs are modeled because those features are disabled.
+
+## Financial results
+
+Amounts are major currency units (stored cents / 100). Each strategy has 45 outcomes; SD includes regime differences and is not an independent 45-market significance test.
+
+| Strategy | Mean net P&L | Sample SD | Worst | Best | Mean excess over funded buy-and-hold |
+|---|---:|---:|---:|---:|---:|
+| FIXED | +8.58 | 85.97 | -267.08 | +300.73 | -92.39 |
+| INVENTORY | +7.13 | 81.41 | -278.52 | +127.91 | -93.85 |
+| VOLATILITY | +11.81 | 101.33 | -307.57 | +200.00 | -89.15 |
+| AVELLANEDA | +10.72 | 89.85 | -301.58 | +138.16 | -90.24 |
+| ADAPTIVE | +45.78 | 128.11 | -265.25 | +368.39 | -55.19 |
+
+**Every strategy has negative mean excess over funded buy-and-hold.** Adaptive has the highest measured mean, but initial inventory earns/loses from drift. A positive aggregate does not establish market-making alpha. Negative scenarios are retained.
+
+![Actual regime means](../results/regime-heatmap.png)
+
+## Paired uncertainty
+
+Adaptive-minus-fixed mean difference, averaged across regimes within each of five independent seed blocks: +37.20. Exhaustive 5^5 seed-block bootstrap percentile 95% interval: [+28.55, +45.13]. Blocks: [44.83111111111111, 45.37333333333334, 23.46888888888889, 45.028888888888886, 27.314444444444444]. This tiny conditional bootstrap is exploratory, does not validate real-market alpha, and is not used for retuning.
+
+## Defenses and stresses
+
+| Group | Runs | Mean net P&L |
+|---|---:|---:|
+| defense-ablation | 5 | -5.95 |
+| delayed-execution | 5 | -5.64 |
+| higher-fees | 5 | -48.62 |
+| component-ablation | 12 | -30.61 |
+| individual-opponent | 27 | -35.09 |
+
+Groups use different seeds/policies: match seed/config/opponents for a causal ablation comparison. Inspect strategyOptions, detection confusion counts and matured markouts in every raw summary. The defense bundle preserves fee/latency/depth buffers and risk. INFORMED-only synthetic labels are evaluated offline after the step; no malicious-flow probability/predictive-accuracy claim. Precision/recall with no denominator and pending terminal markouts remain missing, not zero.
+
+Calibration searches gamma {.02,.05,.1} × k {.3,.5,.8} on training 11/12/13 under a declared P&L/drawdown objective; validation 21/22/23 compares selected/default candidates. Defaults are frozen for evaluation 101–105. All trials are in calibration.json. The equity-change mean/SD × sqrt(steps) statistic is Sharpe-like, not annualized percentage-return Sharpe; insufficient/zero variance is null.
+
+## Full-engine measurements
+
+A sample surrounds one Simulator.step: generator, strategy, risk, matching, ledger, assertions and snapshot allocation. This is not wire latency or a pure matching benchmark. Virtual latency is separate. Raw rows contain mean/p50/p95/p99; p99.9 is null at 2,000 samples and only reported for n≥10,000. Steps/s, exchange submissions/s and own attempts/s have different denominators.
+
+| Scale (three seeds) | Median steps/s | Median run p99 (μs) | Median after-run heap (MiB) |
+|---|---:|---:|---:|
+| 2,000 | 64,712 | 26.51 | 114.45 |
+| 20,000 | 56,517 | 32.82 | 194.66 |
+
+Current-thread allocated bytes/rate, process CPU ms and GC count/time are also measured. After-run heap is not peak or retained heap. CPU time includes JIT/GC, not isolated utilization. Allocation includes simulation-thread summary bookkeeping, not other threads. No tail bound is asserted.
+
+## JMH
+
+JMH 1.37: two JVM forks, three 1 s warm-ups and five 1 s measurements/fork. Each operation includes construction/allocation. fifoMatch builds a book and partially matches an order; ledgerRoundTrip creates a ledger and applies two fills; completeSimulation constructs/runs 100 steps. These different operations cannot be divided to claim a matching speedup.
+
+| Operation | Mean μs/op | JMH error | Samples per fork |
+|---|---:|---:|---|
+| completeSimulation | 1115.503 | ±32.384 | [5, 5] |
+| fifoMatch | 0.402 | ±0.008 | [5, 5] |
+| ledgerRoundTrip | 0.071 | ±0.002 | [5, 5] |
+
+JMH error is its harness confidence estimate, not an application p99. An exploratory overlapping profile/JMH run had incomplete forks and was discarded. verification.json asserts two arrays of five samples for all published operations. Profiled/unprofiled financial summaries are compared; wall times naturally differ.
+
+## Filled maximum-duration stress
+
+100,000 AVELLANEDA/STABLE steps, seed808, latency0, fee0, volatility.5, liquidity30: 29,664 owned fills, 1,140,012 exchange submissions, 1.855s, after-run heap 298.60MiB, GC 22 collections/220ms, risk OK. Every-step and terminal reconciliation passed. This is bounded synthetic capacity evidence, not real-world profit.
+
+## Build timing and reproduction
+
+- Cold make run: **77.83s**, exit 0, below180s=True.
+- Warm make run: **16.77s**, exit 0, below180s=True.
+
+Cold means empty Maven distribution/artifact caches; installed Java21, make/curl/unzip/network are prerequisites. OS/network caches were uncontrolled. Java installation, Docker image pulls and frontend installation are excluded from the core command, explicitly rather than hidden. Warm reuses those caches and target. Later additive metric publication leaves these prerequisites unchanged; final make run/test checks are separately recorded. Container build/start has its own actual elapsed result in verification.json.
+
+Reproduce with make benchmark, make jmh and make profile separately. make charts installs benchmarks/requirements.txt and renders PNGs from JSON. JFR writes ignored engine.jfr; jfr-summary.txt and jfr-analysis.json preserve actual aggregate samples. No remote Actions execution, official tournament rank, historical dataset or production use is claimed.

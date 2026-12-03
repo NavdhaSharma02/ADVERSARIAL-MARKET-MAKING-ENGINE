@@ -1,0 +1,153 @@
+package com.marketmaker.api;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import com.marketmaker.application.ServerApplication;
+import java.util.*;
+import org.junit.jupiter.api.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.http.*;
+
+@SpringBootTest(
+    classes = ServerApplication.class,
+    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+    properties = {"server.address=127.0.0.1"})
+class SimulationApiTest {
+  @Autowired TestRestTemplate http;
+
+  private Map<String, Object> config(int steps) {
+    return Map.of(
+        "seed",
+        42,
+        "steps",
+        steps,
+        "strategy",
+        "ADAPTIVE",
+        "regime",
+        "MIXED",
+        "latencySteps",
+        2,
+        "feeBps",
+        1,
+        "volatility",
+        2.0,
+        "liquidity",
+        30,
+        "defenseEnabled",
+        true);
+  }
+
+  @BeforeEach
+  void reset() {
+    http.postForEntity("/api/control", Map.of("action", "reset"), Map.class);
+  }
+
+  @Test
+  void liveControlsAndRealFinancialData() throws Exception {
+    assertEquals("ok", http.getForObject("/api/health", Map.class).get("status"));
+    assertEquals(
+        200, http.postForEntity("/api/run", config(2000), Map.class).getStatusCode().value());
+    var paused = http.postForObject("/api/control", Map.of("action", "pause"), Map.class);
+    assertEquals("PAUSED", paused.get("status"));
+    Object step = ((Map<?, ?>) paused.get("snapshot")).get("step");
+    Thread.sleep(80);
+    assertEquals(
+        step, ((Map<?, ?>) http.getForObject("/api/state", Map.class).get("snapshot")).get("step"));
+    assertEquals(
+        "RUNNING",
+        http.postForObject("/api/control", Map.of("action", "resume"), Map.class).get("status"));
+    assertEquals(
+        "STOPPED",
+        http.postForObject("/api/control", Map.of("action", "stop"), Map.class).get("status"));
+    assertEquals(
+        "RUNNING",
+        http.postForObject("/api/control", Map.of("action", "replay"), Map.class).get("status"));
+    ResponseEntity<String> export = http.getForEntity("/api/export", String.class);
+    assertTrue(export.getHeaders().getFirst("Content-Disposition").contains("amme-result.json"));
+    assertTrue(export.getBody().contains("equity"));
+  }
+
+  @Test
+  void completeFlowAndPairedComparison() throws Exception {
+    http.postForEntity("/api/run", config(50), Map.class);
+    Map<?, ?> state = Map.of();
+    for (int i = 0; i < 100; i++) {
+      state = http.getForObject("/api/state", Map.class);
+      if ("COMPLETED".equals(state.get("status"))) break;
+      Thread.sleep(20);
+    }
+    assertEquals("COMPLETED", state.get("status"));
+    assertFalse(((Map<?, ?>) state.get("summary")).isEmpty());
+    var comparison = http.postForObject("/api/compare", config(50), Map.class);
+    var rows = (List<?>) comparison.get("results");
+    assertEquals(5, rows.size());
+    assertTrue(rows.toString().contains("ADAPTIVE"));
+  }
+
+  @Test
+  void invalidRequestsCannotCorruptState() {
+    assertEquals(
+        400,
+        http.postForEntity("/api/control", Map.of("action", "resume"), Map.class)
+            .getStatusCode()
+            .value());
+    assertEquals(
+        400,
+        http.postForEntity("/api/control", Map.of("action", "unknown"), Map.class)
+            .getStatusCode()
+            .value());
+    assertEquals(
+        400, http.postForEntity("/api/run", config(-1), Map.class).getStatusCode().value());
+    assertEquals("IDLE", http.getForObject("/api/state", Map.class).get("status"));
+  }
+
+  @Test
+  void rejectsFractionalIntegerAndUnknownFields() {
+    var fractional = new HashMap<String, Object>(config(50));
+    fractional.put("steps", 50.5);
+    assertEquals(
+        400, http.postForEntity("/api/run", fractional, Map.class).getStatusCode().value());
+    var unknown = new HashMap<String, Object>(config(50));
+    unknown.put("feeBPSS", 1);
+    assertEquals(400, http.postForEntity("/api/run", unknown, Map.class).getStatusCode().value());
+  }
+
+  @Test
+  void concurrentReadersAndControlsSeeOnlyReconciledSnapshots() throws Exception {
+    http.postForEntity("/api/run", config(1000), Map.class);
+    try (var pool = java.util.concurrent.Executors.newVirtualThreadPerTaskExecutor()) {
+      var tasks = new java.util.ArrayList<java.util.concurrent.Future<?>>();
+      for (int i = 0; i < 40; i++) {
+        final int n = i;
+        tasks.add(
+            pool.submit(
+                () -> {
+                  if (n % 5 == 0) {
+                    var response =
+                        http.postForEntity(
+                            "/api/control",
+                            Map.of("action", n % 2 == 0 ? "pause" : "resume"),
+                            Map.class);
+                    assertTrue(
+                        response.getStatusCode().value() == 200
+                            || response.getStatusCode().value() == 400);
+                  }
+                  var body = http.getForObject("/api/state", Map.class);
+                  var snap = (Map<?, ?>) body.get("snapshot");
+                  long cash = ((Number) snap.get("cash")).longValue(),
+                      inventory = ((Number) snap.get("inventory")).longValue();
+                  assertTrue(cash >= 0 && inventory >= 0 && inventory <= 200);
+                  long pnl = ((Number) snap.get("equity")).longValue() - 1500000;
+                  assertEquals(
+                      pnl,
+                      ((Number) snap.get("realizedPnl")).longValue()
+                          + ((Number) snap.get("unrealizedPnl")).longValue()
+                          - ((Number) snap.get("fees")).longValue());
+                }));
+      }
+      for (var future : tasks) future.get(10, java.util.concurrent.TimeUnit.SECONDS);
+    }
+  }
+}

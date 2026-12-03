@@ -119,13 +119,4 @@ Keep computation speed separate. A JMH quote calculation benchmark should consum
 
 ## Implementation crosscheck
 
-The integration owner must map these examples to actual matcher, ledger, estimator, strategy and risk symbols and executed tests. Until then, treat this document as a teaching reference. In particular, verify whether the code permits shorts, whether it uses per-fill or per-unit fees, whether cancels are immediate, and whether “OFI” is event-based or a different proxy. Do not infer these choices from the prose.
-
-## Sources
-
-[1] https://math.nyu.edu/inmemoriam/avellaneda/HighFrequencyTrading.pdf — AS2008, equations 1, 12, 25–26
-[2] https://arxiv.org/pdf/1011.6402 — Cont–Kukanov–Stoikov OFI paper, arXiv v3
-[3] https://wwwf.imperial.ac.uk/~ajacquie/Gatheral60/Slides/Gatheral60%20-%20Stoikov.pdf — Stoikov author slides: micro-price framework
-[5] https://pure.au.dk/ws/portalfiles/portal/83819068/rp13_42.pdf — Andersen–Bondarenko: Reflecting on the VPIN Dispute
-[28] https://github.com/openjdk/jmh/blob/a194eead0136bb66e5e59e4fdb2e18543e730929/README.md — jmh: README.md
-[29] https://github.com/openjdk/jmh/blob/a194eead0136bb66e5e59e4fdb2e18543e730929/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_08_DeadCode.java — jmh: jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_08_DeadCode.java
+Implemented mapping: OrderBook/MatchingEngine provide finite price-time maker-price matching; Ledger/FillProcessor use long-only average cost and separate per-execution rounded fees; RiskManager retains reservations until acknowledged cancel/fill/expiry; Simulator delays replacement intentions rather than retroactively canceling fills. ToxicityMonitor uses a signed-volume/depth heuristic, not canonical event-based OFI. Strategies uses weighted touch rather than the full transition microprice, and an effective bounded AS horizon. CORE_DESIGN, STRATEGY_DESIGN and TESTING name exact assumptions and executed tests. Teaching examples above are independently worked examples, not asserted seed outcomes.

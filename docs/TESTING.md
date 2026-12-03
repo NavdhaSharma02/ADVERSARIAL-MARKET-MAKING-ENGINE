@@ -1,0 +1,25 @@
+# Testing and reproduction
+
+Run `make test` for Java unit/property/API tests plus submission shape/word count. `make run` also executes Java tests before the sample. Tests are JUnit5 and jqwik, with pinned versions through pom. Maven reports live in target/surefire-reports; results/verification.json captures actual aggregate counts and commands for the delivered state. CI configuration is checked in, but a remote Actions run is not claimed without remote execution.
+
+## Layers and independent expectations
+- OrderBookTest: maker-price FIFO, partial/multiple fills, cancellation, expiry, duplicate IDs, self-trade prevention including a fill-before-own-order case, amendment priority/invalid replacement preservation, configurable tick/lot, aggregate overflow and backward-clock rejection.
+- LedgerTest: explicit cash/inventory/fee arithmetic, average cost, complete residual allocation, duplicate/conflicting reports, atomic overflow failure and exact P&L identity.
+- RiskManagerTest: outstanding worst-case buys/sells, split-fill fee reserves, stale/rate/circuit checks, notional caps and unrepresentable passive sell proceeds.
+- FillProcessorTest: owned-side mapping, reservation bounds, overfill/duplicate/conflicting executions and accounting coordination.
+- StrategiesTest: public weighted-touch numerical example, parameter validation, directional quote effects and configured fixed-spread example.
+- AnalyticsTest: zero-variance ratio is null; future markout matures only at declared horizon; censored fills remain missing; jump-only data does not imply toxicity.
+- SimulatorTest: seed replay, scenario/risk behavior, bounded output, once-per-step volatility clock, stop/cancel/reconciliation.
+- SimulationApiTest: REST through actual engine/ledger to publication, pause/virtual-time stability, resume/stop/replay/comparison/export, malformed/fractional/unknown input rejection. Server uses a random local test port.
+
+CorePropertiesTest runs300 accounting cases,250 FIFO size cases and40 seeded stressed simulations. StatefulBookPropertiesTest adds100 generated sequences up to80 operations: submit, cancel, expiry, partial market fill, duplicate ID and invalid quantity. A separate simple linear FIFO oracle establishes expected maker sequence/quantity, rather than restating the TreeMap implementation. Assertions follow every transition. Fixed jqwik seeds are printed in reports and reproducible; failure shrinking provides a smaller counterexample. They are not exhaustive proofs and fixed generation seeds are not financial calibration seeds.
+
+## Executable system checks
+With API and dashboard running: `python3 tests/integration/http_smoke.py` checks actual REST/SSE/replay/five-strategy flow; `python3 tests/integration/stream_proxy.py` guards idle gzip proxy streaming. `tests/scenarios/cross_process_replay.py` uses target/classpath.txt and four independent JVMs to compare explicit nine-opponent summaries. Build the classpath with the Maven dependency plugin first (make profile/jmh creates it; see Makefile). Exact configuration and financial comparisons exclude wall-clock benchmark metadata.
+
+From dashboard: `npm test` checks fee-aware net P&L, money/percentage units and absent values. `npm run typecheck` and `npm run build` validate types/production output. `node tests/browser-qa.mjs` with an installed Playwright Chromium tests seven views, configuration/validation, opponent/gamma delivery, pause/resume/stop/replay, comparison, audit slider/search, JSON download, responsive375/768 layouts, error state and axe checks. Use `npx playwright install chromium` once or set PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH to an existing compatible binary. Browser output includes actual screenshots and limitations; no previous screenshot baseline exists, so visual regression is INCONCLUSIVE. Automated axe cannot replace keyboard/screen-reader/manual review.
+
+## Reproducing a genuine bug
+The original OnlineStatistics returned0 for a zero-variance Sharpe-like ratio. AnalyticsTest now expects null. The audit's overflow sell had cash Long.MAX_VALUE−100, inventory1 cost100 and a proposed sell101; admission now rejects before matching. Aggregate-depth regression submits MAX_VALUE atprice1 then another unit at the same price and asserts rejection with old depth intact. Volatility regression holds a constant midpoint and expects sqrt(.94), not.94, after one step. AI_ASSISTANCE_LOG records these and the UI/SSE errors with diagnoses.
+
+No real accounts, external prices or private tournament data are used. Supported local passive-order settlement is the risk assumption; a remote adapter requires additional delayed/recovery tests. Final audit records remaining gaps rather than interpreting passing tests as formal proof.

@@ -1,48 +1,32 @@
-# Core invariants and validation
+# Invariants and empirical verification
 
-## Book
+No formal proof/model checking is claimed. A single-writer/independent-gate boundary is guaranteed by the intended ownership architecture; correctness of each implementation is exercised empirically by assertions and tests. Arbitrary concurrent mutation of a core object is unsupported. Money is long cents; lots whole units. Every simulator step and finalization calls book/ledger/risk verification.
 
-1. Remaining quantity is positive and no greater than admitted quantity.
-2. Each live ID is present exactly once in the price-level queues and lookup map, with the correct side and price.
-3. Entry sequence is strictly increasing inside each FIFO price queue.
-4. Best bid is strictly less than best ask whenever both exist.
-5. Every execution has positive quantity, maker execution price, distinct owners and conserves maker/taker quantity.
-6. An ID is never reusable. Cancel is owner-authorized. Replacement always receives new priority. A market remainder never rests.
+| # / Definition and why | Enforcement / source | Automated evidence | Counterexamples, assumptions and limits |
+|---|---|---|---|
+|1 No overfill: executed quantity cannot exceed admitted quantity | OrderBook matching subtracts min(incoming,maker); FillProcessor checks remaining reservation | OrderBookTest; FIFO and stateful properties; FillProcessorTest | Multiple partial fills, fill-before-STP; remote exchange reports need adapter reconciliation |
+|2 Canceled/expired remainder cannot execute | Removal from level+ID maps; expiry before matching | OrderBookTest cancellation/expiry; random oracle sequences | Orders remain live while cancellation intention is in flight; no retroactive cancellation |
+|3 Each execution unique | Monotonic matching ID; coordinator content map | FillProcessorTest; stateful execution-ID set | ID scope is one exchange session/run; indefinite lifetime counters are not modeled |
+|4 Duplicate reports do not double count | Ledger/FillProcessor ID-to-content dedup; conflict rejects | LedgerTest; FillProcessorTest;300 property cases | Tombstones consume memory; no unsafe eviction |
+|5 Invalid price/quantity cannot enter book | Order constructor bounds/checked notional; preflight before mutation | OrderBookTest and random invalid operations | Market order price0 is an explicit type convention; malformed objects fail before settlement |
+|6 Prices respect tick | Configurable OrderBook(tick,lot) admission and amendment preflight | configurableTickLotRejectBeforeMutation | Simulator default tick1 cent; arbitrary UI tick configuration is not exposed |
+|7 Quantity respects lot | Same book preflight, including markets | Tick/lot test | Whole-unit ledger; no fractional instruments |
+|8 Price-time priority | Ordered price maps and insertion-ordered queues, maker-price execution | Hand-worked FIFO;250 size cases;100 linear-oracle sequences | Amend always loses priority; no hidden/iceberg/auction modes |
+|9 Ledger identity exact | Ledger.verify: E−E0=realized+unrealized−fees | LedgerTest;300 generated cases;every step; scenario evidence script | Average cost excludes fees; marked equity is not liquidation cash |
+|10 Quantity exposure bounded | Risk.reserve checks current+all buys<=200; sell units funded | RiskManagerTest; stressed simulations; concurrent API snapshots | Price jumps can breach a currency valuation cap without changing units; notional is admission protection |
+|11 Outstanding orders included | Reserved cash, units and buy quantities; gross notional cap | RiskManagerTest notional/reservation cases | Opposite-side orders are not netted; no assumption both sides fill |
+|12 No negative cash without borrowing | Split-fee cash reservation plus atomic checked ledger | LedgerTest, RiskManagerTest, property/system checks | Passive maker settlement assumption; generic remote/aggressive settlement needs extra preflight |
+|13 No unauthorized shorting | Sells reserve units; ledger rejects sell>inventory | Ledger/risk tests; all scenarios | Shorting/leverage deliberately disabled |
+|14 Deterministic financial state | Split seeded exogenous RNG, fixed stage order, stable enum mixture map | SimulatorTest;four independent JVMs;profile/unprofile summary parity | Same supported JDK/input/config/options; wall time, GC/timestamps intentionally vary |
+|15 Legal lifecycle only | Submit/open/fill/cancel/expire/STP transitions; cancel/replace fresh ID; finished step no-op | OrderBookTest; SimulatorTest; stateful property | Terminal states appear in reports/audit and used-ID tombstones, not a production durable order-state service |
+|16 Invalid input preserves valid state | Validate constructor/tick/lot/aggregate/amend/clock before mutation; compute ledger next state before assignment | Overflow/backward-clock/amend regressions; API malformed/fractional/unknown inputs | Rejected requests may produce an audit/rejection status; no financial mutation permitted |
+|17 Circuit stops prohibited new exposure | Latched RiskManager.halted; Simulator clears pending/cancels | RiskManagerTest circuit cases; stress | Cannot undo losses or liquidate residual inventory at a guaranteed price |
+|18 No future/private strategy inputs | PublicMarket contains public observations+venue constraints only; markouts and labels stay offline | Interface inspection;public-estimator tests;deterministic traces | Not formal noninterference proof; dashboard diagnostics are not strategy inputs |
+|19 Strategy cannot bypass risk | Quote intention→arrival post-only→RiskManager→exchange; no exchange reference in strategy API | Integration/property tests; architecture trace | The application owner must preserve the boundary when adding a new adapter |
+|20 Concurrency cannot duplicate settlement | One owner per financial run, immutable publications; execution dedup | Concurrent API reader/control test; duplicate-fill tests | Core is not safe for arbitrary simultaneous calls; HTTP flood/remote recovery not verified |
 
-`OrderBook.verify()` checks 1–4 after every simulator step. Tests exercise 5–6, partial fills, price levels, expiry, STP and invalid amendments.
+## Additional regressions
+Aggregate depth rejects a second same-level quantity that would overflow long and leaves old depth readable. Extreme passive sell proceeds reject before exchange submission. Volatility advances once per completed virtual step rather than once per book read. Undefined ratios return null. Emergency stop cancels accepted owned orders and releases all reservations without inventing liquidation fills. Their exact tests are in TESTING.md.
 
-## Ledger
-
-Cash, inventory and cost basis never become negative. Zero inventory implies zero cost basis. Duplicate fill identity with the exact same content is idempotent; conflicting content is rejected. Invalid fills and checked-arithmetic failures do not partially mutate balances. For every positive mark:
-
-```
-equity = cash + inventory * mark
-unrealized = inventory * mark - remainingCostBasis
-equity - initialEquity = realized + unrealized - fees
-```
-
-`Ledger.verify()` checks this exact integer identity every simulator step and at final reconciliation. Proportional cost allocation uses BigInteger multiplication/division with exact long conversion; the final disposal releases every residual cent of basis. Net realized result is gross realized less separately reported fees, not the `realizedPnl` field alone.
-
-## Risk and execution
-
-All own accepted open orders must have an exactly matching side, limit price and remaining-quantity reservation. No orphan reservations or unreserved live own orders are allowed. Reserved cash <= settled cash; reserved sell units <= inventory; inventory + reserved buy units <=200. Buy reserves cover unit-by-unit fee rounding, even for partial execution. FillProcessor rejects mismatched side/quantity/limit protection and makes repeated delivery idempotent across ledger and reservations. The latched drawdown circuit clears no state until cancellation; simulator cancellation releases reservations immediately because its exchange port is synchronous.
-
-`RiskManager.verify()` compares the entire own book against reservation records every step. Finalization cancels own orders, drops unaccepted future intentions, then checks book, ledger and risk again. It marks residual inventory; it does not create a fictitious terminal fill.
-
-## Replay, information and bounded views
-
-Same seed/config/options yields equal initial state, step snapshots, sampled history and summary. Price, flow and external-liquidity streams are separate from strategy decisions. Strategies only receive PublicMarket, own inventory and remaining horizon. All views are immutable copies. Latest events/trades are bounded at 100, depth at five levels per side, and history at 2,000 samples including endpoints. `step()` after finished is a no-op.
-
-## Test evidence
-
-Tests are under the corresponding `src/test/java/com/marketmaker` packages and include JUnit examples plus jqwik properties with fixed reproducible seeds. Property checks cover average-cost round trips/idempotency (300 cases), FIFO matching/quantity conservation (250 cases), and seed/latency-stressed full-run reconciliation (40 cases). Integration examples compare incrementally stepped and batch replay, all 45 strategy/regime combinations, every explicitly selected opposing behavior, defense/feature ablations, bounded history and immutable views.
-
-The final implementation report records the actual Maven result and separate 100,000-step upper-bound stress outcome. These checks establish the tested invariants within this model; they do not prove completeness or financial validity.
-
-## Actual verification on 2026-12-04
-
-`JAVA_HOME=/home/aayushdwivedi/.local/share/jdks/jdk-21.0.12.1+1 ./mvnw -Dmaven.repo.local=/tmp/amme-m2 test -q` completed with **26 test methods, 0 failures, 0 errors, 0 skipped**, including 590 generated jqwik cases. A separate 45-combination run (five strategies by nine regimes), 1,000 steps each at seed 42, also completed with invariant verification enabled every step.
-
-An upper-bound run used seed Long.MIN_VALUE, 100,000 steps, ADAPTIVE/MIXED, latency 100, fee 100 bps, volatility 100, liquidity 1000, and a 512 MB heap. It completed, retained 1,962 history snapshots, and reconciled. All 280 own arrival attempts were rejected and there were no own fills: latency exceeded maximum observation age (and stale post-only quotes can reject first). The drawdown circuit latched from the initial inventory mark. Ending P&L in that run was entirely unrealized initial-inventory marking; it is not market-making revenue. An already-latched circuit cannot prevent further marked losses on residual inventory. This stress establishes completion/bounds rather than execution-volume capacity or profitability.
-
-Self-review using the agent-self-evaluation skill: accuracy 4/5 (exact tests pass; synthetic fill realism remains bounded by documented depth replenishment), completeness 4/5 (core contract and required policies implemented; parent owns calibration/evaluation integration), clarity 4/5 (units and approximations explicit; public records and dense simulation flow still merit reviewer attention), actionability 5/5 (scoped commit with reproducible command), conciseness 4/5 (design document intentionally includes research and integration contract). Overall 4.2/5; no critical issues identified. Highest-value improvement is broader held-out mixtures/seeds in the parent evaluation harness, followed by external market-data calibration before drawing financial conclusions. The user should be able to reproduce these checks from the scoped commit.
+## Evidence limits
+Final actual counts/commands are in results/verification.json. The initial worker26-method/590-case report was superseded by independent review and additional regressions; it is not the final aggregate. The maximum-duration filled stress in results/stress.json processes100,000 steps and over a million exchange submissions with invariants enabled; an earlier extreme-latency run had no fills and is not cited as filled-load capacity. Bounded history does not establish bounded total memory. Simulator counterparty funding and regular LP replenishment are stylized; no assertion here proves realistic exchange economics or real-market profitability.

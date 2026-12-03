@@ -6,3 +6,21 @@
 - Graph project home-aayushdwivedi-Projects-AMME, generation 2026-12-03T19:41:14Z, Tier 2; no code symbols found; source inspection confirms initial README only.
 - Java/Maven absent from PATH; Node 26.13.1, npm 12.2.3 and Docker 29.10.1 present. Toolchain setup and reproducibility remain to verify.
 - Created initial traceability matrix before implementation. No benchmark or correctness claims yet.
+
+## Core implementation and integration
+- Isolated worktrees produced the Java core, Next terminal and primary-source research. Parent supplied Maven/build/API/evaluation interfaces. Java21 was discovered outside PATH; Maven3.9.11 wrapper was generated and SHA256-pinned.
+- Core delivered FIFO matching, funded average-cost ledger, independent reservations, seeded simulator, baselines/adaptive strategies, seven required opponents plus defensive extras, public weighted touch, configurable parameters and initial26-method/590-case evidence. Parent integrated and reindexed source.
+- Added strict external DTOs, one-owner REST controls, immutable latest-state SSE, root system tests, multiseed/scale/calibration/JMH/JFR harnesses and pinned Docker/Actions configuration. No Spring code enters the financial packages.
+
+## Independent audit and actual corrections
+- Separate read-only review reproduced extreme passive sell settlement overflow, aggregate depth overflow, repeated volatility-clock decay and mixture-summary order variation. Parent corrected these and added counterexample regressions; no error story was manufactured.
+- Parent found undefined ratio0, UI fee omission/drawdown units, strict JSON coercion ambiguity, missing emergency cancellation semantics and added actual tests. New fee/depth buffers invalidated an old test's assumption of exact adaptive-off/AS equality; observed quote mismatch was diagnosed and the intended buffer behavior tested.
+- Browser idle startup exposed gzip-buffered SSE (10 header bytes vs2232 direct bytes/2s). Compression disabled; direct/proxy/browser regressions now pass. Browser harness also needed an explicit axe context and state-aware waits; those harness mistakes were corrected.
+- Actual axe found low-contrast labels and non-focusable scrolling tables; contrast/focus corrected and seven-view retest has0 violations. Manual screen-reader and previous-baseline visual checks remain unperformed.
+
+## Containers, empirical evaluation and final checks
+- Disk initially had about266MiB free; task dependencies used temporary paths. Docker initially failed with no-space, then later available disk allowed retry. A second real packaging failure (next:not found after COPY) was traced to the separate context missing .dockerignore; fixed and rebuilt. Compose build/start/health and container HTTP/SSE/browser workflows passed.
+- Evaluated225 main strategy/regime/seed rows plus54 opponent/ablation/cost/latency rows and six scale runs. Preserved losses and negative buy-and-hold excess, rather than selecting favorable seeds. Filled100k stress and JFR/JMH executed. An exploratory overlapping JMH/profile run had incomplete forks and was discarded; sequential final run has two complete forks/ten measurements per operation.
+- Final sequential verification records43 Java methods,690 generated property checks,3 frontend regressions, four independent JVM replay, profile/unprofile financial summary parity, all system/scenario/submission checks and seven-view browser evidence. Actual commands/durations are in verification.json.
+- Documentation, traceability, mathematical examples, ADRs, source map, interview/defense/resume material and truthful AI audit were maintained during implementation and aligned at delivery. SUBMISSION word count is automatically checked. No credentials, real-money connection or remote push were used.
+- Remaining external work: coordinator calendar cutoff/reviewer repository access/frozen SHA submission and official tournament specification. Optional historical replay, real-data calibration, durable recovery and production hardening remain explicit limitations.

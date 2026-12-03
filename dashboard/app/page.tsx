@@ -13,6 +13,8 @@ import {
 } from "recharts";
 import {
   defaultConfig,
+  percent,
+  netPnl,
   money,
   number,
   opponents,
@@ -46,6 +48,14 @@ const descriptions = [
 ];
 const cashKeys = new Set([
   "cash",
+  "availableCash",
+  "positionNotional",
+  "outstandingNotional",
+  "maxOutstandingNotional",
+  "maxPositionNotional",
+  "grossPnl",
+  "buyAndHoldPnl",
+  "excessPnlOverBuyAndHold",
   "reservedCash",
   "equity",
   "finalEquity",
@@ -57,11 +67,20 @@ const cashKeys = new Set([
   "unrealizedPnl",
   "fees",
   "totalFees",
-  "maxDrawdown",
-  "drawdown",
   "profit",
 ]);
 function metric(key: string, value: unknown) {
+  if (
+    [
+      "drawdown",
+      "maxDrawdown",
+      "precision",
+      "recall",
+      "nearLimitFraction",
+      "fillRate",
+    ].includes(key)
+  )
+    return percent(value);
   return cashKeys.has(key)
     ? money(value)
     : typeof value === "number"
@@ -89,16 +108,22 @@ function validConfig(c: Config) {
       c.baseSize ?? 5,
       c.fixedHalfSpread ?? 3,
     ].every(Number.isFinite) &&
-    Number.isInteger(c.seed) &&
+    Number.isSafeInteger(c.seed) &&
     Number.isInteger(c.steps) &&
     Number.isInteger(c.latencySteps) &&
     Number.isInteger(c.liquidity) &&
     c.seed >= 0 &&
-    c.steps >= 1 &&
+    c.steps >= 10 &&
+    c.steps <= 20000 &&
     c.latencySteps >= 0 &&
+    c.latencySteps <= 100 &&
+    Number.isInteger(c.feeBps) &&
     c.feeBps >= 0 &&
+    c.feeBps <= 100 &&
     c.volatility >= 0 &&
+    c.volatility <= 100 &&
     c.liquidity >= 1 &&
+    c.liquidity <= 1000 &&
     (c.opponentQuantityMultiplier ?? 1) > 0 &&
     (c.riskAversion ?? 0.05) > 0 &&
     (c.arrivalDecay ?? 0.5) > 0 &&
@@ -187,10 +212,12 @@ function Series({
   data,
   lines,
   currency = false,
+  percentage = false,
 }: {
   data: Snapshot[];
   lines: { key: string; label: string; color: string }[];
   currency?: boolean;
+  percentage?: boolean;
 }) {
   const chartData = useMemo(
     () =>
@@ -233,7 +260,9 @@ function Series({
               tickLine={false}
               axisLine={false}
               tick={{ fill: "#929ba7", fontSize: 11 }}
-              tickFormatter={(v) => (currency ? money(v) : number(v, 2))}
+              tickFormatter={(v) =>
+                percentage ? percent(v) : currency ? money(v) : number(v, 2)
+              }
             />
             <Tooltip
               contentStyle={{
@@ -244,7 +273,7 @@ function Series({
               }}
               labelFormatter={(v) => `Step ${v}`}
               formatter={(v, name) => [
-                currency ? money(v) : number(v, 4),
+                percentage ? percent(v) : currency ? money(v) : number(v, 4),
                 name,
               ]}
             />
@@ -361,7 +390,12 @@ function Events({
   );
   return (
     <Panel heading="Event journal" detail={`${events.length} IN SNAPSHOT`}>
-      <div className="table-wrap">
+      <div
+        className="table-wrap"
+        tabIndex={0}
+        role="region"
+        aria-label="Scrollable data table"
+      >
         <table>
           <thead>
             <tr>
@@ -409,6 +443,23 @@ export default function Terminal() {
   const [replayStep, setReplayStep] = useState<number | null>(null);
   const [eventFilter, setEventFilter] = useState("");
   const [health, setHealth] = useState("");
+  const [benchmark, setBenchmark] = useState<{
+    environment: Record<string, unknown>;
+    rows: {
+      group: string;
+      config: { strategy: string };
+      stepsPerSecond: number;
+      latencyP99Ns: number;
+      runtimeMs: number;
+    }[];
+  } | null>(null);
+  const [benchmarkError, setBenchmarkError] = useState("");
+  useEffect(() => {
+    if (view === "Analytics")
+      request<NonNullable<typeof benchmark>>("benchmarks")
+        .then(setBenchmark)
+        .catch((e) => setBenchmarkError(String(e)));
+  }, [view]);
   useEffect(() => {
     const controller = new AbortController();
     let received = false;
@@ -546,7 +597,7 @@ export default function Terminal() {
       setPending("");
     }
   }
-  const pnl = s ? s.realizedPnl + s.unrealizedPnl : undefined;
+  const pnl = netPnl(s);
   return (
     <div className="terminal">
       <a className="skip-link" href="#main">
@@ -663,7 +714,13 @@ export default function Terminal() {
             <div className="controls">
               <button
                 className="primary"
-                disabled={busy || !connected || running || paused}
+                disabled={
+                  busy ||
+                  !connected ||
+                  running ||
+                  paused ||
+                  !validConfig(config)
+                }
                 onClick={() => action("Run", "run", config)}
               >
                 ▶ Run simulation
@@ -711,7 +768,7 @@ export default function Terminal() {
                 <Stat
                   label="Total P&L"
                   value={money(pnl)}
-                  note="Realized + unrealized · currency"
+                  note="Realized + unrealized − fees · currency"
                   tone={(pnl ?? 0) >= 0 ? "green" : "red"}
                 />
                 <Stat
@@ -737,6 +794,7 @@ export default function Terminal() {
                       s
                         ? {
                             fills: s.fills,
+                            fillRate: state?.summary?.fillRate,
                             orders: s.orders,
                             rejections: s.rejections,
                             fees: s.fees,
@@ -783,7 +841,12 @@ export default function Terminal() {
               </div>
               <div className="grid-two">
                 <Panel heading="Recent trades" detail="LATEST SNAPSHOT">
-                  <div className="table-wrap">
+                  <div
+                    className="table-wrap"
+                    tabIndex={0}
+                    role="region"
+                    aria-label="Scrollable data table"
+                  >
                     <table>
                       <thead>
                         <tr>
@@ -827,7 +890,12 @@ export default function Terminal() {
                   {!s?.trades?.length && <Empty>No trades received.</Empty>}
                 </Panel>
                 <Panel heading="Active orders" detail="ENGINE ORDERS">
-                  <div className="table-wrap">
+                  <div
+                    className="table-wrap"
+                    tabIndex={0}
+                    role="region"
+                    aria-label="Scrollable data table"
+                  >
                     <table>
                       <thead>
                         <tr>
@@ -935,7 +1003,7 @@ export default function Terminal() {
                           {
                             key: "steps",
                             label: "Duration (steps)",
-                            min: 1,
+                            min: 10,
                             step: 1,
                           },
                           {
@@ -948,7 +1016,7 @@ export default function Terminal() {
                             key: "feeBps",
                             label: "Fee (basis points)",
                             min: 0,
-                            step: 0.1,
+                            step: 1,
                           },
                           {
                             key: "volatility",
@@ -1034,17 +1102,29 @@ export default function Terminal() {
                         </small>
                       </span>
                     </label>
+                    {!validConfig(config) && (
+                      <p role="alert">
+                        Use 10–20,000 steps, integer fees 0–100 bps, latency
+                        0–100, and valid positive strategy parameters.
+                      </p>
+                    )}
                     <div className="form-footer">
                       <button
                         className="primary"
                         type="submit"
-                        disabled={busy || !connected || running || paused}
+                        disabled={
+                          busy ||
+                          !connected ||
+                          running ||
+                          paused ||
+                          !validConfig(config)
+                        }
                       >
                         Run experiment ↗
                       </button>
                       <button
                         type="button"
-                        disabled={busy || !connected}
+                        disabled={busy || !connected || !validConfig(config)}
                         onClick={compare}
                       >
                         Compare all five strategies
@@ -1184,7 +1264,7 @@ export default function Terminal() {
                   />
                 </Panel>
                 <Panel
-                  heading="Order flow imbalance"
+                  heading="Displayed depth imbalance"
                   detail="ENGINE OBSERVATION"
                 >
                   <Series
@@ -1199,11 +1279,81 @@ export default function Terminal() {
                   />
                 </Panel>
               </div>
+              <div className="grid-two">
+                <Panel
+                  heading="Detection evidence"
+                  detail="PUBLIC OBSERVATIONS"
+                >
+                  <Metrics summary={state?.diagnostics?.toxicityEvidence} />
+                  <p className="insight">
+                    Heuristic score, not a probability of manipulation. Offline
+                    precision/recall uses informed-agent labels only.
+                  </p>
+                </Panel>
+                <Panel
+                  heading="Matured fill markouts"
+                  detail="10 VIRTUAL STEPS · CENTS / UNIT"
+                >
+                  {state?.diagnostics?.markouts?.length ? (
+                    <div
+                      className="table-wrap"
+                      tabIndex={0}
+                      role="region"
+                      aria-label="Scrollable data table"
+                    >
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Fill</th>
+                            <th>Side</th>
+                            <th>Net markout</th>
+                            <th>Selection</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {state.diagnostics.markouts
+                            .slice(-12)
+                            .reverse()
+                            .map((m) => (
+                              <tr key={m.executionId}>
+                                <td>{m.executionId}</td>
+                                <td>{m.side}</td>
+                                <td>{number(m.net, 2)}</td>
+                                <td>{number(m.selection, 2)}</td>
+                              </tr>
+                            ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : (
+                    <Empty>
+                      No matured owned fills. Markouts require ten later steps;
+                      terminal observations are censored.
+                    </Empty>
+                  )}
+                </Panel>
+              </div>
               <Events snapshot={s} />
             </>
           )}
           {view === "Risk" && (
             <>
+              <Panel
+                heading="Independent risk limits"
+                detail="LONG ONLY · NO BORROWING"
+              >
+                <Metrics
+                  summary={{
+                    maxInventory: 200,
+                    maxOrderQuantity: 20,
+                    maxOutstandingOrders: 8,
+                    maxOutstandingNotional: 500000,
+                    maxPositionNotional: 2500000,
+                    maxDrawdown: 0.15,
+                    maxMarketAgeSteps: 50,
+                  }}
+                />
+              </Panel>
               <div className="stats-grid">
                 <Stat
                   label="Risk status"
@@ -1212,8 +1362,8 @@ export default function Terminal() {
                 />
                 <Stat
                   label="Drawdown"
-                  value={money(s?.drawdown)}
-                  note="Currency · engine-reported"
+                  value={percent(s?.drawdown)}
+                  note="Peak-to-current equity decline"
                   tone="red"
                 />
                 <Stat
@@ -1246,6 +1396,12 @@ export default function Terminal() {
                       s
                         ? {
                             cash: s.cash,
+                            availableCash: s.cash - s.reservedCash,
+                            positionNotional: s.inventory * s.mid,
+                            outstandingNotional: s.activeOrders.reduce(
+                              (n, o) => n + o.price * o.quantity,
+                              0,
+                            ),
                             reservedCash: s.reservedCash,
                             equity: s.equity,
                             realizedPnl: s.realizedPnl,
@@ -1265,19 +1421,90 @@ export default function Terminal() {
                   </div>
                 </Panel>
               </div>
-              <Panel heading="Drawdown history" detail="CURRENCY">
+              <Panel heading="Drawdown history" detail="PERCENT OF PEAK">
                 <Series
                   data={history}
                   lines={[
                     { key: "drawdown", label: "Drawdown", color: "#e77d83" },
                   ]}
-                  currency
+                  percentage
                 />
               </Panel>
             </>
           )}
           {view === "Analytics" && (
             <>
+              <Panel
+                heading="Measured system benchmarks"
+                detail="SAVED ARTIFACT · NOT LIVE LATENCY"
+              >
+                {benchmark ? (
+                  <>
+                    <p className="insight">
+                      Reference measurements from the recorded host below. Each
+                      strategy: 45 synthetic runs, 2,000 steps; p99 is averaged
+                      across runs, not a pooled percentile.
+                    </p>
+                    <div
+                      className="table-wrap"
+                      tabIndex={0}
+                      role="region"
+                      aria-label="Scrollable data table"
+                    >
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Strategy</th>
+                            <th>Mean steps / s</th>
+                            <th>Mean run p99 (μs)</th>
+                            <th>Mean runtime (ms)</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {strategies.map((name) => {
+                            const rows = benchmark.rows.filter(
+                              (r) =>
+                                r.group === "out-of-sample" &&
+                                r.config.strategy === name,
+                            );
+                            const mean = (
+                              key:
+                                | "stepsPerSecond"
+                                | "latencyP99Ns"
+                                | "runtimeMs",
+                            ) =>
+                              rows.length
+                                ? rows.reduce((a, r) => a + r[key], 0) /
+                                  rows.length
+                                : undefined;
+                            return (
+                              <tr key={name}>
+                                <td>{title(name)}</td>
+                                <td>{number(mean("stepsPerSecond"), 0)}</td>
+                                <td>
+                                  {number(
+                                    (mean("latencyP99Ns") ?? NaN) / 1000,
+                                    2,
+                                  )}
+                                </td>
+                                <td>{number(mean("runtimeMs"), 2)}</td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                    <Metrics summary={benchmark.environment} />
+                    <a href="/api/benchmarks" download="benchmark.json">
+                      Export recorded benchmark JSON ↗
+                    </a>
+                  </>
+                ) : (
+                  <Empty>
+                    {benchmarkError || "Loading saved benchmark artifact…"}
+                  </Empty>
+                )}
+              </Panel>
               <div className="grid-main">
                 <Panel heading="Portfolio performance" detail="CURRENCY">
                   <Series data={history} lines={equityLines} currency />

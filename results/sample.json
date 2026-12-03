@@ -1,0 +1,802 @@
+{
+  "environment" : {
+    "java" : "21.0.12.1+1-LTS",
+    "vm" : "OpenJDK 64-Bit Server VM",
+    "os" : "Linux 7.3.6-3-cachyos",
+    "arch" : "amd64",
+    "processors" : 12,
+    "maxHeapBytes" : 536870912,
+    "timestampUtc" : "2026-12-03T22:57:49.830793435Z",
+    "input" : "SYNTHETIC; integer cents; no real-world return or annualization claim"
+  },
+  "config" : {
+    "seed" : 42,
+    "steps" : 2000,
+    "strategy" : "ADAPTIVE",
+    "regime" : "MIXED",
+    "latencySteps" : 2,
+    "feeBps" : 1,
+    "volatility" : 2.0,
+    "liquidity" : 30,
+    "defenseEnabled" : true
+  },
+  "summary" : {
+    "opponentWeights" : "REGIME_DRIVEN",
+    "opponentQuantityMultiplier" : 1.0,
+    "strategyOptions" : {
+      "toxicityDefense" : true,
+      "volatilitySpread" : true,
+      "inventorySkew" : true,
+      "trendAdjustment" : true
+    },
+    "strategyParameters" : {
+      "arrivalDecay" : 0.5,
+      "riskAversion" : 0.05,
+      "fixedHalfSpread" : 3.0,
+      "baseSize" : 5
+    },
+    "markouts" : {
+      "horizonSteps" : 10,
+      "maturedFills" : 255,
+      "maturedVolume" : 1069,
+      "censoredFills" : 1,
+      "grossCentsPerUnit" : 1.9363891487371374,
+      "netCentsPerUnit" : 0.8671655753040225,
+      "selectionCentsPerUnit" : -0.8278765201122544
+    },
+    "detection" : {
+      "threshold" : 0.55,
+      "positiveLabel" : "INFORMED synthetic behavior only; post-step score; no prediction claim",
+      "truePositives" : 0,
+      "falsePositives" : 15,
+      "trueNegatives" : 1745,
+      "falseNegatives" : 240,
+      "precision" : 0.0,
+      "recall" : 0.0
+    },
+    "averageInventory" : 52.942,
+    "nearLimitFraction" : 0.0,
+    "fillRatioDefinition" : "execution records / admitted arrival attempts; may exceed one under partial fills",
+    "fillRatio" : 0.32,
+    "completedSteps" : 2000,
+    "stoppedEarly" : false,
+    "initialEquity" : 1500000,
+    "finalEquity" : 1497417,
+    "pnl" : -2583,
+    "grossPnl" : -1436,
+    "buyAndHoldPnl" : -2300,
+    "excessPnlOverBuyAndHold" : -283,
+    "spreadCaptureCentsPerUnit" : 2.7576887232059644,
+    "maxInventory" : 76,
+    "realizedPnl" : -1682,
+    "unrealizedPnl" : 246,
+    "fees" : 1147,
+    "maxDrawdown" : 0.010346560651599621,
+    "fills" : 256,
+    "volume" : 1073,
+    "acceptedOrderQuantity" : 3446,
+    "fillRate" : 0.3113755078351712,
+    "fillRateDefinition" : "filled units / all admitted order units, including subsequently canceled remainder",
+    "orders" : 800,
+    "exchangeSubmissions" : 23648,
+    "rejections" : 43,
+    "inventory" : 55,
+    "meanSpread" : 4.7662932790224035,
+    "sharpe" : -0.23623241128223282,
+    "sharpeDefinition" : "equity-change mean / sample SD * sqrt(steps); Sharpe-like diagnostic, not conventional annualized percentage-return Sharpe",
+    "invariantsVerified" : true,
+    "historySamples" : 1001,
+    "riskStatus" : "OK"
+  },
+  "simulationRuntimeMs" : 235.105608,
+  "stepsPerSecond" : 8506.815371243718,
+  "deterministicReplay" : true,
+  "history" : [ {
+    "step" : 0,
+    "drawdown" : 0.0,
+    "inventory" : 50,
+    "equity" : 1500000,
+    "mid" : 10000,
+    "toxicity" : 0.0
+  }, {
+    "step" : 20,
+    "drawdown" : 3.666617778429621E-5,
+    "inventory" : 52,
+    "equity" : 1499965,
+    "mid" : 9999,
+    "toxicity" : 0.04436700885294917
+  }, {
+    "step" : 40,
+    "drawdown" : 1.0929347764515207E-4,
+    "inventory" : 47,
+    "equity" : 1500383,
+    "mid" : 10007,
+    "toxicity" : 0.07950387636051248
+  }, {
+    "step" : 60,
+    "drawdown" : 3.6852638095764877E-4,
+    "inventory" : 52,
+    "equity" : 1500018,
+    "mid" : 10000,
+    "toxicity" : 0.05316245955444969
+  }, {
+    "step" : 80,
+    "drawdown" : 0.0011655563115640646,
+    "inventory" : 61,
+    "equity" : 1498822,
+    "mid" : 9979,
+    "toxicity" : 0.047008356989882406
+  }, {
+    "step" : 100,
+    "drawdown" : 7.417176528134957E-4,
+    "inventory" : 56,
+    "equity" : 1499458,
+    "mid" : 9990,
+    "toxicity" : 0.13573848473461492
+  }, {
+    "step" : 120,
+    "drawdown" : 0.001664033224685803,
+    "inventory" : 66,
+    "equity" : 1498074,
+    "mid" : 9966,
+    "toxicity" : 0.05543850604015187
+  }, {
+    "step" : 140,
+    "drawdown" : 0.0011415654440876174,
+    "inventory" : 46,
+    "equity" : 1498858,
+    "mid" : 9980,
+    "toxicity" : 0.08660888412472482
+  }, {
+    "step" : 160,
+    "drawdown" : 0.0012848442359608442,
+    "inventory" : 51,
+    "equity" : 1498643,
+    "mid" : 9975,
+    "toxicity" : 0.060217305675525495
+  }, {
+    "step" : 180,
+    "drawdown" : 0.0011968777218805374,
+    "inventory" : 51,
+    "equity" : 1498775,
+    "mid" : 9977,
+    "toxicity" : 0.027399919541273052
+  }, {
+    "step" : 200,
+    "drawdown" : 9.882904574325373E-4,
+    "inventory" : 49,
+    "equity" : 1499088,
+    "mid" : 9983,
+    "toxicity" : 0.4333145422992126
+  }, {
+    "step" : 220,
+    "drawdown" : 0.0011515616388694703,
+    "inventory" : 49,
+    "equity" : 1498843,
+    "mid" : 9978,
+    "toxicity" : 0.185302398342284
+  }, {
+    "step" : 240,
+    "drawdown" : 0.001311500755379119,
+    "inventory" : 59,
+    "equity" : 1498603,
+    "mid" : 9973,
+    "toxicity" : 0.04857617303455252
+  }, {
+    "step" : 260,
+    "drawdown" : 8.410131876465692E-4,
+    "inventory" : 42,
+    "equity" : 1499309,
+    "mid" : 9987,
+    "toxicity" : 0.20183771808488196
+  }, {
+    "step" : 280,
+    "drawdown" : 1.4127955291685633E-4,
+    "inventory" : 39,
+    "equity" : 1500359,
+    "mid" : 10013,
+    "toxicity" : 0.11647194929015407
+  }, {
+    "step" : 300,
+    "drawdown" : 0.0,
+    "inventory" : 34,
+    "equity" : 1501088,
+    "mid" : 10035,
+    "toxicity" : 0.17538108246999579
+  }, {
+    "step" : 320,
+    "drawdown" : 0.0,
+    "inventory" : 34,
+    "equity" : 1501802,
+    "mid" : 10056,
+    "toxicity" : 0.17696825482097667
+  }, {
+    "step" : 340,
+    "drawdown" : 0.0,
+    "inventory" : 34,
+    "equity" : 1502312,
+    "mid" : 10069,
+    "toxicity" : 0.2789516273541653
+  }, {
+    "step" : 360,
+    "drawdown" : 1.1379297265175558E-4,
+    "inventory" : 33,
+    "equity" : 1502558,
+    "mid" : 10075,
+    "toxicity" : 0.10226901346356909
+  }, {
+    "step" : 380,
+    "drawdown" : 1.8433130657623562E-4,
+    "inventory" : 46,
+    "equity" : 1502452,
+    "mid" : 10071,
+    "toxicity" : 0.10233598014334236
+  }, {
+    "step" : 400,
+    "drawdown" : 0.0,
+    "inventory" : 51,
+    "equity" : 1503009,
+    "mid" : 10081,
+    "toxicity" : 0.046832919218779114
+  }, {
+    "step" : 420,
+    "drawdown" : 0.0,
+    "inventory" : 46,
+    "equity" : 1503483,
+    "mid" : 10091,
+    "toxicity" : 0.07909609026372579
+  }, {
+    "step" : 440,
+    "drawdown" : 0.0,
+    "inventory" : 41,
+    "equity" : 1504373,
+    "mid" : 10112,
+    "toxicity" : 0.033246728368270535
+  }, {
+    "step" : 460,
+    "drawdown" : 0.0,
+    "inventory" : 41,
+    "equity" : 1504906,
+    "mid" : 10125,
+    "toxicity" : 1.0392937243764209E-4
+  }, {
+    "step" : 480,
+    "drawdown" : 4.782299116868763E-5,
+    "inventory" : 36,
+    "equity" : 1505480,
+    "mid" : 10140,
+    "toxicity" : 0.04089192264074999
+  }, {
+    "step" : 500,
+    "drawdown" : 4.116316481000876E-5,
+    "inventory" : 31,
+    "equity" : 1506139,
+    "mid" : 10160,
+    "toxicity" : 0.15067318636928326
+  }, {
+    "step" : 520,
+    "drawdown" : 0.0013092542097635042,
+    "inventory" : 35,
+    "equity" : 1504229,
+    "mid" : 10105,
+    "toxicity" : 0.12579297192457922
+  }, {
+    "step" : 540,
+    "drawdown" : 0.002020978607768817,
+    "inventory" : 42,
+    "equity" : 1503157,
+    "mid" : 10075,
+    "toxicity" : 0.04337231752584054
+  }, {
+    "step" : 560,
+    "drawdown" : 0.0030029192650914455,
+    "inventory" : 56,
+    "equity" : 1501678,
+    "mid" : 10046,
+    "toxicity" : 0.48150568735359334
+  }, {
+    "step" : 580,
+    "drawdown" : 0.003439116027674925,
+    "inventory" : 60,
+    "equity" : 1501021,
+    "mid" : 10035,
+    "toxicity" : 0.15137879768296178
+  }, {
+    "step" : 600,
+    "drawdown" : 0.0037929864606383876,
+    "inventory" : 66,
+    "equity" : 1500488,
+    "mid" : 10026,
+    "toxicity" : 0.019531154975538367
+  }, {
+    "step" : 620,
+    "drawdown" : 0.004184036526333471,
+    "inventory" : 59,
+    "equity" : 1499899,
+    "mid" : 10017,
+    "toxicity" : 0.008781820319276832
+  }, {
+    "step" : 640,
+    "drawdown" : 0.004306198176737368,
+    "inventory" : 49,
+    "equity" : 1499715,
+    "mid" : 10014,
+    "toxicity" : 0.4784883507459158
+  }, {
+    "step" : 660,
+    "drawdown" : 0.0043546644836910875,
+    "inventory" : 49,
+    "equity" : 1499642,
+    "mid" : 10011,
+    "toxicity" : 0.09251198212689882
+  }, {
+    "step" : 680,
+    "drawdown" : 0.004324124071090113,
+    "inventory" : 59,
+    "equity" : 1499688,
+    "mid" : 10011,
+    "toxicity" : 0.19856778077527898
+  }, {
+    "step" : 700,
+    "drawdown" : 0.004321468383037855,
+    "inventory" : 42,
+    "equity" : 1499692,
+    "mid" : 10010,
+    "toxicity" : 0.0896064208009346
+  }, {
+    "step" : 720,
+    "drawdown" : 0.004384540974278997,
+    "inventory" : 49,
+    "equity" : 1499597,
+    "mid" : 10007,
+    "toxicity" : 0.06880395781248612
+  }, {
+    "step" : 740,
+    "drawdown" : 0.004417073152919166,
+    "inventory" : 49,
+    "equity" : 1499548,
+    "mid" : 10006,
+    "toxicity" : 0.11203582560075714
+  }, {
+    "step" : 760,
+    "drawdown" : 0.004559816385728067,
+    "inventory" : 54,
+    "equity" : 1499333,
+    "mid" : 10002,
+    "toxicity" : 0.09122325424834385
+  }, {
+    "step" : 780,
+    "drawdown" : 0.004141545517497332,
+    "inventory" : 59,
+    "equity" : 1499963,
+    "mid" : 10012,
+    "toxicity" : 0.08444521142189916
+  }, {
+    "step" : 800,
+    "drawdown" : 0.005203820738400785,
+    "inventory" : 65,
+    "equity" : 1498363,
+    "mid" : 9985,
+    "toxicity" : 0.0710796232956696
+  }, {
+    "step" : 820,
+    "drawdown" : 0.005280835691916285,
+    "inventory" : 60,
+    "equity" : 1498247,
+    "mid" : 9980,
+    "toxicity" : 0.19878140954516196
+  }, {
+    "step" : 840,
+    "drawdown" : 0.005048462987343655,
+    "inventory" : 55,
+    "equity" : 1498597,
+    "mid" : 9986,
+    "toxicity" : 0.3077834594299688
+  }, {
+    "step" : 860,
+    "drawdown" : 0.004610274458720981,
+    "inventory" : 55,
+    "equity" : 1499257,
+    "mid" : 9998,
+    "toxicity" : 0.00433297459682194
+  }, {
+    "step" : 880,
+    "drawdown" : 0.005307392572438871,
+    "inventory" : 55,
+    "equity" : 1498207,
+    "mid" : 9980,
+    "toxicity" : 0.06295451645157177
+  }, {
+    "step" : 900,
+    "drawdown" : 0.005566322157534088,
+    "inventory" : 55,
+    "equity" : 1497817,
+    "mid" : 9971,
+    "toxicity" : 0.13519459197803566
+  }, {
+    "step" : 920,
+    "drawdown" : 0.005634706124879747,
+    "inventory" : 56,
+    "equity" : 1497714,
+    "mid" : 9969,
+    "toxicity" : 0.04729865465092155
+  }, {
+    "step" : 940,
+    "drawdown" : 0.004932276635057339,
+    "inventory" : 55,
+    "equity" : 1498772,
+    "mid" : 9989,
+    "toxicity" : 0.15195494263468634
+  }, {
+    "step" : 960,
+    "drawdown" : 0.00566790222553298,
+    "inventory" : 55,
+    "equity" : 1497664,
+    "mid" : 9968,
+    "toxicity" : 0.07070780487468062
+  }, {
+    "step" : 980,
+    "drawdown" : 0.007796436199418271,
+    "inventory" : 63,
+    "equity" : 1494458,
+    "mid" : 9914,
+    "toxicity" : 0.1463988440617897
+  }, {
+    "step" : 1000,
+    "drawdown" : 0.006790594349625315,
+    "inventory" : 60,
+    "equity" : 1495973,
+    "mid" : 9938,
+    "toxicity" : 0.751089041882038
+  }, {
+    "step" : 1020,
+    "drawdown" : 0.007609874113747103,
+    "inventory" : 53,
+    "equity" : 1494739,
+    "mid" : 9916,
+    "toxicity" : 0.22122667219466519
+  }, {
+    "step" : 1040,
+    "drawdown" : 0.007910630785665392,
+    "inventory" : 53,
+    "equity" : 1494286,
+    "mid" : 9907,
+    "toxicity" : 0.1557262358268657
+  }, {
+    "step" : 1060,
+    "drawdown" : 0.008122421907833018,
+    "inventory" : 57,
+    "equity" : 1493967,
+    "mid" : 9897,
+    "toxicity" : 0.19864397938722925
+  }, {
+    "step" : 1080,
+    "drawdown" : 0.008630986169840546,
+    "inventory" : 52,
+    "equity" : 1493201,
+    "mid" : 9879,
+    "toxicity" : 0.03240186945050763
+  }, {
+    "step" : 1100,
+    "drawdown" : 0.008133044660042053,
+    "inventory" : 52,
+    "equity" : 1493951,
+    "mid" : 9889,
+    "toxicity" : 0.01650074868566884
+  }, {
+    "step" : 1120,
+    "drawdown" : 0.008038767734186872,
+    "inventory" : 46,
+    "equity" : 1494093,
+    "mid" : 9891,
+    "toxicity" : 0.08866161962276378
+  }, {
+    "step" : 1140,
+    "drawdown" : 0.007916606083782975,
+    "inventory" : 46,
+    "equity" : 1494277,
+    "mid" : 9895,
+    "toxicity" : 4.6633335728175825E-4
+  }, {
+    "step" : 1160,
+    "drawdown" : 0.007641742370374206,
+    "inventory" : 46,
+    "equity" : 1494691,
+    "mid" : 9904,
+    "toxicity" : 2.0520332739403633E-5
+  }, {
+    "step" : 1180,
+    "drawdown" : 0.008211387457583682,
+    "inventory" : 51,
+    "equity" : 1493833,
+    "mid" : 9886,
+    "toxicity" : 0.1651318229846864
+  }, {
+    "step" : 1200,
+    "drawdown" : 0.008519447271645683,
+    "inventory" : 56,
+    "equity" : 1493369,
+    "mid" : 9877,
+    "toxicity" : 0.13351673076272558
+  }, {
+    "step" : 1220,
+    "drawdown" : 0.00842052289169905,
+    "inventory" : 58,
+    "equity" : 1493518,
+    "mid" : 9878,
+    "toxicity" : 0.0785411423333551
+  }, {
+    "step" : 1240,
+    "drawdown" : 0.008204084315439971,
+    "inventory" : 45,
+    "equity" : 1493844,
+    "mid" : 9884,
+    "toxicity" : 0.4288353195089077
+  }, {
+    "step" : 1260,
+    "drawdown" : 0.008105159935493338,
+    "inventory" : 42,
+    "equity" : 1493993,
+    "mid" : 9887,
+    "toxicity" : 0.014266688182230829
+  }, {
+    "step" : 1280,
+    "drawdown" : 0.008657543050363132,
+    "inventory" : 51,
+    "equity" : 1493161,
+    "mid" : 9869,
+    "toxicity" : 0.0688160669204895
+  }, {
+    "step" : 1300,
+    "drawdown" : 0.009108346097234035,
+    "inventory" : 55,
+    "equity" : 1492482,
+    "mid" : 9855,
+    "toxicity" : 0.03375063042276639
+  }, {
+    "step" : 1320,
+    "drawdown" : 0.010022566709224068,
+    "inventory" : 66,
+    "equity" : 1491105,
+    "mid" : 9832,
+    "toxicity" : 0.02144895643084018
+  }, {
+    "step" : 1340,
+    "drawdown" : 0.01013410560741893,
+    "inventory" : 61,
+    "equity" : 1490937,
+    "mid" : 9829,
+    "toxicity" : 0.06948263678791304
+  }, {
+    "step" : 1360,
+    "drawdown" : 0.009772932032311757,
+    "inventory" : 48,
+    "equity" : 1491481,
+    "mid" : 9839,
+    "toxicity" : 0.33186033751952293
+  }, {
+    "step" : 1380,
+    "drawdown" : 0.00946686398428895,
+    "inventory" : 43,
+    "equity" : 1491942,
+    "mid" : 9848,
+    "toxicity" : 0.23212067974794998
+  }, {
+    "step" : 1400,
+    "drawdown" : 0.004369934689991575,
+    "inventory" : 52,
+    "equity" : 1499619,
+    "mid" : 9994,
+    "toxicity" : 0.10734426022183448
+  }, {
+    "step" : 1420,
+    "drawdown" : 0.004067850174047156,
+    "inventory" : 47,
+    "equity" : 1500074,
+    "mid" : 10002,
+    "toxicity" : 0.04007679865275306
+  }, {
+    "step" : 1440,
+    "drawdown" : 0.003870001414153888,
+    "inventory" : 47,
+    "equity" : 1500372,
+    "mid" : 10008,
+    "toxicity" : 0.28870731699186186
+  }, {
+    "step" : 1460,
+    "drawdown" : 0.0035141392151512314,
+    "inventory" : 49,
+    "equity" : 1500908,
+    "mid" : 10019,
+    "toxicity" : 0.0844247181331449
+  }, {
+    "step" : 1480,
+    "drawdown" : 0.003286413964670054,
+    "inventory" : 49,
+    "equity" : 1501251,
+    "mid" : 10026,
+    "toxicity" : 0.31786216989945737
+  }, {
+    "step" : 1500,
+    "drawdown" : 0.0036907424706264305,
+    "inventory" : 54,
+    "equity" : 1500642,
+    "mid" : 10014,
+    "toxicity" : 0.1178322065871267
+  }, {
+    "step" : 1520,
+    "drawdown" : 0.0036455957737380335,
+    "inventory" : 49,
+    "equity" : 1500710,
+    "mid" : 10015,
+    "toxicity" : 0.02358359017510469
+  }, {
+    "step" : 1540,
+    "drawdown" : 0.003932410083381965,
+    "inventory" : 54,
+    "equity" : 1500278,
+    "mid" : 10006,
+    "toxicity" : 0.004577865824010204
+  }, {
+    "step" : 1560,
+    "drawdown" : 0.0035818592604838265,
+    "inventory" : 50,
+    "equity" : 1500806,
+    "mid" : 10015,
+    "toxicity" : 0.027988255852759172
+  }, {
+    "step" : 1580,
+    "drawdown" : 0.003437124261635731,
+    "inventory" : 50,
+    "equity" : 1501024,
+    "mid" : 10019,
+    "toxicity" : 0.020817118201872622
+  }, {
+    "step" : 1600,
+    "drawdown" : 0.0037099962090053054,
+    "inventory" : 55,
+    "equity" : 1500613,
+    "mid" : 10011,
+    "toxicity" : 0.13758568427811013
+  }, {
+    "step" : 1620,
+    "drawdown" : 0.004243125585496226,
+    "inventory" : 60,
+    "equity" : 1499810,
+    "mid" : 9997,
+    "toxicity" : 0.44121081253271216
+  }, {
+    "step" : 1640,
+    "drawdown" : 0.005145395601251095,
+    "inventory" : 67,
+    "equity" : 1498451,
+    "mid" : 9976,
+    "toxicity" : 0.5782591717218958
+  }, {
+    "step" : 1660,
+    "drawdown" : 0.005420259314659863,
+    "inventory" : 70,
+    "equity" : 1498037,
+    "mid" : 9970,
+    "toxicity" : 0.12084155557655726
+  }, {
+    "step" : 1680,
+    "drawdown" : 0.004806131452575055,
+    "inventory" : 61,
+    "equity" : 1498962,
+    "mid" : 9984,
+    "toxicity" : 0.46869272550481594
+  }, {
+    "step" : 1700,
+    "drawdown" : 0.005645328877088782,
+    "inventory" : 65,
+    "equity" : 1497698,
+    "mid" : 9964,
+    "toxicity" : 0.22133061637709817
+  }, {
+    "step" : 1720,
+    "drawdown" : 0.0053107121825041945,
+    "inventory" : 61,
+    "equity" : 1498202,
+    "mid" : 9972,
+    "toxicity" : 0.171288793015565
+  }, {
+    "step" : 1740,
+    "drawdown" : 0.005369801241666949,
+    "inventory" : 58,
+    "equity" : 1498113,
+    "mid" : 9970,
+    "toxicity" : 0.21871323262980516
+  }, {
+    "step" : 1760,
+    "drawdown" : 0.00575620385327058,
+    "inventory" : 58,
+    "equity" : 1497531,
+    "mid" : 9959,
+    "toxicity" : 0.174659691574012
+  }, {
+    "step" : 1780,
+    "drawdown" : 0.005304072962373548,
+    "inventory" : 63,
+    "equity" : 1498212,
+    "mid" : 9970,
+    "toxicity" : 0.08885747404405954
+  }, {
+    "step" : 1800,
+    "drawdown" : 0.005496610346162298,
+    "inventory" : 61,
+    "equity" : 1497922,
+    "mid" : 9965,
+    "toxicity" : 0.12924986462209456
+  }, {
+    "step" : 1820,
+    "drawdown" : 0.006044346006940641,
+    "inventory" : 67,
+    "equity" : 1497097,
+    "mid" : 9950,
+    "toxicity" : 0.41583032773798695
+  }, {
+    "step" : 1840,
+    "drawdown" : 0.006436723916661853,
+    "inventory" : 71,
+    "equity" : 1496506,
+    "mid" : 9941,
+    "toxicity" : 0.052387782802053105
+  }, {
+    "step" : 1860,
+    "drawdown" : 0.006531000842517035,
+    "inventory" : 71,
+    "equity" : 1496364,
+    "mid" : 9939,
+    "toxicity" : 0.09239534532213237
+  }, {
+    "step" : 1880,
+    "drawdown" : 0.0064772231594587976,
+    "inventory" : 66,
+    "equity" : 1496445,
+    "mid" : 9940,
+    "toxicity" : 0.0029779113469941237
+  }, {
+    "step" : 1900,
+    "drawdown" : 0.006021772658496442,
+    "inventory" : 61,
+    "equity" : 1497131,
+    "mid" : 9951,
+    "toxicity" : 0.015208937898648994
+  }, {
+    "step" : 1920,
+    "drawdown" : 0.005778777201714777,
+    "inventory" : 61,
+    "equity" : 1497497,
+    "mid" : 9957,
+    "toxicity" : 0.09641613210762245
+  }, {
+    "step" : 1940,
+    "drawdown" : 0.005964675365372882,
+    "inventory" : 64,
+    "equity" : 1497217,
+    "mid" : 9952,
+    "toxicity" : 0.11191257111725295
+  }, {
+    "step" : 1960,
+    "drawdown" : 0.005951396925111588,
+    "inventory" : 64,
+    "equity" : 1497237,
+    "mid" : 9952,
+    "toxicity" : 0.04799517579704639
+  }, {
+    "step" : 1980,
+    "drawdown" : 0.005891643943935769,
+    "inventory" : 64,
+    "equity" : 1497327,
+    "mid" : 9953,
+    "toxicity" : 0.08382834384027696
+  }, {
+    "step" : 2000,
+    "drawdown" : 0.00583189096275995,
+    "inventory" : 55,
+    "equity" : 1497417,
+    "mid" : 9954,
+    "toxicity" : 0.1431375815371118
+  } ]
+}

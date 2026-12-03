@@ -94,16 +94,16 @@ This checklist is deliberately unfilled. Research text must not substitute for i
 
 | Claim to verify after integration | Exact source/test/result required | Status at research handoff |
 |---|---|---|
-| Matching priority, partial fill and cancel semantics | Matcher symbols and tests, with source lines | Not crosschecked |
-| Integer cents, fee rounding, reservations and overflow | Ledger implementation and invariant evidence | Not crosschecked |
-| Inventory convention: long-only versus signed AS inventory | Configuration and quote/risk guards | Not crosschecked |
-| AS approximation versus custom heuristic | Exact equation-to-code mapping and units | Not crosschecked |
-| OFI versus signed-volume proxy | Feature update equation, window, causal timing | Not crosschecked |
-| Queue-weighted proxy versus fitted Stoikov model | Estimator source and calibration procedure | Not crosschecked |
-| Toxicity heuristic and markout maturity | Score definition, available information, tests | Not crosschecked |
-| Deterministic replay including RNG/time | Replay artifact/hash and repeated-run evidence | Not crosschecked |
-| Actual dependencies and licenses | Locked manifest/dependency tree/notices | Not crosschecked |
-| Performance/profitability claims | Executed commands, environment and raw results | Not crosschecked |
+| Matching priority, partial fill and cancel semantics | OrderBook.submit/amend/expire; OrderBookTest/stateful oracle | Crosschecked; explicit STP/priority rules documented |
+| Integer cents, fee rounding, reservations and overflow | Money/Ledger/RiskManager/FillProcessor; overflow regressions | Crosschecked for local passive settlement |
+| Inventory convention: long-only versus signed AS inventory | RiskManager/Ledger; target-relative inventory in Strategies | Long-only funded model, not paper shorting assumption |
+| AS approximation versus custom heuristic | Strategies.create; STRATEGY_DESIGN numerical example | Bounded effective-horizon approximation; no optimality proof |
+| OFI versus signed-volume proxy | ToxicityMonitor.observe/trade; AnalyticsTest | Signed-volume/depth heuristic, not canonical CKS OFI |
+| Queue-weighted proxy versus fitted Stoikov model | PublicMarket.microprice; StrategiesTest | Weighted touch only; no fitted transition model |
+| Toxicity heuristic and markout maturity | ToxicityMonitor/MarkoutTracker; AnalyticsTest | Public evidence; ten-step offline maturity and censoring |
+| Deterministic replay including RNG/time | SimulatorTest; separate-process replay; profile parity | Tested under pinned supported runtime, timings excluded |
+| Actual dependencies and licenses | pom, npm lock, wrapper checksum, pinned image digests | Original MIT source; dependencies retain their licenses; no copied exchange code |
+| Performance/profitability claims | results/benchmark.json/jmh.json/build-timings.json | Measured synthetic outcomes; losses and limits in BENCHMARKS |
 | Tournament interoperability | Published protocol plus adapter validation | Protocol unavailable in brief |
 
 ## Sources

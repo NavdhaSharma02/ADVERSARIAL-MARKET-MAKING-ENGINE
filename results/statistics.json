@@ -1,0 +1,17 @@
+{
+  "seedBlockDifferences": [
+    44.83111111111111,
+    45.37333333333334,
+    23.46888888888889,
+    45.028888888888886,
+    27.314444444444444
+  ],
+  "mean": 37.20333333333333,
+  "bootstrap95Percentile": [
+    28.55,
+    45.12711111111111
+  ],
+  "resamples": 3125,
+  "unit": "major currency units",
+  "method": "exhaustive five-seed block bootstrap; exploratory conditional inference"
+}

@@ -1,0 +1,41 @@
+# Final independent and integration audit
+
+Date:2026-12-04. Scope: local Java simulator/agent, funded ledger/risk, REST/SSE, Next terminal, builds/tests/measurements/docs and all applicable four-page assessment mandates. The PDF was re-read after implementation. A separate read-only AI reviewer inspected the original integrated core; the parent reproduced/corrected findings and then ran a sequential delivery verification. No formal proof, production certification or candidate personal review is implied.
+
+## Findings and disposition
+
+| Area / observed finding | Disposition and evidence | Status |
+|---|---|---|
+| Sell could settle beyond long cash range after matching | Passive aggregate sell proceeds checked before admission; genuine reviewer counterexample/regression | PASS supported local passive model |
+| Valid individual orders could overflow aggregate depth | Preflight same-level total; rejected submit/amend preserves old book | PASS |
+| Multiple book reads decayed “per-step” volatility more than once | One completed-step update; fixed-mid expected sqrt(.94) regression | PASS |
+| Explicit mixture string varied across JVM processes | Enum-ordered structured weights; four independent JVMs | PASS |
+| Zero variance ratio returned plausible0 | Nullable undefined Sharpe-like metric, unit test | PASS |
+| UI net P&L omitted fees/drawdown had money units | Fee-aware formatter/percent units; Node and browser equity reconciliation | PASS |
+| Idle SSE never connected under gzip proxy | Reproduced10 header bytes/2s vs direct2232; compression disabled; idle gzip/system/browser regression | PASS |
+| Docker COPY overwrote npm dependency tree | Context-specific .dockerignore; rebuilt and started actual images | PASS |
+| Contrast/keyboard scroll issues | Actual axe findings corrected; seven-view scan0 violations | PASS automated; manual screen-reader BLOCKED by unperformed human review |
+| Fractional JSON integer coercion/unknown fields | Strict deserialization and API regression | PASS |
+| Emergency shutdown left state inspectable but not canceled | Simulator.stop cancels/clears/releases/verifies; unit/API/browser checks | PASS |
+| Generalization/profit claim | Paired regimes/seeds, losses, fees and funded buy-and-hold comparison preserved | PASS experiment; real-world/tournament profitability UNVERIFIED |
+| Simulated fairness | Actual finite FIFO/public-only inputs; LP refresh and competitor timing assumptions explicit | PARTIAL realism; further policy sensitivity/calibration needed |
+| Memory at10×/max duration | 2k/20k repeated runs and filled100k stress; historical IDs still grow | PASS bounded evidence; unlimited-duration operation not claimed |
+| Historic data/tournament adapter/reconnect | Local synchronous adapter only; checklist and missing specs documented | PARTIAL historical; BLOCKED official protocol/access |
+| Deadline/repository/final frozen SHA | Candidate header and source checkpoints; no push; exact final SHA outside content | PARTIAL external submission steps; calendar date/reviewer access must be confirmed |
+| Technical mastery | First-principles guides/Q&A/demo/live exercises supplied | PASS material; candidate mastery needs personal practice |
+
+## Actual verification
+
+results/verification.json records sequential commands, actual exit codes/durations, **43 Java test methods,0 failures/errors/skips**,690 generated jqwik checks,3 frontend regressions, complete two-fork/five-measurement JMH data, profile/unprofile financial parity, root HTTP/SSE/scenario checks, four-JVM replay and actual container browser QA. The browser covers seven views, inputs/opponents/parameters, pause/resume/stop, replay, comparison, audit controls, download, responsive375/768 and disconnection. Zero automated axe violations is not full accessibility certification. First screenshots are baselines; visual regression is INCONCLUSIVE.
+
+Cold/warm make run timing includes Maven distribution/artifact downloads for the cold case with preinstalled Java/tools, and excludes those explicitly stated installation prerequisites. Docker build/start is separately executed and recorded. Initial no-space and packaging failures were not counted as success. Final measured tables and actual raw artifacts are in BENCHMARKS/results. No remote CI run or push is claimed.
+
+## Remaining material limits
+
+Single asset, funded long-only inventory, regular synthetic depth refresh, no globally funded counterparties, no durable event store/crash recovery, no historical adapter, no official wire protocol, no live account, no calibrated flow probability, no cross-platform runtime determinism proof, no isolated hardware/hostile-HTTP saturation test and growing deduplication memory. Risk is a quantity/admission guarantee under passive settlement; it cannot prevent mark-to-market price risk or guarantee breaker liquidation at its threshold. See KNOWN_LIMITATIONS and TOURNAMENT_INTEGRATION.
+
+## Graph/source evidence
+
+Tier2 graph verification was refreshed after substantial integration. Final generation2026-12-03T23:05:31Z (background metadata refreshed subsequently) reports no recorded Java coverage gaps. page.tsx has two JSX ampersand parse ranges769/1520; these ranges were read directly, and production TypeScript/build/browser tests pass. Graph edges included heuristic false associations to config keys; material conclusions used exact source/tests. Best-effort clean coverage is not proof of completeness. Image/generated/build artifacts are intentionally excluded from structural indexing.
+
+Disposition: **working verified local delivery; external submission/tournament and realism limits explicitly open**. No failing mandatory local check is relabeled a success. The assessment matrix classifies each requirement and limitation separately.

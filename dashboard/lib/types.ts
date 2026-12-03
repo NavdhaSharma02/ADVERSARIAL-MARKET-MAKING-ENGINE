@@ -103,6 +103,20 @@ export interface State {
   history: Snapshot[];
   summary: Record<string, unknown> | null;
   error: string | null;
+  runOptions?: Record<string, unknown>;
+  diagnostics?: {
+    toxicityEvidence?: Record<string, number>;
+    markouts?: {
+      executionId: string;
+      time: number;
+      horizon: number;
+      side: string;
+      quantity: number;
+      gross: number;
+      net: number;
+      selection: number;
+    }[];
+  };
 }
 export interface Comparison {
   strategy: string;
@@ -142,3 +156,14 @@ export const title = (value: string) =>
     .replaceAll("_", " ")
     .toLowerCase()
     .replace(/^./, (c) => c.toUpperCase());
+
+export const percent = (value: unknown) =>
+  typeof value === "number" && Number.isFinite(value)
+    ? `${(value * 100).toFixed(2)}%`
+    : "—";
+export const netPnl = (
+  s:
+    | Pick<Snapshot, "realizedPnl" | "unrealizedPnl" | "fees">
+    | null
+    | undefined,
+) => (s ? s.realizedPnl + s.unrealizedPnl - s.fees : undefined);

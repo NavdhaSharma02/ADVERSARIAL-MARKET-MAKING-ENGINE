@@ -1,0 +1,25 @@
+{
+  "prerequisites": "Java21 installed; make/curl/unzip and internet available. JDK installation excluded. Fresh project Maven distribution/artifact caches for cold run; OS/network caches not controlled. Shared interactive Linux host.",
+  "environmentOverrides": {
+    "MAVEN_USER_HOME": ".tools/cold-maven-home",
+    "MAVEN_ARGS": "-Dmaven.repo.local=.tools/cold-m2"
+  },
+  "runs": [
+    {
+      "kind": "cold",
+      "seconds": 77.83045551300165,
+      "exitCode": 0,
+      "under180Seconds": true,
+      "command": "make run",
+      "cache": "empty Maven distribution+artifact cache"
+    },
+    {
+      "kind": "warm",
+      "seconds": 16.770031430991367,
+      "exitCode": 0,
+      "under180Seconds": true,
+      "command": "make run",
+      "cache": "same cached distribution+artifacts and target"
+    }
+  ]
+}

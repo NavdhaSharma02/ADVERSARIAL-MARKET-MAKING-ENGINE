@@ -182,9 +182,9 @@ Inventory limits, open-order reservations, size caps, stale-data stops, finite-v
 
 For N independent held-out scenario outcomes, a sample mean and sample standard deviation describe simulated P&L dispersion. Serially correlated fills within one run are not N independent trials. Report per-scenario seed counts and distributions before any confidence interval. Annualized Sharpe requires an explicit time scale and justified return aggregation; it should not be fabricated from arbitrary event ticks. Heavy tails and rare loss regimes can make a short Monte Carlo sample misleading.
 
-## Implementation crosscheck — required before claims of parity
+## Implementation crosscheck
 
-The integration owner must fill in exact source symbols, parameters and test outputs for: AS equation variant and units; q versus q−q*; volatility convention; tick rounding; OFI versus volume proxy; fees/reservations; overflow; markout horizon/maturity; deterministic event ordering; and terminal inventory treatment. None is verified by this research document. The equations above support review and independent expected-value examples, not a claim that code or tests already exist.
+`Strategies.create`: target-relative q−50; gamma/k from StrategyParameters; effective horizon clamp(remaining/1000,.05,1) virtual steps, not total remaining session. `Simulator` updates EWMA observed midpoint variance once per completed step after the audit correction. `PublicMarket.microprice` is displayed-size weighted touch. `ToxicityMonitor` is a signed-volume/depth heuristic, not canonical CKS OFI. Quotes floor bids/ceil asks; default exchange tick/lot1 with configurable OrderBook increments. Ledger/FillProcessor use separate rounded-up per-execution fees; RiskManager reserves per-unit worst-case split fees. Money uses checked long and BigInteger intermediate arithmetic. MarkoutTracker matures10-step public marks offline and excludes terminal censoring; end inventory is marked without liquidation. Numeric regression examples and deterministic scenario/API/property tests are in TESTING.md and results/verification.json. No parity with the paper's full optimization problem is claimed.
 
 ## Sources
 
