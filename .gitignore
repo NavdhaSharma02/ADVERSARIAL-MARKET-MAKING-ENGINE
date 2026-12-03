@@ -1,0 +1,8 @@
+target/
+dashboard/node_modules/
+dashboard/.next/
+.tools/
+*.jfr
+*.log
+.env*
+!.env.example
