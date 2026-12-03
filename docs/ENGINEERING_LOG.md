@@ -24,3 +24,8 @@
 - Final sequential verification records43 Java methods,690 generated property checks,3 frontend regressions, four independent JVM replay, profile/unprofile financial summary parity, all system/scenario/submission checks and seven-view browser evidence. Actual commands/durations are in verification.json.
 - Documentation, traceability, mathematical examples, ADRs, source map, interview/defense/resume material and truthful AI audit were maintained during implementation and aligned at delivery. SUBMISSION word count is automatically checked. No credentials, real-money connection or remote push were used.
 - Remaining external work: coordinator calendar cutoff/reviewer repository access/frozen SHA submission and official tournament specification. Optional historical replay, real-data calibration, durable recovery and production hardening remain explicit limitations.
+
+## Verified implementation checkpoint
+- Committed the verified implementation/evidence as15bf9fc590eeaf44b69b153f0ebffb3ae4c2ed67, with no push. Final documentation/measurement packaging follows in a separate commit. SUBMISSION identifies this reviewed base, while the actual final frozen SHA is supplied separately to avoid self-reference.
+- Repeated the cold/warm experiment against the verified implementation checkpoint with empty distribution/artifact caches:36.08s/7.33s, both exit0. Preserved initial77.83s/16.77s as separate observations; OS/network caches and host contention are not controlled.
+- Final live dashboard benchmark artifact was synchronized to the preserved host JSON and equality verified.

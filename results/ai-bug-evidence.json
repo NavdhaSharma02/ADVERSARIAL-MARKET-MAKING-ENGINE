@@ -1,0 +1,47 @@
+{
+  "originalCoreCheckpoint": "fe6d282",
+  "originalDashboardCheckpoint": "7aeb9de",
+  "findings": [
+    {
+      "issue": "passiveSellSettlementOverflow",
+      "cash": "Long.MAX_VALUE-100",
+      "inventory": 1,
+      "mark": 100,
+      "sellPrice": 101,
+      "observed": "Risk accepted; book consumed order; Ledger threw ArithmeticException before balance mutation",
+      "regression": "RiskManagerTest.unrepresentablePassiveSellSettlementIsRejectedBeforeMatching"
+    },
+    {
+      "issue": "aggregateDepthOverflow",
+      "orders": [
+        {
+          "price": 1,
+          "quantity": "Long.MAX_VALUE"
+        },
+        {
+          "price": 1,
+          "quantity": 1
+        }
+      ],
+      "observed": "Original book accepted both; depth query overflowed",
+      "regression": "OrderBookTest.aggregateQuantityOverflowRejectsWithoutMutation"
+    },
+    {
+      "issue": "volatilityUpdateClock",
+      "initialSigma": 1,
+      "unchangedMidSteps": 1,
+      "originalObservedSigma": 0.94,
+      "correctExpectedSigma": 0.9695359714832658
+    },
+    {
+      "issue": "proxySseGzipBuffering",
+      "requestHeader": "Accept-Encoding: gzip",
+      "proxyContentEncoding": "gzip",
+      "proxyBytesInTwoSeconds": 10,
+      "directApiBytesInTwoSeconds": 2232,
+      "correction": "next.config.ts compress:false",
+      "regression": "tests/integration/stream_proxy.py"
+    }
+  ],
+  "provenance": "Actual separate AI review/source inspection and executed reproductions recorded in the engineering session; no candidate personal review claimed."
+}

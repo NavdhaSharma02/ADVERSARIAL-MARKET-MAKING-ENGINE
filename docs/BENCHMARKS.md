@@ -71,8 +71,8 @@ JMH error is its harness confidence estimate, not an application p99. An explora
 
 ## Build timing and reproduction
 
-- Cold make run: **77.83s**, exit 0, below180s=True.
-- Warm make run: **16.77s**, exit 0, below180s=True.
+- Cold make run: **36.08s**, exit 0, below180s=True.
+- Warm make run: **7.33s**, exit 0, below180s=True.
 
 Cold means empty Maven distribution/artifact caches; installed Java21, make/curl/unzip/network are prerequisites. OS/network caches were uncontrolled. Java installation, Docker image pulls and frontend installation are excluded from the core command, explicitly rather than hidden. Warm reuses those caches and target. Later additive metric publication leaves these prerequisites unchanged; final make run/test checks are separately recorded. Container build/start has its own actual elapsed result in verification.json.
 

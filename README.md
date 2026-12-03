@@ -16,7 +16,7 @@ make run
 
 Prerequisites: **Java 21**, make, curl or wget, unzip, and internet for initial Maven dependencies. Set `JAVA_HOME` on a new machine; the helper also discovers the installed Temurin path on this Linux host. The checked-in Maven Wrapper pins Maven 3.9.11 and verifies its distribution SHA-256. No system Maven is needed.
 
-The command builds, runs the Java tests, evaluates 2,000 synthetic steps with ADAPTIVE/MIXED seed 42, checks every-step invariants and identical replay, prints real results, saves `results/sample.json`, then exits. Measured cold dependency/distribution-cache build **77.83 s**, warm **16.77 s**, both below three minutes. Java installation and Docker/frontend downloads are separate prerequisites; OS/network caches were uncontrolled. See [timing evidence](results/build-timings.json).
+The command builds, runs the Java tests, evaluates 2,000 synthetic steps with ADAPTIVE/MIXED seed 42, checks every-step invariants and identical replay, prints real results, saves `results/sample.json`, then exits. Frozen-source cold dependency/distribution-cache build **36.08 s**, warm **7.33 s** (initial experiments:77.83 s/16.77 s), both below three minutes. Java installation and Docker/frontend downloads are separate prerequisites; OS/network caches were uncontrolled. See [timing evidence](results/build-timings.json).
 
 An actual financial extract from the generated sample (prices and money are integer cents):
 

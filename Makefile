@@ -25,5 +25,7 @@ dashboard:
 	cd dashboard && npm ci && npm run dev -- --hostname 127.0.0.1
 demo:
 	docker compose up --build
+verify-release:
+	source scripts/env.sh; python3 scripts/final_verify.py
 clean:
 	source scripts/env.sh; ./mvnw -q clean

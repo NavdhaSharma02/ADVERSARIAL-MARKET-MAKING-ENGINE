@@ -7,6 +7,24 @@
   "runs": [
     {
       "kind": "cold",
+      "seconds": 36.08081425099226,
+      "exitCode": 0,
+      "under180Seconds": true,
+      "command": "make run",
+      "cache": "empty Maven distribution+artifact cache"
+    },
+    {
+      "kind": "warm",
+      "seconds": 7.3340796349948505,
+      "exitCode": 0,
+      "under180Seconds": true,
+      "command": "make run",
+      "cache": "same cached distribution+artifacts and target"
+    }
+  ],
+  "initialExperimentRuns": [
+    {
+      "kind": "cold",
       "seconds": 77.83045551300165,
       "exitCode": 0,
       "under180Seconds": true,
@@ -21,5 +39,6 @@
       "command": "make run",
       "cache": "same cached distribution+artifacts and target"
     }
-  ]
+  ],
+  "sourceCheckpoint": "15bf9fc590eeaf44b69b153f0ebffb3ae4c2ed67"
 }

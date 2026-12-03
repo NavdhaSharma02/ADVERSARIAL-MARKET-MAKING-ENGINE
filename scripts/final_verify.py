@@ -4,6 +4,8 @@ import os,subprocess,time,json,sys,xml.etree.ElementTree as ET
 from pathlib import Path
 root=Path(__file__).resolve().parents[1];os.chdir(root)
 env=os.environ.copy();env.setdefault("MAVEN_ARGS","-Dmaven.repo.local=/tmp/amme-m2")
+# Bootstrap the generated classpath even after make clean or the cold-cache experiment.
+subprocess.run(["bash","-lc","source scripts/env.sh; ./mvnw -q -DskipTests compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt"],env=env,check=True)
 commands=[
  ("container-build-and-start",["docker","compose","up","-d","--build","--wait"],root),
  ("scenario-benchmark",["make","benchmark"],root),
