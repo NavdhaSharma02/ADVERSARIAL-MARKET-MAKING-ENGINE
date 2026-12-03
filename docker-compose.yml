@@ -1,0 +1,21 @@
+services:
+  engine:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 20
+    mem_limit: 768m
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: ../dashboard.Dockerfile
+    environment:
+      BACKEND_URL: http://engine:8080
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      engine:
+        condition: service_healthy
+    mem_limit: 768m

@@ -1,0 +1,7 @@
+.git
+.tools
+target
+dashboard/node_modules
+dashboard/.next
+results
+*.log

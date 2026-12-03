@@ -1,0 +1,64 @@
+package com.marketmaker.api;
+
+import com.marketmaker.simulation.*;
+import org.springframework.http.*;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+import java.io.IOException;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.*;
+
+@RestController
+@RequestMapping("/api")
+public final class SimulationController {
+    private final SimulationService service;
+    private final Semaphore streams = new Semaphore(16);
+    private final Semaphore comparison = new Semaphore(1);
+    public SimulationController(SimulationService service) { this.service = service; }
+    @GetMapping("/health") public Map<String, String> health() { return Map.of("status", "ok", "mode", "synthetic-simulation"); }
+    @GetMapping("/state") public DashboardState state() { return service.state(); }
+    @PostMapping("/run") public DashboardState run(@RequestBody SimulationConfig config) { return service.start(config); }
+    public record Control(String action) {}
+    @PostMapping("/control") public DashboardState control(@RequestBody Control control) { return service.control(control.action()); }
+    @GetMapping("/export") public ResponseEntity<DashboardState> export() {
+        return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=amme-result.json").body(service.state());
+    }
+    @PostMapping("/compare") public Map<String, Object> compare(@RequestBody SimulationConfig c) {
+        if (c.steps() > 10_000) throw new IllegalArgumentException("Comparison limited to 10,000 steps");
+        if (!comparison.tryAcquire()) throw new BusyException("A comparison is already running");
+        try {
+            List<Map<String, Object>> results = new ArrayList<>();
+            for (String strategy : List.of("FIXED", "INVENTORY", "VOLATILITY", "AVELLANEDA", "ADAPTIVE")) {
+                SimulationConfig candidate = new SimulationConfig(c.seed(), c.steps(), strategy, c.regime(), c.latencySteps(), c.feeBps(), c.volatility(), c.liquidity(), c.defenseEnabled());
+                results.add(Map.of("strategy", strategy, "summary", new Simulator(candidate).run().summary()));
+            }
+            return Map.of("results", results);
+        } finally { comparison.release(); }
+    }
+    @GetMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public SseEmitter stream() {
+        if (!streams.tryAcquire()) throw new BusyException("Maximum 16 live consumers reached");
+        SseEmitter emitter = new SseEmitter(60_000L);
+        AtomicBoolean closed = new AtomicBoolean();
+        Runnable release = () -> { if (closed.compareAndSet(false, true)) streams.release(); };
+        emitter.onCompletion(release); emitter.onTimeout(release); emitter.onError(e -> release.run());
+        // Bounded number of virtual I/O threads. There is no event queue: slow clients skip states.
+        Thread.startVirtualThread(() -> {
+            try {
+                while (!closed.get()) {
+                    emitter.send(SseEmitter.event().name("state").data(service.state()));
+                    Thread.sleep(250);
+                }
+            } catch (IOException | IllegalStateException e) { emitter.complete(); }
+            catch (InterruptedException e) { Thread.currentThread().interrupt(); emitter.complete(); }
+            finally { release.run(); }
+        });
+        return emitter;
+    }
+    private static final class BusyException extends RuntimeException { BusyException(String message) { super(message); } }
+    @ExceptionHandler(BusyException.class) @ResponseStatus(HttpStatus.TOO_MANY_REQUESTS)
+    public Map<String, String> busy(BusyException e) { return Map.of("error", e.getMessage()); }
+    @ExceptionHandler(IllegalArgumentException.class) @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> invalid(IllegalArgumentException e) { return Map.of("error", String.valueOf(e.getMessage())); }
+}
