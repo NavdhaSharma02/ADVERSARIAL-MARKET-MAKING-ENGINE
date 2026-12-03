@@ -1,0 +1,144 @@
+export const strategies = [
+  "FIXED",
+  "INVENTORY",
+  "VOLATILITY",
+  "AVELLANEDA",
+  "ADAPTIVE",
+] as const;
+export const regimes = [
+  "STABLE",
+  "TRENDING",
+  "MEAN_REVERTING",
+  "HIGH_VOLATILITY",
+  "LOW_LIQUIDITY",
+  "SHOCK",
+  "TOXIC",
+  "AGGRESSIVE",
+  "MIXED",
+] as const;
+export const opponents = [
+  "NOISE",
+  "MOMENTUM",
+  "CONTRARIAN",
+  "INFORMED",
+  "SWEEPER",
+  "COMPETING_MARKET_MAKER",
+  "REGIME_SWITCHER",
+  "SPOOFER",
+  "QUOTE_STUFFER",
+] as const;
+export interface Config {
+  seed: number;
+  steps: number;
+  strategy: string;
+  regime: string;
+  latencySteps: number;
+  feeBps: number;
+  volatility: number;
+  liquidity: number;
+  defenseEnabled: boolean;
+  opponentWeights?: Record<string, number>;
+  opponentQuantityMultiplier?: number;
+  riskAversion?: number;
+  arrivalDecay?: number;
+  baseSize?: number;
+  fixedHalfSpread?: number;
+}
+export interface Level {
+  price: number;
+  quantity: number;
+}
+export interface Trade extends Level {
+  id: number | string;
+  time: number | string;
+  side: string;
+  ours: boolean;
+}
+export interface Order extends Level {
+  id: number | string;
+  side: string;
+  status: string;
+}
+export interface AuditEvent {
+  sequence: number;
+  time: number | string;
+  type: string;
+  message: string;
+}
+export interface Snapshot {
+  step: number;
+  time: number | string;
+  mid: number;
+  bestBid: number;
+  bestAsk: number;
+  ourBid: number | null;
+  ourAsk: number | null;
+  cash: number;
+  inventory: number;
+  reservedCash: number;
+  reservedInventory: number;
+  equity: number;
+  realizedPnl: number;
+  unrealizedPnl: number;
+  fees: number;
+  drawdown: number;
+  toxicity: number;
+  imbalance: number;
+  volatility: number;
+  regime: string;
+  riskStatus: string;
+  fills: number;
+  orders: number;
+  rejections: number;
+  bids: Level[];
+  asks: Level[];
+  trades: Trade[];
+  activeOrders: Order[];
+  events: AuditEvent[];
+}
+export interface State {
+  status: "IDLE" | "RUNNING" | "PAUSED" | "COMPLETED" | "STOPPED" | "ERROR";
+  config: Config | null;
+  snapshot: Snapshot | null;
+  history: Snapshot[];
+  summary: Record<string, unknown> | null;
+  error: string | null;
+}
+export interface Comparison {
+  strategy: string;
+  summary: Record<string, unknown>;
+}
+export const defaultConfig: Config = {
+  seed: 42,
+  steps: 2000,
+  strategy: "ADAPTIVE",
+  regime: "MIXED",
+  latencySteps: 2,
+  feeBps: 1,
+  volatility: 2,
+  liquidity: 30,
+  defenseEnabled: true,
+  opponentWeights: {},
+  opponentQuantityMultiplier: 1,
+  riskAversion: 0.05,
+  arrivalDecay: 0.5,
+  baseSize: 5,
+  fixedHalfSpread: 3,
+};
+export const money = (value: unknown) =>
+  typeof value === "number" && Number.isFinite(value)
+    ? (value / 100).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })
+    : "—";
+export const number = (value: unknown, digits = 0) =>
+  typeof value === "number" && Number.isFinite(value)
+    ? value.toLocaleString("en-US", { maximumFractionDigits: digits })
+    : "—";
+export const title = (value: string) =>
+  value
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replaceAll("_", " ")
+    .toLowerCase()
+    .replace(/^./, (c) => c.toUpperCase());

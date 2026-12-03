@@ -1,0 +1,1428 @@
+"use client";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  CartesianGrid,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+  Bar,
+  BarChart,
+} from "recharts";
+import {
+  defaultConfig,
+  money,
+  number,
+  opponents,
+  regimes,
+  strategies,
+  title,
+  type Comparison,
+  type Config,
+  type Snapshot,
+  type State,
+} from "../lib/types";
+
+const views = [
+  "Overview",
+  "Live Market",
+  "Strategy Laboratory",
+  "Adversarial Intelligence",
+  "Risk",
+  "Analytics",
+  "Audit Replay",
+] as const;
+type View = (typeof views)[number];
+const descriptions = [
+  "Execution, inventory and adversarial pressure in one view.",
+  "Order book depth, working quotes and recent executions.",
+  "Configure a deterministic experiment. Compare five strategies.",
+  "Observe toxic flow, imbalance and changing market regimes.",
+  "Capital, exposure and execution constraints.",
+  "Recorded performance and engine-reported outcomes.",
+  "Inspect recorded snapshots and the engine event trail.",
+];
+const cashKeys = new Set([
+  "cash",
+  "reservedCash",
+  "equity",
+  "finalEquity",
+  "initialEquity",
+  "pnl",
+  "totalPnl",
+  "netPnl",
+  "realizedPnl",
+  "unrealizedPnl",
+  "fees",
+  "totalFees",
+  "maxDrawdown",
+  "drawdown",
+  "profit",
+]);
+function metric(key: string, value: unknown) {
+  return cashKeys.has(key)
+    ? money(value)
+    : typeof value === "number"
+      ? number(value, 4)
+      : typeof value === "boolean"
+        ? value
+          ? "Enabled"
+          : "Disabled"
+        : typeof value === "string"
+          ? value
+          : "—";
+}
+function validConfig(c: Config) {
+  return (
+    [
+      c.seed,
+      c.steps,
+      c.latencySteps,
+      c.feeBps,
+      c.volatility,
+      c.liquidity,
+      c.opponentQuantityMultiplier ?? 1,
+      c.riskAversion ?? 0.05,
+      c.arrivalDecay ?? 0.5,
+      c.baseSize ?? 5,
+      c.fixedHalfSpread ?? 3,
+    ].every(Number.isFinite) &&
+    Number.isInteger(c.seed) &&
+    Number.isInteger(c.steps) &&
+    Number.isInteger(c.latencySteps) &&
+    Number.isInteger(c.liquidity) &&
+    c.seed >= 0 &&
+    c.steps >= 1 &&
+    c.latencySteps >= 0 &&
+    c.feeBps >= 0 &&
+    c.volatility >= 0 &&
+    c.liquidity >= 1 &&
+    (c.opponentQuantityMultiplier ?? 1) > 0 &&
+    (c.riskAversion ?? 0.05) > 0 &&
+    (c.arrivalDecay ?? 0.5) > 0 &&
+    Number.isInteger(c.baseSize ?? 5) &&
+    (c.baseSize ?? 5) >= 1 &&
+    Number.isInteger(c.fixedHalfSpread ?? 3) &&
+    (c.fixedHalfSpread ?? 3) >= 1
+  );
+}
+async function request<T>(
+  path: string,
+  body?: unknown,
+  signal?: AbortSignal,
+): Promise<T> {
+  const response = await fetch(`/api/${path}`, {
+    method: body === undefined ? "GET" : "POST",
+    headers:
+      body === undefined ? undefined : { "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    cache: "no-store",
+    signal: signal || AbortSignal.timeout(120000),
+  });
+  if (!response.ok)
+    throw new Error(
+      `${response.status} ${response.statusText} · ${(await response.text()).slice(0, 200)}`,
+    );
+  return response.json();
+}
+function Panel({
+  heading,
+  detail,
+  children,
+}: {
+  heading: string;
+  detail?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="panel">
+      <div className="panel-heading">
+        <h2>{heading}</h2>
+        <span>{detail}</span>
+      </div>
+      {children}
+    </section>
+  );
+}
+function Empty({
+  children = "Run a simulation to begin collecting observations.",
+}: {
+  children?: ReactNode;
+}) {
+  return (
+    <div className="empty">
+      <span aria-hidden="true">∿</span>
+      <p>{children}</p>
+    </div>
+  );
+}
+function Stat({
+  label,
+  value,
+  note = "Simulation observation",
+  tone = "",
+}: {
+  label: string;
+  value: string;
+  note?: string;
+  tone?: string;
+}) {
+  return (
+    <div className="stat">
+      <span>{label}</span>
+      <strong className={`numeric ${tone}`}>{value}</strong>
+      <small>{note}</small>
+    </div>
+  );
+}
+const equityLines = [{ key: "equity", label: "Equity", color: "#e7b65d" }];
+const priceLines = [
+  { key: "mid", label: "Mid price", color: "#d3d8df" },
+  { key: "ourBid", label: "Our bid", color: "#59c6a1" },
+  { key: "ourAsk", label: "Our ask", color: "#e77d83" },
+];
+function Series({
+  data,
+  lines,
+  currency = false,
+}: {
+  data: Snapshot[];
+  lines: { key: string; label: string; color: string }[];
+  currency?: boolean;
+}) {
+  const chartData = useMemo(
+    () =>
+      data.map((row) => ({
+        ...row,
+        ourBid: row.ourBid || null,
+        ourAsk: row.ourAsk || null,
+      })),
+    [data],
+  );
+  if (!data.length) return <Empty />;
+  return (
+    <>
+      <div
+        className="chart"
+        role="img"
+        aria-label={`${lines.map((s) => s.label).join(", ")} by simulation step`}
+      >
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart
+            data={chartData}
+            margin={{ top: 15, right: 16, bottom: 4, left: 5 }}
+            accessibilityLayer
+          >
+            <CartesianGrid
+              stroke="#262a30"
+              vertical={false}
+              strokeDasharray="3 5"
+            />
+            <XAxis
+              dataKey="step"
+              tickLine={false}
+              axisLine={false}
+              minTickGap={60}
+              tick={{ fill: "#929ba7", fontSize: 11 }}
+            />
+            <YAxis
+              width={75}
+              domain={["auto", "auto"]}
+              tickLine={false}
+              axisLine={false}
+              tick={{ fill: "#929ba7", fontSize: 11 }}
+              tickFormatter={(v) => (currency ? money(v) : number(v, 2))}
+            />
+            <Tooltip
+              contentStyle={{
+                background: "#191c21",
+                border: "1px solid #3a4049",
+                borderRadius: 4,
+                fontSize: 12,
+              }}
+              labelFormatter={(v) => `Step ${v}`}
+              formatter={(v, name) => [
+                currency ? money(v) : number(v, 4),
+                name,
+              ]}
+            />
+            {lines.map((s) => (
+              <Line
+                key={s.key}
+                dataKey={s.key}
+                name={s.label}
+                stroke={s.color}
+                strokeWidth={1.8}
+                dot={false}
+                isAnimationActive={false}
+                connectNulls={false}
+              />
+            ))}
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="chart-foot">
+        {lines.map((l) => (
+          <span key={l.key}>
+            <i style={{ background: l.color }} />
+            {l.label}
+          </span>
+        ))}
+        <span className="observations">{data.length} observations</span>
+      </div>
+    </>
+  );
+}
+function Metrics({
+  summary,
+}: {
+  summary: Record<string, unknown> | null | undefined;
+}) {
+  const entries = Object.entries(summary || {}).filter(([, v]) =>
+    ["number", "string", "boolean"].includes(typeof v),
+  );
+  return entries.length ? (
+    <dl className="metric-list">
+      {entries.map(([key, value]) => (
+        <div key={key}>
+          <dt>{title(key)}</dt>
+          <dd className="numeric">{metric(key, value)}</dd>
+        </div>
+      ))}
+    </dl>
+  ) : (
+    <Empty>No summary has been reported by the engine.</Empty>
+  );
+}
+function Book({ snapshot: s }: { snapshot: Snapshot | null | undefined }) {
+  const bids = s?.bids || [],
+    asks = s?.asks || [],
+    max = Math.max(
+      1,
+      ...bids.map((l) => l.quantity),
+      ...asks.map((l) => l.quantity),
+    );
+  return (
+    <Panel heading="Order book" detail="PRICE / UNITS">
+      <div className="book-head">
+        <span>Bid size</span>
+        <span>Bid</span>
+        <span>Ask</span>
+        <span>Ask size</span>
+      </div>
+      {!bids.length && !asks.length ? (
+        <Empty>Waiting for book depth.</Empty>
+      ) : (
+        Array.from({ length: Math.max(bids.length, asks.length) }, (_, i) => (
+          <div className="book-row numeric" key={i}>
+            <span
+              className="depth buy"
+              style={{
+                backgroundSize: `${((bids[i]?.quantity || 0) / max) * 100}% 100%`,
+              }}
+            >
+              {number(bids[i]?.quantity)}
+            </span>
+            <span className="green">{money(bids[i]?.price)}</span>
+            <span className="red">{money(asks[i]?.price)}</span>
+            <span
+              className="depth sell"
+              style={{
+                backgroundSize: `${((asks[i]?.quantity || 0) / max) * 100}% 100%`,
+              }}
+            >
+              {number(asks[i]?.quantity)}
+            </span>
+          </div>
+        ))
+      )}
+      <div className="book-spread">
+        Spread{" "}
+        <strong className="numeric">
+          {s ? money(s.bestAsk - s.bestBid) : "—"}
+        </strong>
+      </div>
+    </Panel>
+  );
+}
+function Events({
+  snapshot: s,
+  filter = "",
+}: {
+  snapshot: Snapshot | null | undefined;
+  filter?: string;
+}) {
+  const events = (s?.events || []).filter((e) =>
+    `${e.sequence} ${e.type} ${e.message}`
+      .toLowerCase()
+      .includes(filter.toLowerCase()),
+  );
+  return (
+    <Panel heading="Event journal" detail={`${events.length} IN SNAPSHOT`}>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sequence</th>
+              <th>Time (step)</th>
+              <th>Type</th>
+              <th>Message</th>
+            </tr>
+          </thead>
+          <tbody>
+            {events
+              .slice()
+              .reverse()
+              .map((e, i) => (
+                <tr key={`${e.sequence}-${i}`}>
+                  <td className="numeric muted">{e.sequence}</td>
+                  <td className="numeric muted">{e.time}</td>
+                  <td>
+                    <span className="tag">{e.type}</span>
+                  </td>
+                  <td>{e.message}</td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      </div>
+      {!events.length && (
+        <Empty>No matching engine events in this snapshot.</Empty>
+      )}
+    </Panel>
+  );
+}
+export default function Terminal() {
+  const [view, setView] = useState<View>("Overview");
+  const [state, setState] = useState<State | null>(null);
+  const [config, setConfig] = useState<Config>(defaultConfig);
+  const [connection, setConnection] = useState<
+    "connecting" | "live" | "disconnected"
+  >("connecting");
+  const [error, setError] = useState("");
+  const [pending, setPending] = useState("");
+  const [retry, setRetry] = useState(0);
+  const [comparisons, setComparisons] = useState<Comparison[]>([]);
+  const [compareMetric, setCompareMetric] = useState("");
+  const [replayStep, setReplayStep] = useState<number | null>(null);
+  const [eventFilter, setEventFilter] = useState("");
+  const [health, setHealth] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    let received = false;
+    let active = true;
+    const stream = new EventSource("/api/stream");
+    setConnection("connecting");
+    setError("");
+    request<State>("state", undefined, controller.signal)
+      .then((value) => {
+        if (!received && active) setState(value);
+      })
+      .catch((e) => {
+        if (active && !received)
+          setError(`Cannot load engine state: ${e.message}`);
+      });
+    stream.addEventListener("state", (event) => {
+      if (!active) return;
+      try {
+        const value = JSON.parse((event as MessageEvent).data) as State;
+        if (!value.status) throw new Error();
+        received = true;
+        setState(value);
+        setConnection("live");
+      } catch {
+        setError("The engine sent an unreadable state event.");
+      }
+    });
+    stream.onerror = () => {
+      if (active) setConnection("disconnected");
+    };
+    return () => {
+      active = false;
+      controller.abort();
+      stream.close();
+    };
+  }, [retry]);
+  const history = useMemo(
+    () => (state?.history || []).slice(-2000),
+    [state?.history],
+  );
+  const s = state?.snapshot,
+    selected =
+      replayStep === null
+        ? s
+        : history[Math.min(replayStep, Math.max(0, history.length - 1))];
+  const busy = !!pending,
+    running = state?.status === "RUNNING",
+    paused = state?.status === "PAUSED",
+    connected = connection === "live";
+  const numericKeys = useMemo(
+    () => [
+      ...new Set(
+        comparisons.flatMap((r) =>
+          Object.entries(r.summary || {})
+            .filter(([, v]) => typeof v === "number" && Number.isFinite(v))
+            .map(([k]) => k),
+        ),
+      ),
+    ],
+    [comparisons],
+  );
+  const selectedMetric = numericKeys.includes(compareMetric)
+    ? compareMetric
+    : numericKeys[0] || "";
+  async function action(label: string, path: string, body: unknown) {
+    if (path === "run" && !validConfig(config)) {
+      setError(
+        "Enter valid finite configuration values in Strategy Laboratory before running.",
+      );
+      return;
+    }
+    setPending(label);
+    setError("");
+    try {
+      setState(await request<State>(path, body));
+      if (path === "run" || (body as { action?: string }).action === "reset")
+        setReplayStep(null);
+      if ((body as { action?: string }).action === "reset") {
+        setConfig(defaultConfig);
+        setComparisons([]);
+        setEventFilter("");
+      }
+      if ((body as { action?: string }).action === "replay")
+        setReplayStep(null);
+    } catch (e) {
+      setError(
+        `${label} failed: ${e instanceof Error ? e.message : "Unknown error"}`,
+      );
+    } finally {
+      setPending("");
+    }
+  }
+  async function compare() {
+    if (!validConfig(config)) {
+      setError(
+        "Enter valid finite configuration values before comparing strategies.",
+      );
+      return;
+    }
+    setPending("Compare");
+    setError("");
+    try {
+      setComparisons(
+        (await request<{ results: Comparison[] }>("compare", config)).results ||
+          [],
+      );
+    } catch (e) {
+      setError(
+        `Comparison failed: ${e instanceof Error ? e.message : "Unknown error"}`,
+      );
+    } finally {
+      setPending("");
+    }
+  }
+  async function exportResult() {
+    setPending("Export");
+    setError("");
+    try {
+      const result = await request<unknown>("export");
+      const url = URL.createObjectURL(
+        new Blob([JSON.stringify(result, null, 2)], {
+          type: "application/json",
+        }),
+      );
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "amme-simulation.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      setError(
+        `Export failed: ${e instanceof Error ? e.message : "Unknown error"}`,
+      );
+    } finally {
+      setPending("");
+    }
+  }
+  const pnl = s ? s.realizedPnl + s.unrealizedPnl : undefined;
+  return (
+    <div className="terminal">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <aside className="sidebar">
+        <a className="brand" href="/" aria-label="AMME terminal home">
+          <span className="brand-symbol">Λ</span>
+          <span>
+            AMME<small>RESEARCH TERMINAL</small>
+          </span>
+        </a>
+        <div className="workspace">
+          <span className="live-dot amber" /> SIMULATION ENVIRONMENT
+        </div>
+        <nav aria-label="Main navigation">
+          {views.map((item, i) => (
+            <button
+              key={item}
+              className={view === item ? "nav-item active" : "nav-item"}
+              onClick={() => setView(item)}
+              aria-current={view === item ? "page" : undefined}
+            >
+              <span className="nav-icon" aria-hidden="true">
+                {["◫", "≋", "⌘", "⌁", "◇", "↗", "↺"][i]}
+              </span>
+              {item}
+              <span className="nav-index">0{i + 1}</span>
+            </button>
+          ))}
+        </nav>
+        <div className="sidebar-bottom">
+          <div>
+            <span className={`live-dot ${connected ? "green-dot" : "amber"}`} />
+            {connected ? "Engine connected" : "Engine unavailable"}
+          </div>
+          <p>
+            Deterministic market simulation.
+            <br />
+            No live capital or market orders.
+          </p>
+          <button
+            className="text-button"
+            onClick={async () => {
+              try {
+                setHealth(JSON.stringify(await request<unknown>("health")));
+              } catch (e) {
+                setHealth(
+                  e instanceof Error ? e.message : "Health check failed",
+                );
+              }
+            }}
+          >
+            Check engine health ↗
+          </button>
+          {health && (
+            <p className="health" role="status">
+              {health}
+            </p>
+          )}
+        </div>
+      </aside>
+      <div className="main-shell">
+        <header className="topbar">
+          <div className="breadcrumb">
+            Workspace <span>/</span> <strong>{view}</strong>
+          </div>
+          <div className="topbar-meta">
+            <span className="simulation-badge">SIMULATION</span>
+            <span className="numeric">
+              SEED {state?.config?.seed ?? config.seed}
+            </span>
+            <span className={connected ? "green" : "muted"} role="status">
+              ● {connection}
+            </span>
+          </div>
+        </header>
+        <main id="main">
+          <div className="page-heading">
+            <div>
+              <div className="eyebrow">
+                ADAPTIVE MARKET MAKING ENGINE{" "}
+                <span>
+                  / {String(views.indexOf(view) + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <h1>{view}</h1>
+              <p>{descriptions[views.indexOf(view)]}</p>
+            </div>
+            <div className="run-state">
+              <span className={`live-dot ${running ? "green-dot" : "amber"}`} />
+              <strong>{state?.status || "AWAITING ENGINE"}</strong>
+              <span className="numeric">
+                STEP {number(s?.step)} / {number(state?.config?.steps)}
+              </span>
+            </div>
+          </div>
+          {(error || state?.error) && (
+            <div className="alert" role="alert">
+              {error || state?.error}
+            </div>
+          )}
+          {!connected && (
+            <div className="connection-banner" role="status">
+              <span>
+                {connection === "connecting"
+                  ? "Connecting to the simulation engine…"
+                  : "Stream disconnected. Last observations remain visible; reconnection is automatic."}
+              </span>
+              <button onClick={() => setRetry((n) => n + 1)}>Reconnect</button>
+            </div>
+          )}
+          <div className="control-bar">
+            <div className="controls">
+              <button
+                className="primary"
+                disabled={busy || !connected || running || paused}
+                onClick={() => action("Run", "run", config)}
+              >
+                ▶ Run simulation
+              </button>
+              <button
+                disabled={busy || !connected || (!running && !paused)}
+                onClick={() =>
+                  action(paused ? "Resume" : "Pause", "control", {
+                    action: paused ? "resume" : "pause",
+                  })
+                }
+              >
+                {paused ? "▷ Resume" : "Ⅱ Pause"}
+              </button>
+              <button
+                disabled={busy || !connected || (!running && !paused)}
+                onClick={() => action("Stop", "control", { action: "stop" })}
+              >
+                □ Stop
+              </button>
+              <button
+                disabled={busy || !connected || running}
+                onClick={() => action("Reset", "control", { action: "reset" })}
+              >
+                ↺ Reset
+              </button>
+            </div>
+            <button disabled={busy || !s} onClick={exportResult}>
+              ↓ Export JSON
+            </button>
+            {pending && (
+              <span className="pending" role="status">
+                {pending}…
+              </span>
+            )}
+          </div>
+          {view === "Overview" && (
+            <>
+              <div className="stats-grid">
+                <Stat
+                  label="Portfolio equity"
+                  value={money(s?.equity)}
+                  note="Cash + marked inventory · currency"
+                />
+                <Stat
+                  label="Total P&L"
+                  value={money(pnl)}
+                  note="Realized + unrealized · currency"
+                  tone={(pnl ?? 0) >= 0 ? "green" : "red"}
+                />
+                <Stat
+                  label="Inventory"
+                  value={number(s?.inventory)}
+                  note="Units held"
+                />
+                <Stat
+                  label="Market mid"
+                  value={money(s?.mid)}
+                  note={
+                    s ? `${title(s.regime)} regime` : "Awaiting observations"
+                  }
+                />
+              </div>
+              <div className="grid-main">
+                <Panel heading="Equity trajectory" detail="MARK TO MARKET">
+                  <Series data={history} lines={equityLines} currency />
+                </Panel>
+                <Panel heading="Execution pulse" detail="CURRENT RUN">
+                  <Metrics
+                    summary={
+                      s
+                        ? {
+                            fills: s.fills,
+                            orders: s.orders,
+                            rejections: s.rejections,
+                            fees: s.fees,
+                            riskStatus: s.riskStatus,
+                            defenseEnabled: state?.config?.defenseEnabled,
+                          }
+                        : null
+                    }
+                  />
+                  <div className="insight">
+                    <span>EXPERIMENT CONTEXT</span>
+                    <p>
+                      {state?.config
+                        ? `${title(state.config.strategy)} strategy in ${title(state.config.regime).toLowerCase()} conditions.`
+                        : "Market making, under the microscope."}
+                    </p>
+                  </div>
+                </Panel>
+              </div>
+              <div className="grid-two">
+                <Panel heading="Quote positioning" detail="CURRENCY">
+                  <Series data={history} lines={priceLines} currency />
+                </Panel>
+                <Book snapshot={s} />
+              </div>
+            </>
+          )}
+          {view === "Live Market" && (
+            <>
+              <div className="stats-grid">
+                <Stat label="Best bid" value={money(s?.bestBid)} tone="green" />
+                <Stat label="Best ask" value={money(s?.bestAsk)} tone="red" />
+                <Stat label="Our bid" value={money(s?.ourBid || null)} />
+                <Stat label="Our ask" value={money(s?.ourAsk || null)} />
+              </div>
+              <div className="grid-main">
+                <Panel
+                  heading="Market & working quotes"
+                  detail="CURRENCY / STEP"
+                >
+                  <Series data={history} lines={priceLines} currency />
+                </Panel>
+                <Book snapshot={s} />
+              </div>
+              <div className="grid-two">
+                <Panel heading="Recent trades" detail="LATEST SNAPSHOT">
+                  <div className="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Time (step)</th>
+                          <th>Aggressor</th>
+                          <th>Price</th>
+                          <th>Units</th>
+                          <th>Source</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(s?.trades || [])
+                          .slice()
+                          .reverse()
+                          .map((t, i) => (
+                            <tr key={`${t.id}-${i}`}>
+                              <td className="numeric muted">{t.time}</td>
+                              <td
+                                className={
+                                  t.side.toUpperCase() === "BUY"
+                                    ? "green"
+                                    : "red"
+                                }
+                              >
+                                {t.side}
+                              </td>
+                              <td className="numeric">{money(t.price)}</td>
+                              <td className="numeric">{number(t.quantity)}</td>
+                              <td>
+                                {t.ours ? (
+                                  <span className="tag">OUR FILL</span>
+                                ) : (
+                                  "Market"
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {!s?.trades?.length && <Empty>No trades received.</Empty>}
+                </Panel>
+                <Panel heading="Active orders" detail="ENGINE ORDERS">
+                  <div className="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Order ID</th>
+                          <th>Side</th>
+                          <th>Price</th>
+                          <th>Units</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(s?.activeOrders || []).map((o) => (
+                          <tr key={o.id}>
+                            <td className="numeric">{o.id}</td>
+                            <td>{o.side}</td>
+                            <td className="numeric">{money(o.price)}</td>
+                            <td className="numeric">{number(o.quantity)}</td>
+                            <td>
+                              <span className="tag">{o.status}</span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {!s?.activeOrders?.length && (
+                    <Empty>No working orders.</Empty>
+                  )}
+                </Panel>
+              </div>
+            </>
+          )}
+          {view === "Strategy Laboratory" && (
+            <>
+              <div className="grid-main">
+                <Panel heading="Experiment configuration" detail="NEXT RUN">
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      action("Run", "run", config);
+                    }}
+                  >
+                    <div className="form-grid">
+                      <label>
+                        Strategy
+                        <select
+                          value={config.strategy}
+                          onChange={(e) =>
+                            setConfig({ ...config, strategy: e.target.value })
+                          }
+                        >
+                          {strategies.map((v) => (
+                            <option key={v} value={v}>
+                              {title(v)}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label>
+                        Market regime
+                        <select
+                          value={config.regime}
+                          onChange={(e) =>
+                            setConfig({ ...config, regime: e.target.value })
+                          }
+                        >
+                          {regimes.map((v) => (
+                            <option key={v} value={v}>
+                              {title(v)}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label>
+                        Opposing flow
+                        <select
+                          value={
+                            Object.keys(config.opponentWeights || {})[0] || ""
+                          }
+                          onChange={(e) =>
+                            setConfig({
+                              ...config,
+                              opponentWeights: e.target.value
+                                ? { [e.target.value]: 1 }
+                                : {},
+                            })
+                          }
+                        >
+                          <option value="">Regime schedule</option>
+                          {opponents.map((v) => (
+                            <option key={v} value={v}>
+                              {title(v)}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      {(
+                        [
+                          {
+                            key: "seed",
+                            label: "Random seed",
+                            min: 0,
+                            step: 1,
+                          },
+                          {
+                            key: "steps",
+                            label: "Duration (steps)",
+                            min: 1,
+                            step: 1,
+                          },
+                          {
+                            key: "latencySteps",
+                            label: "Latency (steps)",
+                            min: 0,
+                            step: 1,
+                          },
+                          {
+                            key: "feeBps",
+                            label: "Fee (basis points)",
+                            min: 0,
+                            step: 0.1,
+                          },
+                          {
+                            key: "volatility",
+                            label: "Volatility",
+                            min: 0,
+                            step: 0.1,
+                          },
+                          {
+                            key: "liquidity",
+                            label: "Liquidity (units)",
+                            min: 1,
+                            step: 1,
+                          },
+                          {
+                            key: "opponentQuantityMultiplier",
+                            label: "Opposing quantity multiplier",
+                            min: 0.1,
+                            step: 0.1,
+                          },
+                          {
+                            key: "riskAversion",
+                            label: "Risk aversion",
+                            min: 0.001,
+                            step: 0.001,
+                          },
+                          {
+                            key: "arrivalDecay",
+                            label: "Arrival decay",
+                            min: 0.001,
+                            step: 0.001,
+                          },
+                          {
+                            key: "baseSize",
+                            label: "Base order size (units)",
+                            min: 1,
+                            step: 1,
+                          },
+                          {
+                            key: "fixedHalfSpread",
+                            label: "Fixed half spread (cents)",
+                            min: 1,
+                            step: 1,
+                          },
+                        ] as const
+                      ).map((f) => (
+                        <label key={f.key}>
+                          {f.label}
+                          <input
+                            type="number"
+                            required
+                            min={f.min}
+                            step={f.step}
+                            value={
+                              Number.isFinite(config[f.key])
+                                ? config[f.key]
+                                : ""
+                            }
+                            onChange={(e) =>
+                              setConfig({
+                                ...config,
+                                [f.key]: e.target.valueAsNumber,
+                              })
+                            }
+                          />
+                        </label>
+                      ))}
+                    </div>
+                    <label className="checkbox">
+                      <input
+                        type="checkbox"
+                        checked={config.defenseEnabled}
+                        onChange={(e) =>
+                          setConfig({
+                            ...config,
+                            defenseEnabled: e.target.checked,
+                          })
+                        }
+                      />
+                      <span>
+                        Enable adversarial defense
+                        <small>
+                          Apply the engine’s defensive quoting policy.
+                        </small>
+                      </span>
+                    </label>
+                    <div className="form-footer">
+                      <button
+                        className="primary"
+                        type="submit"
+                        disabled={busy || !connected || running || paused}
+                      >
+                        Run experiment ↗
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busy || !connected}
+                        onClick={compare}
+                      >
+                        Compare all five strategies
+                      </button>
+                    </div>
+                  </form>
+                </Panel>
+                <Panel heading="Research protocol" detail="DETERMINISTIC">
+                  <div className="protocol">
+                    <span className="big-number">05</span>
+                    <h3>Strategies, shared conditions.</h3>
+                    <p>
+                      Compare evaluates every strategy using this configuration.
+                      Results below are returned by the engine.
+                    </p>
+                    <p>
+                      Edits apply to the next run. The active run retains its
+                      submitted parameters.
+                    </p>
+                    {state?.config && (
+                      <>
+                        <h3>Active configuration</h3>
+                        <Metrics
+                          summary={
+                            state.config as unknown as Record<string, unknown>
+                          }
+                        />
+                      </>
+                    )}
+                  </div>
+                </Panel>
+              </div>
+              <Panel
+                heading="Strategy comparison"
+                detail="ACTUAL ENGINE SUMMARIES"
+              >
+                {comparisons.length ? (
+                  <>
+                    <label className="metric-picker">
+                      Compare metric
+                      <select
+                        value={selectedMetric}
+                        onChange={(e) => setCompareMetric(e.target.value)}
+                      >
+                        {numericKeys.map((k) => (
+                          <option key={k} value={k}>
+                            {title(k)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    {selectedMetric && (
+                      <div
+                        className="chart"
+                        role="img"
+                        aria-label={`${title(selectedMetric)} by strategy`}
+                      >
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart
+                            data={comparisons.map((r) => ({
+                              strategy: r.strategy,
+                              value:
+                                typeof r.summary?.[selectedMetric] === "number"
+                                  ? r.summary[selectedMetric]
+                                  : null,
+                            }))}
+                            accessibilityLayer
+                          >
+                            <CartesianGrid stroke="#262a30" vertical={false} />
+                            <XAxis
+                              dataKey="strategy"
+                              tick={{ fill: "#939ba7", fontSize: 11 }}
+                            />
+                            <YAxis
+                              tick={{ fill: "#939ba7", fontSize: 11 }}
+                              tickFormatter={(v) => metric(selectedMetric, v)}
+                              width={85}
+                            />
+                            <Tooltip
+                              contentStyle={{
+                                background: "#191c21",
+                                border: "1px solid #3a4049",
+                              }}
+                              formatter={(v) => [
+                                metric(selectedMetric, v),
+                                title(selectedMetric),
+                              ]}
+                            />
+                            <Bar
+                              dataKey="value"
+                              fill="#d9ad60"
+                              radius={[3, 3, 0, 0]}
+                              isAnimationActive={false}
+                            />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      </div>
+                    )}
+                    <div className="comparison-cards">
+                      {comparisons.map((r) => (
+                        <div key={r.strategy}>
+                          <h3>{title(r.strategy)}</h3>
+                          <Metrics summary={r.summary} />
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <Empty>
+                    Compare all five strategies under the same configuration.
+                    This can take a few seconds.
+                  </Empty>
+                )}
+              </Panel>
+            </>
+          )}
+          {view === "Adversarial Intelligence" && (
+            <>
+              <div className="stats-grid">
+                <Stat
+                  label="Flow toxicity"
+                  value={s ? `${number(s.toxicity * 100, 1)}%` : "—"}
+                  note="Engine estimate · 0–100%"
+                  tone="amber-text"
+                />
+                <Stat label="Book imbalance" value={number(s?.imbalance, 4)} />
+                <Stat label="Volatility" value={number(s?.volatility, 4)} />
+                <Stat label="Market regime" value={s ? title(s.regime) : "—"} />
+              </div>
+              <div className="grid-two">
+                <Panel heading="Adversarial pressure" detail="TOXICITY">
+                  <Series
+                    data={history}
+                    lines={[
+                      { key: "toxicity", label: "Toxicity", color: "#e7b65d" },
+                    ]}
+                  />
+                </Panel>
+                <Panel
+                  heading="Order flow imbalance"
+                  detail="ENGINE OBSERVATION"
+                >
+                  <Series
+                    data={history}
+                    lines={[
+                      {
+                        key: "imbalance",
+                        label: "Imbalance",
+                        color: "#8c9fce",
+                      },
+                    ]}
+                  />
+                </Panel>
+              </div>
+              <Events snapshot={s} />
+            </>
+          )}
+          {view === "Risk" && (
+            <>
+              <div className="stats-grid">
+                <Stat
+                  label="Risk status"
+                  value={s?.riskStatus || "—"}
+                  tone="amber-text"
+                />
+                <Stat
+                  label="Drawdown"
+                  value={money(s?.drawdown)}
+                  note="Currency · engine-reported"
+                  tone="red"
+                />
+                <Stat
+                  label="Reserved cash"
+                  value={money(s?.reservedCash)}
+                  note="Currency committed to orders"
+                />
+                <Stat
+                  label="Reserved inventory"
+                  value={number(s?.reservedInventory)}
+                  note="Units committed to orders"
+                />
+              </div>
+              <div className="grid-two">
+                <Panel heading="Inventory exposure" detail="UNITS">
+                  <Series
+                    data={history}
+                    lines={[
+                      {
+                        key: "inventory",
+                        label: "Inventory",
+                        color: "#8c9fce",
+                      },
+                    ]}
+                  />
+                </Panel>
+                <Panel heading="Capital allocation" detail="CURRENCY">
+                  <Metrics
+                    summary={
+                      s
+                        ? {
+                            cash: s.cash,
+                            reservedCash: s.reservedCash,
+                            equity: s.equity,
+                            realizedPnl: s.realizedPnl,
+                            unrealizedPnl: s.unrealizedPnl,
+                            rejections: s.rejections,
+                          }
+                        : null
+                    }
+                  />
+                  <div className="insight">
+                    <span>DEFENSE POLICY</span>
+                    <p>
+                      {state?.config
+                        ? `Adversarial defense is ${state.config.defenseEnabled ? "enabled" : "disabled"} for this run.`
+                        : "Start a run to inspect the active defense policy."}
+                    </p>
+                  </div>
+                </Panel>
+              </div>
+              <Panel heading="Drawdown history" detail="CURRENCY">
+                <Series
+                  data={history}
+                  lines={[
+                    { key: "drawdown", label: "Drawdown", color: "#e77d83" },
+                  ]}
+                  currency
+                />
+              </Panel>
+            </>
+          )}
+          {view === "Analytics" && (
+            <>
+              <div className="grid-main">
+                <Panel heading="Portfolio performance" detail="CURRENCY">
+                  <Series data={history} lines={equityLines} currency />
+                </Panel>
+                <Panel
+                  heading="Engine summary"
+                  detail={state?.status || "NO RUN"}
+                >
+                  <Metrics summary={state?.summary} />
+                </Panel>
+              </div>
+              <div className="grid-two">
+                <Panel heading="P&L decomposition" detail="CURRENCY">
+                  <Series
+                    data={history}
+                    lines={[
+                      {
+                        key: "realizedPnl",
+                        label: "Realized P&L",
+                        color: "#59c6a1",
+                      },
+                      {
+                        key: "unrealizedPnl",
+                        label: "Unrealized P&L",
+                        color: "#8c9fce",
+                      },
+                      { key: "fees", label: "Fees", color: "#e7b65d" },
+                    ]}
+                    currency
+                  />
+                </Panel>
+                <Panel heading="Execution counts" detail="CUMULATIVE">
+                  <Series
+                    data={history}
+                    lines={[
+                      { key: "fills", label: "Fills", color: "#59c6a1" },
+                      { key: "orders", label: "Orders", color: "#8c9fce" },
+                      {
+                        key: "rejections",
+                        label: "Rejections",
+                        color: "#e77d83",
+                      },
+                    ]}
+                  />
+                </Panel>
+              </div>
+            </>
+          )}
+          {view === "Audit Replay" && (
+            <>
+              <Panel heading="Replay timeline" detail="RECORDED SNAPSHOTS">
+                <div className="replay-controls">
+                  <label htmlFor="replay-step">
+                    Snapshot{" "}
+                    <strong className="numeric">
+                      {selected ? `step ${selected.step}` : "—"}
+                    </strong>
+                  </label>
+                  <input
+                    id="replay-step"
+                    type="range"
+                    min="0"
+                    max={Math.max(0, history.length - 1)}
+                    value={
+                      replayStep === null
+                        ? Math.max(0, history.length - 1)
+                        : Math.min(replayStep, Math.max(0, history.length - 1))
+                    }
+                    disabled={!history.length}
+                    onChange={(e) => setReplayStep(Number(e.target.value))}
+                  />
+                  <button
+                    disabled={!history.length}
+                    onClick={() => setReplayStep(null)}
+                  >
+                    Latest
+                  </button>
+                  <button
+                    disabled={
+                      busy || !connected || running || paused || !history.length
+                    }
+                    onClick={() =>
+                      action("Replay", "control", { action: "replay" })
+                    }
+                  >
+                    ↺ Replay in engine
+                  </button>
+                </div>
+                <p className="helper">
+                  Scrubbing inspects retained observations locally (up to
+                  2,000). Engine replay uses the recorded run configuration.
+                </p>
+              </Panel>
+              <div className="stats-grid">
+                <Stat label="Recorded step" value={number(selected?.step)} />
+                <Stat label="Mid price" value={money(selected?.mid)} />
+                <Stat label="Equity" value={money(selected?.equity)} />
+                <Stat label="Inventory" value={number(selected?.inventory)} />
+              </div>
+              <div className="filter-row">
+                <label>
+                  Filter event journal
+                  <input
+                    type="search"
+                    placeholder="Type, message or sequence…"
+                    value={eventFilter}
+                    onChange={(e) => setEventFilter(e.target.value)}
+                  />
+                </label>
+                <span className="muted">
+                  Snapshot time{" "}
+                  <span className="numeric">{selected?.time ?? "—"}</span>
+                </span>
+              </div>
+              <Events snapshot={selected} filter={eventFilter} />
+              <div className="grid-two">
+                <Book snapshot={selected} />
+                <Panel heading="Snapshot inspection" detail="REPORTED VALUES">
+                  <Metrics
+                    summary={
+                      selected
+                        ? {
+                            riskStatus: selected.riskStatus,
+                            regime: selected.regime,
+                            fills: selected.fills,
+                            orders: selected.orders,
+                            rejections: selected.rejections,
+                            toxicity: selected.toxicity,
+                            imbalance: selected.imbalance,
+                          }
+                        : null
+                    }
+                  />
+                </Panel>
+              </div>
+            </>
+          )}
+          <footer>
+            <span>
+              AMME <span className="muted">/</span> Research terminal
+            </span>
+            <span>SIMULATED MARKET · CURRENCY DISPLAYED IN MAJOR UNITS</span>
+          </footer>
+        </main>
+      </div>
+    </div>
+  );
+}
