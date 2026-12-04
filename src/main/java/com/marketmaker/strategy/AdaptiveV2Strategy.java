@@ -32,7 +32,12 @@ public record AdaptiveV2Strategy(
     double toxicity = clamp(market.toxicity(), 0, 1);
     double bidRisk = toxicity * Math.max(0, -flow);
     double askRisk = toxicity * Math.max(0, flow);
-    double spreadCoefficient = options.directionalDefense() ? parameters.defenseCoefficient() : 0;
+    if (options.symmetricDefense()) {
+      bidRisk = toxicity * Math.abs(flow);
+      askRisk = bidRisk;
+    }
+    double spreadCoefficient = options.directionalDefense() || options.symmetricDefense()
+        ? parameters.defenseCoefficient() : 0;
     double z = options.inventorySkew() ? clamp((inventory - 50) / 100.0, -1, 1) : 0;
     double sizing = options.toxicitySizing() ? .8 : 0;
     long buy =

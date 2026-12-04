@@ -25,3 +25,5 @@ Legacy ADAPTIVE can overwrite its inventory size reduction when toxicity sizing 
 ## Experimental candidates
 
 `AdaptiveV2Strategy` uses independently controlled directional spread and size responses to public signed aggressive flow. Inventory and toxicity sizing factors multiply, so one reduction cannot overwrite the other. `AdaptiveSideAwareStrategy` uses causally matured eligible fill outcomes to estimate side-specific adverse cost. Both return `QuoteIntent` and are experimental until promotion gates pass. The historical adaptive formula is retained as `ADAPTIVE_CONTROL` for paired comparisons. Parameter and seed manifests accompany the raw experiment outputs.
+
+The optional symmetric ablation uses `toxicity × abs(signedFlow)` as risk on each side. It applies the same spread and sizing rules to both sides. This is a controlled comparison for the directional heuristic and is disabled by default.

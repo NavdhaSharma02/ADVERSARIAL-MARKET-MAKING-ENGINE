@@ -27,17 +27,31 @@ public record RunRequest(
     Boolean inventorySkew,
     Boolean volatilitySpread,
     Boolean directionalDefense,
+    Boolean symmetricDefense,
     Boolean toxicitySizing,
     Boolean empiricalAdverseSelection,
     Boolean preserveQueue,
     Integer maximumRetainedQuoteAge,
     MarketModel marketModel,
     Integer trendDirection,
+    Double cancellationProbability,
+    Integer externalTtl,
+    Integer repricingTicks,
+    Integer arrivalsPerStep,
+    Integer competitorPlacementLatency,
+    Integer competitorCancellationLatency,
     AdaptiveV2Parameters adaptiveV2,
     AdaptiveSideAwareStrategy.Thresholds adverseThresholds) {
   public MarketModelOptions marketOptions() {
     return new MarketModelOptions(
-        marketModel == null ? MarketModel.REFRESH_V1 : marketModel, .10, 30, 8, 1, trendDirection);
+        marketModel == null ? MarketModel.REFRESH_V1 : marketModel,
+        cancellationProbability == null ? .10 : cancellationProbability,
+        externalTtl == null ? 30 : externalTtl,
+        repricingTicks == null ? 8 : repricingTicks,
+        arrivalsPerStep == null ? 1 : arrivalsPerStep,
+        trendDirection,
+        competitorPlacementLatency,
+        competitorCancellationLatency);
   }
 
   public AdaptiveV2Parameters candidateA() {
@@ -62,7 +76,8 @@ public record RunRequest(
         defaultTo(toxicitySizing, defenseEnabled),
         defaultTo(empiricalAdverseSelection, defaults.empiricalAdverseSelection()),
         defaultTo(preserveQueue, defaults.preserveQueue()),
-        maximumRetainedQuoteAge == null ? 15 : maximumRetainedQuoteAge);
+        maximumRetainedQuoteAge == null ? 15 : maximumRetainedQuoteAge,
+        defaultTo(symmetricDefense, false));
   }
 
   private static boolean defaultTo(Boolean value, boolean fallback) {

@@ -59,6 +59,16 @@ class CandidateStrategyTest {
   }
 
   @Test
+  void symmetricDefenseAppliesTheObservedFlowRiskToBothSides() {
+    var options = new StrategyOptions(true, true, true, false, true, false, true, false, true, 15, true);
+    var strategy = new AdaptiveV2Strategy(AdaptiveV2Parameters.defaults(), options, 1, 1, 1);
+    assertEquals(new QuoteIntent(9993L, 3, 10007L, 3),
+        strategy.quote(market(1, true, 0, 0, 0), 50, 1000));
+    assertEquals(strategy.quote(market(1, true, 0, 0, 0), 50, 1000),
+        strategy.quote(market(-1, true, 0, 0, 0), 50, 1000));
+  }
+
+  @Test
   void candidateBAddsOnlyTheCorrespondingEmpiricalSpread() {
     var options = StrategyOptions.defaultsFor("ADAPTIVE_SIDE_AWARE", true);
     var strategy =

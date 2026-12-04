@@ -32,3 +32,5 @@ Summary adds marketObservation, publicAttribution, exogenousAttribution, carried
 ## Phase II additions
 
 `GET /api/phase2` returns the compact, locally generated experiment publication or 404 when absent. `POST /api/run` accepts optional market model, trend direction, independent feature settings and candidate parameters. Live diagnostics include the captured reference, per-side intention and both attribution channels. Exact attribution totals are decimal strings representing doubled cents, avoiding JavaScript integer precision loss. The original request fields remain supported.
+
+Optional run fields `cancellationProbability`, `externalTtl`, `repricingTicks`, `arrivalsPerStep`, `competitorPlacementLatency` and `competitorCancellationLatency` configure the synthetic market. Omitted values preserve the prior defaults. `symmetricDefense` enables the controlled symmetric candidate-A ablation.

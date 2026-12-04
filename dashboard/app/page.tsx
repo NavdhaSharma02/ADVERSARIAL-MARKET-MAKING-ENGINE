@@ -972,6 +972,22 @@ export default function Terminal() {
                           <option value="-1">Negative</option>
                         </select>
                       </label>
+                      {([
+                        ["cancellationProbability", "External cancellation probability", 0.1, 0, 1, 0.01],
+                        ["externalTtl", "External order lifetime", 30, 1, 100000, 1],
+                        ["repricingTicks", "External repricing threshold", 8, 1, 100000, 1],
+                        ["arrivalsPerStep", "Opposing arrivals per step", 1, 1, 10, 1],
+                      ] as const).map(([key, label, fallback, min, max, step]) => <label key={key}>{label}
+                        <input type="number" min={min} max={max} step={step} value={config[key] ?? fallback}
+                          onChange={(event) => setConfig({...config, [key]: Number(event.target.value)})} />
+                      </label>)}
+                      {([ ["competitorPlacementLatency", "Competitor placement latency"],
+                        ["competitorCancellationLatency", "Competitor cancellation latency"] ] as const).map(([key, label]) =>
+                        <label key={key}>{label}
+                          <input type="number" min={0} max={100} step={1} value={config[key] ?? ""}
+                            placeholder="Model default" onChange={(event) => setConfig({...config,
+                              [key]: event.target.value === "" ? undefined : Number(event.target.value)})} />
+                        </label>)}
                       {config.strategy === "ADAPTIVE_V2" && ([
                         ["betaW", "Weighted-touch coefficient", 0.5], ["betaU", "Trend coefficient", 0],
                         ["inventoryCoefficient", "Inventory coefficient", 0.12], ["volatilityCoefficient", "Volatility coefficient", 1],
@@ -1001,7 +1017,7 @@ export default function Terminal() {
                       {([
                         ["weightedTouch", "Weighted touch"], ["trendAdjustment", "Trend adjustment"],
                         ["inventorySkew", "Inventory skew"], ["volatilitySpread", "Volatility spread"],
-                        ["directionalDefense", "Directional spread defense"], ["toxicitySizing", "Adverse sizing"],
+                        ["directionalDefense", "Directional spread defense"], ["symmetricDefense", "Symmetric spread defense"], ["toxicitySizing", "Adverse sizing"],
                         ["empiricalAdverseSelection", "Empirical adverse selection"], ["preserveQueue", "Queue preservation"],
                       ] as const).map(([key, label]) => <label key={key}>{label}
                         <select value={config[key] === undefined ? "" : String(config[key])}

@@ -30,6 +30,7 @@ export type PhaseTwoDiagnostics = {
     askQuantity: number;
   };
   quoteIntentStep: number;
+  workingQuoteAges: { orderId: string; side: string; ageSteps: number }[];
   retainedQuotes: number;
   bidHeuristicRisk: number;
   askHeuristicRisk: number;
@@ -142,6 +143,11 @@ export function QuoteReferencePanel({ data }: { data?: PhaseTwoDiagnostics }) {
         <div><dt>Reference age</dt><dd>{data.publicAttribution.referenceAgeSteps} steps</dd></div>
         <div><dt>Reference source</dt><dd>{data.reference.source}</dd></div>
         <div><dt>Queue retentions</dt><dd>{data.retainedQuotes}</dd></div>
+        <div><dt>Bid side</dt><dd>{data.quoteIntent.bidPrice === null ? "Omitted by strategy" : "Enabled"}</dd></div>
+        <div><dt>Ask side</dt><dd>{data.quoteIntent.askPrice === null ? "Omitted by strategy" : "Enabled"}</dd></div>
+        {data.workingQuoteAges?.map((order) => <div key={order.orderId}>
+          <dt>{order.side} {order.orderId} age</dt><dd>{order.ageSteps} steps</dd>
+        </div>)}
       </dl>
     </section>
   );
@@ -154,7 +160,13 @@ export function DirectionalPanel({ data, summary }: {
   if (!data) return null;
   const counts = summary?.economicMarkouts as { side: string; horizon: number; matured: number;
     censored: Record<string, number> }[] | undefined;
-  const estimator = summary?.empiricalEstimator as { side: string; sideCount: number }[] | undefined;
+  const estimator = summary?.empiricalEstimator as { side: string; index: number; count: number;
+    sideCount: number; predictionCents: number }[] | undefined;
+  const outcomes = summary?.directionalMarkoutDiagnostics as { axis: string; bucket: string;
+    fills: number; meanSelectionCents: number; medianSelectionCents: number;
+    meanPredictedAdverseCents: number }[] | undefined;
+  const detection = summary?.detection as { truePositives: number; falsePositives: number;
+    trueNegatives: number; falseNegatives: number; positiveLabel: string } | undefined;
   return (
     <section className="panel phase-two">
       <h2>Directional defense and markout eligibility</h2>
@@ -174,6 +186,27 @@ export function DirectionalPanel({ data, summary }: {
           </tr>)}</tbody>
         </table>
       </div>
+      <h3>Ten-step selection markouts</h3>
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Selection markout diagnostics">
+        <table><thead><tr><th>Dimension</th><th>Bucket</th><th>Fills</th><th>Mean cents</th><th>Median cents</th><th>Predicted cost</th></tr></thead>
+          <tbody>{outcomes?.map((row) => <tr key={`${row.axis}-${row.bucket}`}>
+            <td>{row.axis}</td><td>{row.bucket}</td><td>{row.fills}</td>
+            <td>{row.meanSelectionCents?.toFixed(3) ?? "—"}</td>
+            <td>{row.medianSelectionCents?.toFixed(3) ?? "—"}</td>
+            <td>{row.meanPredictedAdverseCents?.toFixed(3) ?? "—"}</td>
+          </tr>)}</tbody></table>
+      </div>
+      <h3>Estimator buckets</h3>
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Empirical estimator buckets">
+        <table><thead><tr><th>Side</th><th>Bucket</th><th>Eligible observations</th><th>Estimated cost, cents</th></tr></thead>
+          <tbody>{estimator?.map((row) => <tr key={`${row.side}-${row.index}`}>
+            <td>{row.side}</td><td>{row.index}</td><td>{row.count}</td>
+            <td>{row.predictionCents.toFixed(3)}</td>
+          </tr>)}</tbody></table>
+      </div>
+      {detection && <p>{detection.positiveLabel}. True positives {detection.truePositives},
+        false positives {detection.falsePositives}, true negatives {detection.trueNegatives},
+        false negatives {detection.falseNegatives}.</p>}
     </section>
   );
 }

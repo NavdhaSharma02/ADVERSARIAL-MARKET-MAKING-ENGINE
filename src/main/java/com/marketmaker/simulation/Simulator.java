@@ -28,6 +28,7 @@ public final class Simulator {
   private static final long START_PRICE = 10000;
 
   private record Competitor(int due, long bid, long ask, long quantity) {}
+  private record CompetitorCancellation(int due, List<String> orderIds) {}
 
   record Pending(int due, long observed, QuoteIntent quote) {}
 
@@ -40,6 +41,7 @@ public final class Simulator {
   private final int trendDirection;
   private final SplittableRandom scheduleRandom;
   private final Deque<Competitor> competitorOrders = new ArrayDeque<>();
+  private final Deque<CompetitorCancellation> competitorCancellations = new ArrayDeque<>();
   private final Set<String> displayedPerturbations = new LinkedHashSet<>();
   private final java.security.MessageDigest pathDigest = newPathDigest();
   private final java.nio.ByteBuffer pathBuffer = java.nio.ByteBuffer.allocate(16);
@@ -526,9 +528,19 @@ public final class Simulator {
     lastBehavior = f.behavior();
     if (f.behavior() == OpponentModel.Behavior.COMPETING_MARKET_MAKER) {
       long center = Math.max(10, Math.round(mid + Math.max(-3, Math.min(3, trend)) * .5));
+      if (marketModel.competitorCancellationLatency() != null) {
+        var ids = book.orders().stream()
+            .filter(entry -> entry.order().owner().equals("COMPETITOR"))
+            .map(entry -> entry.order().id()).toList();
+        competitorCancellations.addLast(
+            new CompetitorCancellation(step + marketModel.competitorCancellationLatency(), ids));
+      }
+      int placementDelay = marketModel.competitorPlacementLatency() == null
+          ? (marketModel.persistent() ? config.latencySteps() : 0)
+          : marketModel.competitorPlacementLatency();
       competitorOrders.addLast(
           new Competitor(
-              step + (marketModel.persistent() ? config.latencySteps() : 0),
+              step + placementDelay,
               Math.max(1, center - 3),
               center + 3,
               f.quantity()));
@@ -561,11 +573,17 @@ public final class Simulator {
   }
 
   private void deliverCompetitors() {
+    while (!competitorCancellations.isEmpty() && competitorCancellations.getFirst().due() <= step) {
+      for (String orderId : competitorCancellations.removeFirst().orderIds())
+        if (book.cancel(orderId, "COMPETITOR"))
+          audit("COMPETITOR_CANCEL", "Competing order " + orderId + " cancelled after configured delay");
+    }
     while (!competitorOrders.isEmpty() && competitorOrders.getFirst().due() <= step) {
       Competitor intended = competitorOrders.removeFirst();
-      for (var order : book.orders())
-        if (order.order().owner().equals("COMPETITOR"))
-          book.cancel(order.order().id(), "COMPETITOR");
+      if (marketModel.competitorCancellationLatency() == null)
+        for (var order : book.orders())
+          if (order.order().owner().equals("COMPETITOR"))
+            book.cancel(order.order().id(), "COMPETITOR");
       long askTouch = book.best(Side.SELL), bidTouch = book.best(Side.BUY);
       long bid = askTouch > 0 ? Math.min(intended.bid(), askTouch - 1) : intended.bid();
       long ask = Math.max(intended.ask(), bidTouch + 1);
@@ -800,6 +818,13 @@ public final class Simulator {
             attributionDto(exogenousAttribution.snapshot(), "OFFLINE_EXOGENOUS", censored)),
         Map.entry("quoteIntent", lastIntent),
         Map.entry("quoteIntentStep", lastIntentStep),
+        Map.entry(
+            "workingQuoteAges",
+            book.orders().stream()
+                .filter(entry -> entry.order().owner().equals(OURS))
+                .map(entry -> Map.of("orderId", entry.order().id(), "side", entry.order().side(),
+                    "ageSteps", Math.max(0, step - (entry.order().expiresAt() - 40))))
+                .toList()),
         Map.entry("reference", reference),
         Map.entry("observationSequence", observation.eventSequence()),
         Map.entry("retainedQuotes", retainedQuotes),

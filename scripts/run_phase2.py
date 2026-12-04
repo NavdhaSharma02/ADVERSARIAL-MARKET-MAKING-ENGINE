@@ -40,7 +40,7 @@ def tuning(strategy):
         "strategy": strategy,
         "features": dict(inventorySkew=True, volatilitySpread=True, toxicityDefense=True,
                          trendAdjustment=legacy, weightedTouch=True, directionalDefense=True,
-                         toxicitySizing=True, empiricalAdverseSelection=strategy == CANDIDATES[1],
+                         toxicitySizing=True, empiricalAdverseSelection=strategy == CANDIDATES[1], symmetricDefense=False,
                          preserveQueue=not legacy, maximumRetainedQuoteAge=15),
         "parameters": dict(riskAversion=.05, arrivalDecay=.5, baseSize=5, fixedHalfSpread=3),
         "adaptiveV2": dict(betaW=.5, betaU=0, inventoryCoefficient=.12, volatilityCoefficient=1,
@@ -403,6 +403,8 @@ def main():
             if name == CANDIDATES[0]:
                 variants[label + "_defense_off"] = variant(candidate, features__directionalDefense=False,
                                                            features__toxicitySizing=False)
+                variants[label + "_symmetric"] = variant(candidate, features__directionalDefense=False,
+                                                          features__symmetricDefense=True)
                 for beta in (.25, .5):
                     variants[f"{label}_trend_{beta}"] = variant(candidate, features__trendAdjustment=True,
                                                                adaptiveV2__betaU=beta)

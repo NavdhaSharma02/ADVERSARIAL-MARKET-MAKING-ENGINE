@@ -45,6 +45,30 @@ class SimulationApiTest {
   }
 
   @Test
+  void marketModelSettingsReachTheSimulationAndRejectInvalidArrivals() {
+    var request = new HashMap<String, Object>(config(100));
+    request.put("marketModel", "PERSISTENT_V2");
+    request.put("cancellationProbability", .25);
+    request.put("externalTtl", 45);
+    request.put("repricingTicks", 12);
+    request.put("arrivalsPerStep", 5);
+    request.put("competitorPlacementLatency", 3);
+    request.put("competitorCancellationLatency", 7);
+    var response = http.postForEntity("/api/run", request, Map.class);
+    assertEquals(200, response.getStatusCode().value());
+    var options = (Map<?, ?>) ((Map<?, ?>) response.getBody().get("runOptions")).get("marketModel");
+    assertEquals(.25, ((Number) options.get("cancellationProbability")).doubleValue());
+    assertEquals(45, ((Number) options.get("externalTtl")).intValue());
+    assertEquals(12, ((Number) options.get("repricingTicks")).intValue());
+    assertEquals(5, ((Number) options.get("arrivalsPerStep")).intValue());
+    assertEquals(3, ((Number) options.get("competitorPlacementLatency")).intValue());
+    assertEquals(7, ((Number) options.get("competitorCancellationLatency")).intValue());
+    http.postForEntity("/api/control", Map.of("action", "reset"), Map.class);
+    request.put("arrivalsPerStep", 11);
+    assertEquals(400, http.postForEntity("/api/run", request, Map.class).getStatusCode().value());
+  }
+
+  @Test
   void liveControlsAndRealFinancialData() throws Exception {
     assertEquals("ok", http.getForObject("/api/health", Map.class).get("status"));
     assertEquals(
