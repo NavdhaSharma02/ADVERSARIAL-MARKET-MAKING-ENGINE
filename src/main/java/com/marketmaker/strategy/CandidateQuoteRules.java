@@ -15,7 +15,7 @@ final class CandidateQuoteRules {
     return Math.min(high, Math.max(low, value));
   }
 
-  static QuoteIntent passive(
+  static QuoteDecision passive(
       PublicMarket market,
       double center,
       double bidSpread,
@@ -27,7 +27,7 @@ final class CandidateQuoteRules {
       long tick,
       long lot) {
     if (!Double.isFinite(center) || !Double.isFinite(bidSpread) || !Double.isFinite(askSpread)) {
-      return QuoteIntent.EMPTY;
+      return QuoteDecision.unavailable("NON_FINITE_PRICE_OR_SPREAD");
     }
     long bid =
         (long) Math.floor(Math.min(center - bidSpread, market.bestAsk() - tick) / tick) * tick;
@@ -35,9 +35,27 @@ final class CandidateQuoteRules {
         (long) Math.ceil(Math.max(center + askSpread, market.bestBid() + tick) / tick) * tick;
     long buy = Math.min(buyQuantity, Math.min(20, Math.max(0, 200 - inventory))) / lot * lot;
     long sell = Math.min(sellQuantity, Math.min(20, Math.max(0, inventory))) / lot * lot;
-    if (bid <= 0 || bidSpread > maximumSpread) buy = 0;
-    if (ask <= 0 || askSpread > maximumSpread) sell = 0;
-    if (buy > 0 && sell > 0 && bid >= ask) return QuoteIntent.EMPTY;
-    return new QuoteIntent(buy == 0 ? null : bid, buy, sell == 0 ? null : ask, sell);
+    String bidReason = buy > 0 ? "QUOTED" : inventory >= 200 ? "INVENTORY_LIMIT" : "SIZE_BELOW_LOT";
+    String askReason =
+        sell > 0 ? "QUOTED" : inventory <= 0 ? "NO_SELL_INVENTORY" : "SIZE_BELOW_LOT";
+    if (bid <= 0) {
+      buy = 0;
+      bidReason = "INVALID_PRICE";
+    } else if (bidSpread > maximumSpread) {
+      buy = 0;
+      bidReason = "MAXIMUM_SPREAD_EXCEEDED";
+    }
+    if (ask <= 0) {
+      sell = 0;
+      askReason = "INVALID_PRICE";
+    } else if (askSpread > maximumSpread) {
+      sell = 0;
+      askReason = "MAXIMUM_SPREAD_EXCEEDED";
+    }
+    if (buy > 0 && sell > 0 && bid >= ask) return QuoteDecision.unavailable("CROSSED_QUOTES");
+    return new QuoteDecision(
+        new QuoteIntent(buy == 0 ? null : bid, buy, sell == 0 ? null : ask, sell),
+        bidReason,
+        askReason);
   }
 }

@@ -21,3 +21,9 @@ Tenfold run length and tenfold arrival intensity are separate experiments. Phase
 ## Arrival intensity
 
 The Phase II matrix varies arrivals per step while keeping 2,000 steps fixed. Actual median submissions rise from 23,653 to 49,530 for refresh liquidity and 17,143 to 45,741 for persistent liquidity between 1× and 10×. The raw manifest contains all five seeds per cell and per-step latency samples. Historical identity retention remains a memory-growth limitation. The 20,000-step run and earlier foundation duration measurements address a separate workload dimension.
+
+## Updated 100,000-step run
+
+A 100,000-step refresh-model run completed with the circuit breaker latched and 2,762 owned fills. It retained 1,165,234 order IDs and 2,762 execution IDs, with zero pending economic labels after termination and 100 bounded audit events. The process peak RSS was 483,416 KiB with a 512 MiB Java heap cap. Docker image construction overlapped this run, so its runtime is not an isolated throughput measurement. The circuit breaker reduced later trading activity. Raw configuration and outcomes are in `results/phase2/completion/duration-100k`. Retained identity growth remains a deliberate duplicate-protection trade-off.
+
+A separate diagnostic kept each simulator reachable, requested a full GC and observed used Java heap of 5,160,256 bytes at 2,000 steps, 30,955,408 bytes at 20,000 steps and 112,764,232 bytes at 100,000 steps. These are whole-heap observations after a requested GC, not exact retained-size accounting. The 100,000-step run entered the circuit breaker. The reproducible probe and raw output are `benchmarks/RetainedHeapProbe.java` and `results/phase2/completion/retained-heap.jsonl`.

@@ -13,7 +13,13 @@ public record AdaptiveV2Strategy(
 
   @Override
   public QuoteIntent quote(PublicMarket market, long inventory, long remainingSteps) {
-    if (!CandidateQuoteRules.eligible(market)) return QuoteIntent.EMPTY;
+    return decide(market, inventory, remainingSteps).intent();
+  }
+
+  @Override
+  public QuoteDecision decide(PublicMarket market, long inventory, long remainingSteps) {
+    if (!CandidateQuoteRules.eligible(market))
+      return QuoteDecision.unavailable("INVALID_OR_STALE_REFERENCE");
     double mid = market.referenceMid2() / 2.0;
     double displacement =
         options.weightedTouch() ? parameters.betaW() * (market.microprice() - mid) : 0;

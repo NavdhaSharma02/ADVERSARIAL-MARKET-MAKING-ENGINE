@@ -30,6 +30,7 @@ export type PhaseTwoDiagnostics = {
     askQuantity: number;
   };
   quoteIntentStep: number;
+  quoteReasons?: { bid: string; ask: string };
   workingQuoteAges: { orderId: string; side: string; ageSteps: number }[];
   retainedQuotes: number;
   bidHeuristicRisk: number;
@@ -146,8 +147,8 @@ export function QuoteReferencePanel({ data }: { data?: PhaseTwoDiagnostics }) {
         <div><dt>Reference age</dt><dd>{data.publicAttribution.referenceAgeSteps} steps</dd></div>
         <div><dt>Reference source</dt><dd>{data.reference.source}</dd></div>
         <div><dt>Queue retentions</dt><dd>{data.retainedQuotes}</dd></div>
-        <div><dt>Bid side</dt><dd>{data.quoteIntent.bidPrice === null ? "Omitted by strategy" : "Enabled"}</dd></div>
-        <div><dt>Ask side</dt><dd>{data.quoteIntent.askPrice === null ? "Omitted by strategy" : "Enabled"}</dd></div>
+        <div><dt>Bid side</dt><dd>{data.quoteReasons?.bid ?? "Unavailable"}</dd></div>
+        <div><dt>Ask side</dt><dd>{data.quoteReasons?.ask ?? "Unavailable"}</dd></div>
         {data.workingQuoteAges?.map((order) => <div key={order.orderId}>
           <dt>{order.side} {order.orderId} age</dt><dd>{order.ageSteps} steps</dd>
         </div>)}

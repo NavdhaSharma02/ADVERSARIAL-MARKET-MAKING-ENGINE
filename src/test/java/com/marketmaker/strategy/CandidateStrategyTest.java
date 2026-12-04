@@ -46,6 +46,23 @@ class CandidateStrategyTest {
     assertEquals(QuoteIntent.EMPTY, strategy.quote(market(1, true, 1, 0, 0), 50, 1000));
     assertNull(strategy.quote(market(1, true, 0, 0, 0), 0, 1000).askPrice());
     assertNull(strategy.quote(market(1, true, 0, 0, 0), 200, 1000).bidPrice());
+    assertEquals(
+        "NO_SELL_INVENTORY", strategy.decide(market(1, true, 0, 0, 0), 0, 1000).askReason());
+    assertEquals(
+        "INVENTORY_LIMIT", strategy.decide(market(1, true, 0, 0, 0), 200, 1000).bidReason());
+    assertEquals(
+        "INVALID_OR_STALE_REFERENCE",
+        strategy.decide(market(1, false, 0, 0, 0), 50, 1000).bidReason());
+    var tightLimit =
+        new AdaptiveV2Strategy(
+            new AdaptiveV2Parameters(.5, 0, .12, 1, .2, 8, 2, 2, 5),
+            StrategyOptions.defaultsFor("ADAPTIVE_V2", true),
+            1,
+            1,
+            1);
+    assertEquals(
+        "MAXIMUM_SPREAD_EXCEEDED",
+        tightLimit.decide(market(1, true, 0, 0, 0), 50, 1000).askReason());
     var ticksAndLots =
         new AdaptiveV2Strategy(
             AdaptiveV2Parameters.defaults(),

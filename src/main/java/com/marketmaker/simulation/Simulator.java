@@ -100,6 +100,7 @@ public final class Simulator {
   private double fair = START_PRICE, observedVol = 1, toxicity, imbalance, trend, maxDrawdown;
   private Snapshot current;
   private QuoteIntent lastIntent = QuoteIntent.EMPTY;
+  private QuoteDecision lastDecision = QuoteDecision.unavailable("NO_DECISION_YET");
   private long lastIntentStep;
   private boolean finalized, stopped;
 
@@ -698,7 +699,8 @@ public final class Simulator {
       pending.clear();
     } else {
       if (observation.twoSided() && (step == 1 || step % 5 == 0)) {
-        QuoteIntent q = strategy.quote(observedMarket(), ledger.inventory(), config.steps() - step);
+        lastDecision = strategy.decide(observedMarket(), ledger.inventory(), config.steps() - step);
+        QuoteIntent q = lastDecision.intent();
         lastIntent = q;
         lastIntentStep = step;
         pending.addLast(new Pending(step + config.latencySteps(), step, q));
@@ -819,6 +821,9 @@ public final class Simulator {
             "exogenousAttribution",
             attributionDto(exogenousAttribution.snapshot(), "OFFLINE_EXOGENOUS", censored)),
         Map.entry("quoteIntent", lastIntent),
+        Map.entry(
+            "quoteReasons",
+            Map.of("bid", lastDecision.bidReason(), "ask", lastDecision.askReason())),
         Map.entry("quoteIntentStep", lastIntentStep),
         Map.entry(
             "workingQuoteAges",

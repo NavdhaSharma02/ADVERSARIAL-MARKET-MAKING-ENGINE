@@ -1025,6 +1025,8 @@ export default function Terminal() {
                           <option value="">Strategy default</option><option value="true">Enabled</option><option value="false">Disabled</option>
                         </select>
                       </label>)}
+                      {config.strategy === "ADAPTIVE_V2" && config.symmetricDefense &&
+                        <p>Symmetric defense applies the flow-magnitude risk to both sides.</p>}
                       <label>
                         Market regime
                         <select

@@ -35,7 +35,13 @@ public record AdaptiveSideAwareStrategy(
 
   @Override
   public QuoteIntent quote(PublicMarket market, long inventory, long remaining) {
-    if (!CandidateQuoteRules.eligible(market)) return QuoteIntent.EMPTY;
+    return decide(market, inventory, remaining).intent();
+  }
+
+  @Override
+  public QuoteDecision decide(PublicMarket market, long inventory, long remaining) {
+    if (!CandidateQuoteRules.eligible(market))
+      return QuoteDecision.unavailable("INVALID_OR_STALE_REFERENCE");
     double mid = market.referenceMid2() / 2.0;
     double sigma = Math.max(.5, market.volatility());
     double horizon = clamp(remaining / 1000.0, .05, 1);

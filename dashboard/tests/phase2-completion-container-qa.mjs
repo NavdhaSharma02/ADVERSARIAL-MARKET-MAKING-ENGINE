@@ -66,6 +66,7 @@ try {
   checks.push('actual estimator and markout diagnostics displayed');
   await page.getByRole('button', {name:/Analytics/}).first().click();
   await page.getByRole('heading', {name:'Saved Phase II experiments'}).waitFor();
+  await page.getByRole('heading', {name:'Validation prediction buckets'}).waitFor();
   await page.getByText('adaptive_side_aware', {exact:true}).waitFor();
   await page.screenshot({path:'../results/phase2/completion/screenshots/container-completion-analytics.png',fullPage:true});
   checks.push('actual saved screening evidence displayed');
