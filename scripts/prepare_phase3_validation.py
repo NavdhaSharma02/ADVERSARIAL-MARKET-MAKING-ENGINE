@@ -42,7 +42,7 @@ def main():
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    selected_path = ROOT / "results/phase2/continuation/training/selected-candidates.json"
+    selected_path = ROOT / "results/phase3/evidence/r3-selected-candidates.json"
     selected_bytes = selected_path.read_bytes()
     selected = json.loads(selected_bytes)
     policies = {"control": control(), "adaptive_fixed": control("ADAPTIVE_FIXED")}
