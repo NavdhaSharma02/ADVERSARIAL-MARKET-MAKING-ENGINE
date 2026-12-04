@@ -8,4 +8,4 @@ This is a local review checkpoint, not an official submission or a claim of full
 - Limitation: isolated Docker rebuild could not fetch Spring Boot parent from Maven Central. Full seven-view browser QA after Phase III edits and exact deadline confirmation remain outstanding. Official tournament API remains unavailable.
 - No final Phase III validation/final evaluation, no official publication, no push and no submission occurred.
 
-See `PHASE3_TASK_TRACKER.md` and `PHASE3_VERIFICATION.md` for detailed statuses. R3 archives remain historical; no final archives are yet attested by a manifest.
+See `PHASE3_TASK_TRACKER.md` and `PHASE3_VERIFICATION.md` for detailed statuses. R3 archives remain historical; local complete and review archives now exist and pass ZIP integrity and manifest checksum verification; see `AMME-Final-Archive-Verification.json`.
