@@ -6,7 +6,7 @@ R3 baseline: `c51cb9e0e3d35ea368f568b53d35ea368f568b53a88559a9b7c79ae` (canonica
 |---|---|---|
 | Clean worktree `make run` | PASS | 2,000 steps; invariants and deterministic replay true; output under ignored `runs/` |
 | Clean worktree `make test` | PASS | Command exit 0; Maven/JUnit/jqwik and submission checker completed |
-| Historical artifact preservation | PASS | SHA-256 unchanged for benchmark, calibration, strategy summary, and verification files before/after |
+| Historical artifact preservation | PASS | Clean-checkout `make run`/`make test` and current `make benchmark`: SHA-256 unchanged for benchmark, calibration, strategy summary, and verification files; benchmark output is ignored `runs/benchmark.json` |
 | Frontend typecheck and tests | PASS | TypeScript passed; 3 frontend tests passed |
 | Production frontend build | PASS | Next production build passed with backend URL supplied at build time |
 | Analytics browser check | PASS | Validation stage metrics and failed gate displayed; no page errors; screenshot at `results/phase3/analytics-closure.png` |

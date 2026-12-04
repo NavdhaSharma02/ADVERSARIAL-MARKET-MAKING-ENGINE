@@ -84,6 +84,12 @@
       "status": "PASS",
       "exitCode": 0,
       "result": "Analytics button reached with Tab in 8 presses and activated with Enter; Analytics heading appeared"
+    },
+    {
+      "command": "make benchmark plus historical SHA-256 preservation check",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "wrote ignored runs/benchmark.json; historical benchmark/calibration/strategy-summary/verification hashes unchanged"
     }
   ],
   "historicalEvidence": "results/phase2/completion/verification.json",
