@@ -78,6 +78,12 @@
       "status": "PASS",
       "exitCode": 0,
       "result": "14 view-width scans; zero automated violations; results/phase3/axe-views.json"
+    },
+    {
+      "command": "Playwright keyboard navigation to Analytics",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "Analytics button reached with Tab in 8 presses and activated with Enter; Analytics heading appeared"
     }
   ],
   "historicalEvidence": "results/phase2/completion/verification.json",

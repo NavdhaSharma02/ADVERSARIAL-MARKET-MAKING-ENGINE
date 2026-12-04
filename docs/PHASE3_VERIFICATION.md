@@ -12,7 +12,8 @@ R3 baseline: `c51cb9e0e3d35ea368f568b53d35ea368f568b53a88559a9b7c79ae` (canonica
 | Analytics browser check | PASS | Validation stage metrics and failed gate displayed; no page errors; screenshot at `results/phase3/analytics-closure.png` |
 | Docker rebuild | BLOCKED | Container could not resolve Spring Boot parent from Maven Central |
 | Seven-view Playwright navigation | PASS | All seven views opened; zero page errors; screenshots in `results/phase3/views/` |
-| Axe-core scan | PASS | Seven views at 1440px and 390px; zero automated WCAG 2.1 AA violations; `results/phase3/axe-views.json`; manual keyboard/screen-reader review remains |
+| Axe-core scan | PASS | Seven views at 1440px and 390px; zero automated WCAG 2.1 AA violations; `results/phase3/axe-views.json` |
+| Keyboard navigation | PASS | Analytics reached with Tab in 8 presses and activated with Enter; heading confirmed. Manual screen-reader review remains. |
 | Clean-checkout full release acceptance | PARTIAL | Run/test and hash-preservation portion passed; full API/stream/Docker/browser set not completed |
 | Submission format | PASS | 591 words, eight required sections |
 
