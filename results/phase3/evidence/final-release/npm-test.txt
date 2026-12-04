@@ -1,0 +1,13 @@
+npm notice run amme-terminal@1.0.0 test
+npm notice run node --test tests/*.test.mjs
+✔ net P&L subtracts actual fees (0.658306ms)
+✔ drawdown ratios render as percentages, money as cents (10.524926ms)
+✔ missing or undefined metrics stay absent (0.234981ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.444281

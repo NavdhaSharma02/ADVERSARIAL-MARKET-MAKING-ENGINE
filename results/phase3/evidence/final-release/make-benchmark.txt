@@ -1,0 +1,15 @@
+source scripts/env.sh; ./mvnw -q -DskipTests compile exec:java -Dexec.mainClass=com.marketmaker.application.EvaluationCli -Dexec.args="benchmark runs/benchmark.json"
+{
+  "methodology" : "Five warm-ups, paired exogenous seeds101..105, single-thread sequential runs; step latency includes simulation, invariant assertions and snapshot allocation; no annualized Sharpe",
+  "environment" : {
+    "java" : "21.0.12.1+1-LTS",
+    "vm" : "OpenJDK 64-Bit Server VM",
+    "os" : "Linux 7.3.6-3-cachyos",
+    "arch" : "amd64",
+    "processors" : 12,
+    "maxHeapBytes" : 536870912,
+    "timestampUtc" : "2026-12-04T20:11:14.954831244Z",
+    "input" : "SYNTHETIC; integer cents; no real-world return or annualization claim"
+  }
+}
+Saved /tmp/amme-phase3-final-cce47ed/runs/benchmark.json

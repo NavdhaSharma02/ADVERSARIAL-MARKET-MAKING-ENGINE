@@ -6,7 +6,7 @@ AMME studies synthetic market-making under a deterministic FIFO exchange and ind
 
 Begin with PHASE2_TASK_TRACKER and PHASE2_DEFECT_REGISTER. Inspect Simulator.submit/measureBook, ReferencePrice, PnlAttributionTracker and OrderBook.amend, then review the unit/property tests and attribution-summary.json. Both attribution channels reconcile across all 285 existing-policy benchmark rows. The exogenous reference is offline and paired across strategies. Historical adaptive gains are concentrated in TRENDING, and the heuristic informed-label classifier still reports zero true positives. The existing strategy formulas are retained.
 
-At the foundation checkpoint the competitive sequence was incomplete. The later continuation implemented and evaluated the candidates, and retained control after validation. The final split remains unused. Yubi's official protocol remains unavailable.
+At the foundation checkpoint the competitive sequence was incomplete. The later Phase II continuation implemented and evaluated the candidates, and retained control after validation. Its Phase II final split was withheld and not accessed under the Phase II decision. The owner later authorized a distinct Phase III protocol, which used that numeric range once; see `PHASE3_HANDOFF.md`. Yubi's official protocol remains unavailable.
 
 The review packages preserve tested source, actual outputs, historical evidence, the provided specifications, Git metadata and this handoff. See PHASE2_REMAINING_WORK for boundaries and missing acceptance fixtures.
 

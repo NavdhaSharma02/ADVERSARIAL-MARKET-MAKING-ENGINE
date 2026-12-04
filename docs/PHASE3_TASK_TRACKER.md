@@ -18,7 +18,7 @@ R3 baseline: `c51cb9e0e3d35ea368f568b53a88559a9b7c79ae`. Work began at `0233dff6
 | III-12 Yubi compliance | PARTIAL | `ASSESSMENT_REQUIREMENTS.md`, `SUBMISSION.md`, checker | Final release source | Official API/rules, deadline/timezone, remote access and submission are not verified. |
 | III-13 Documentation sync | PASS | Current-state docs, learning/defense docs and historical phase labels reviewed | Final release commit | Any unchanged historical report retains its original checkpoint context. |
 | III-14 Local release commit | PASS | Actual final commit SHA in `PHASE3_HANDOFF.md` and archive verification JSON | Final local commit | Not pushed; not the official submitted revision. |
-| III-15 Review packages | PASS | `AMME-Final-Complete.zip`, `AMME-Final-Review.zip`, verification JSON | Final local commit | Archives are local artifacts only. |
+| III-15 Review packages | PASS | `AMME-Final-Complete.zip`, `AMME-Final-Review.zip`, `AMME-Final-Archive-Verification.json`; ZIP integrity and file checksums verified. | Final local release commit in archive metadata | Local-only artifacts; not published. |
 
 ## Current evidence navigation
 

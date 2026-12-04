@@ -10,7 +10,7 @@
   "phaseIIIFinalSeedRange": "30001-30100",
   "currentSelectedStrategy": "ADAPTIVE_V2",
   "phaseIIISelection": "PROMOTE relative to control; absolute profitability not established; broad generalization claim restricted by trend concentration",
-  "status": "PARTIAL",
+  "status": "PASS_WITH_LIMITATIONS",
   "tasks": [
     {
       "id": "III-01",
@@ -170,17 +170,24 @@
     {
       "id": "III-14",
       "name": "Final local release commit",
-      "status": "NOT_RUN",
-      "implementationAndEvidence": [],
-      "limitation": "Local release commit and archive verification happen only after clean-checkout release checks.",
+      "status": "PASS",
+      "implementationAndEvidence": [
+        "tested source cce47ed53a6b76c2ceb7db5af2231478815532fd",
+        "final local release commit in archive verification JSON"
+      ],
+      "limitation": "Local only; not pushed or officially submitted.",
       "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     },
     {
       "id": "III-15",
       "name": "Final review archives",
-      "status": "NOT_RUN",
-      "implementationAndEvidence": [],
-      "limitation": "Local release commit and archive verification happen only after clean-checkout release checks.",
+      "status": "PASS",
+      "implementationAndEvidence": [
+        "AMME-Final-Complete.zip",
+        "AMME-Final-Review.zip",
+        "AMME-Final-Archive-Verification.json"
+      ],
+      "limitation": "Archives are locally generated and not externally published.",
       "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     }
   ],
@@ -191,5 +198,16 @@
     "Official tournament protocol, deadline/timezone, external repository access and submission are unverified.",
     "Manual screen-reader review and visual regression baseline were not performed.",
     "Final post-commit clean-checkout preservation verification and archives remain outstanding."
-  ]
+  ],
+  "testedSourceRevision": "cce47ed53a6b76c2ceb7db5af2231478815532fd",
+  "finalLocalReviewableCommit": "See AMME-Final-Archive-Verification.json; a commit cannot contain its own SHA.",
+  "tests": {
+    "junitMethods": 79,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "jqwikProperties": 5,
+    "generatedChecks": 890,
+    "frontendTests": 3
+  }
 }
