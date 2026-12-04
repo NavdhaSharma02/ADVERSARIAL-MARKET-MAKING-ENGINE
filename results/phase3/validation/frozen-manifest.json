@@ -1,7 +1,7 @@
 {
   "protocol": "AMME_PHASE3_BOUNDED_VALIDATION_V1",
   "stage": "PHASE3_VALIDATION",
-  "sourceRevision": "1bf9357f9446dcb3af99808872457ca617289fe5",
+  "sourceRevision": "6489405fff9d7b45eea5b6b5ebfb88716390a1f9",
   "runCount": 4000,
   "seedRange": [
     50001,
@@ -13,7 +13,7 @@
   ],
   "protocolSha256": "2b7941fedaa41d7b86fed3e91f5763914863a95490e33fbb7c7cbfb2620bb43f",
   "selectedR3ParametersSha256": "32dcc77c01b5c5d65da5d85901bfceda970d9021d48cab16e26bb27706f73fd7",
-  "configurationSha256": "0c96fa41a177e4cb8ba4a76dfb830aff173b6b660290b510a274fb7c63ae28c7",
+  "configurationSha256": "c8a2f89bfeacde96faaa3fa4dbe78891415a171dfc26e9d5899e717bbfe29a4e",
   "strategies": [
     "control",
     "adaptive_fixed",
