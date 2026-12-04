@@ -6,8 +6,8 @@ from run_phase2 import grouped, metric, percentile, read_rows
 
 root = Path('results/phase2/continuation')
 stages = []
-for name in ('screening', 'validation', 'final', 'ablations'):
-    folder = root / name
+for name, folder in [(name, root / name) for name in ('screening', 'validation', 'final', 'ablations')] + [
+        ('defense-ablation', root.parent / 'completion' / 'ablations')]:
     aggregate = folder / 'aggregate.json'
     raw = folder / 'runs.jsonl'
     if not aggregate.exists() or not raw.exists():
