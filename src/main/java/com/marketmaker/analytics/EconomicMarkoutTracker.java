@@ -73,6 +73,10 @@ public final class EconomicMarkoutTracker {
   private long completedStep = -1;
   private boolean finished;
 
+  public int pendingLabelCount() {
+    return horizons.values().stream().mapToInt(horizon -> horizon.pending.size()).sum();
+  }
+
   public EconomicMarkoutTracker(int... horizons) {
     this(outcome -> {}, horizons);
   }

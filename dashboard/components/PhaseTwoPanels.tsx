@@ -59,6 +59,9 @@ type Stage = {
 type Publication = {
   stages: Stage[];
   decision: string;
+  estimatorDiagnostics?: { description: string; buckets: { bucket: string; fillCount: number;
+    seedCount: number; meanSeedSelectionCents: number; meanSeedPredictionCents: number;
+    selectionInterval95Cents: number[] }[] };
   systems?: Record<string, {
     stepsPerRun: number;
     medianStepsPerSecond: number;
@@ -264,6 +267,18 @@ export function ExperimentPanel() {
           </tr>)}</tbody>
         </table>
       </div>}
+      {data?.estimatorDiagnostics && <>
+        <h3>Validation prediction buckets</h3>
+        <p>{data.estimatorDiagnostics.description}</p>
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Prediction bucket confidence intervals">
+          <table><thead><tr><th>Predicted cost, cents</th><th>Fills</th><th>Seeds</th><th>Mean selection, cents</th><th>95% seed-block interval</th></tr></thead>
+            <tbody>{data.estimatorDiagnostics.buckets.map((row) => <tr key={row.bucket}>
+              <td>{row.bucket}</td><td>{row.fillCount}</td><td>{row.seedCount}</td>
+              <td>{row.meanSeedSelectionCents.toFixed(3)}</td>
+              <td>{row.selectionInterval95Cents.map((value) => value.toFixed(3)).join(" to ")}</td>
+            </tr>)}</tbody></table>
+        </div>
+      </>}
     </section>
   );
 }

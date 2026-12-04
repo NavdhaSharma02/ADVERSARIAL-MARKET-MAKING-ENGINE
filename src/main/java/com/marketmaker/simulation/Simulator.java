@@ -28,6 +28,7 @@ public final class Simulator {
   private static final long START_PRICE = 10000;
 
   private record Competitor(int due, long bid, long ask, long quantity) {}
+
   private record CompetitorCancellation(int due, List<String> orderIds) {}
 
   record Pending(int due, long observed, QuoteIntent quote) {}
@@ -529,21 +530,20 @@ public final class Simulator {
     if (f.behavior() == OpponentModel.Behavior.COMPETING_MARKET_MAKER) {
       long center = Math.max(10, Math.round(mid + Math.max(-3, Math.min(3, trend)) * .5));
       if (marketModel.competitorCancellationLatency() != null) {
-        var ids = book.orders().stream()
-            .filter(entry -> entry.order().owner().equals("COMPETITOR"))
-            .map(entry -> entry.order().id()).toList();
+        var ids =
+            book.orders().stream()
+                .filter(entry -> entry.order().owner().equals("COMPETITOR"))
+                .map(entry -> entry.order().id())
+                .toList();
         competitorCancellations.addLast(
             new CompetitorCancellation(step + marketModel.competitorCancellationLatency(), ids));
       }
-      int placementDelay = marketModel.competitorPlacementLatency() == null
-          ? (marketModel.persistent() ? config.latencySteps() : 0)
-          : marketModel.competitorPlacementLatency();
+      int placementDelay =
+          marketModel.competitorPlacementLatency() == null
+              ? (marketModel.persistent() ? config.latencySteps() : 0)
+              : marketModel.competitorPlacementLatency();
       competitorOrders.addLast(
-          new Competitor(
-              step + placementDelay,
-              Math.max(1, center - 3),
-              center + 3,
-              f.quantity()));
+          new Competitor(step + placementDelay, Math.max(1, center - 3), center + 3, f.quantity()));
       deliverCompetitors();
       return;
     }
@@ -576,7 +576,9 @@ public final class Simulator {
     while (!competitorCancellations.isEmpty() && competitorCancellations.getFirst().due() <= step) {
       for (String orderId : competitorCancellations.removeFirst().orderIds())
         if (book.cancel(orderId, "COMPETITOR"))
-          audit("COMPETITOR_CANCEL", "Competing order " + orderId + " cancelled after configured delay");
+          audit(
+              "COMPETITOR_CANCEL",
+              "Competing order " + orderId + " cancelled after configured delay");
     }
     while (!competitorOrders.isEmpty() && competitorOrders.getFirst().due() <= step) {
       Competitor intended = competitorOrders.removeFirst();
@@ -822,8 +824,15 @@ public final class Simulator {
             "workingQuoteAges",
             book.orders().stream()
                 .filter(entry -> entry.order().owner().equals(OURS))
-                .map(entry -> Map.of("orderId", entry.order().id(), "side", entry.order().side(),
-                    "ageSteps", Math.max(0, step - (entry.order().expiresAt() - 40))))
+                .map(
+                    entry ->
+                        Map.of(
+                            "orderId",
+                            entry.order().id(),
+                            "side",
+                            entry.order().side(),
+                            "ageSteps",
+                            Math.max(0, step - (entry.order().expiresAt() - 40))))
                 .toList()),
         Map.entry("reference", reference),
         Map.entry("observationSequence", observation.eventSequence()),
@@ -1056,6 +1065,10 @@ public final class Simulator {
     s.put("exchangeSubmissions", exchangeSubmissions);
     s.put("exchangeExecutions", exchangeExecutions);
     s.put("opposingArrivals", opposingArrivals);
+    s.put("retainedOrderIds", book.retainedOrderIdCount());
+    s.put("retainedExecutionIds", ledger.executionCount());
+    s.put("pendingEconomicLabels", economicMarkouts.pendingLabelCount());
+    s.put("retainedAuditEvents", events.snapshot().size());
     s.put("rejections", rejections);
     s.put("inventory", ledger.inventory());
     s.put("meanSpread", quoteObservations == 0 ? null : totalSpread / (double) quoteObservations);

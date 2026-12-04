@@ -12,24 +12,34 @@ import org.junit.jupiter.api.Test;
 class PhaseTwoMarketTest {
   private static Simulator delayedCompetitor(int placement, int cancellation) {
     var config = new SimulationConfig(1, 20, "FIXED", "STABLE", 0, 0, 0, 30, true);
-    return new Simulator(config, OpponentConfig.only(OpponentModel.Behavior.COMPETING_MARKET_MAKER),
-        StrategyOptions.defaultsFor("FIXED", true), StrategyParameters.defaults(),
-        new MarketModelOptions(MarketModel.PERSISTENT_V2, 0, 30, 8, 1, null, placement, cancellation));
+    return new Simulator(
+        config,
+        OpponentConfig.only(OpponentModel.Behavior.COMPETING_MARKET_MAKER),
+        StrategyOptions.defaultsFor("FIXED", true),
+        StrategyParameters.defaults(),
+        new MarketModelOptions(
+            MarketModel.PERSISTENT_V2, 0, 30, 8, 1, null, placement, cancellation));
   }
 
   @Test
   void competitorPlacementAndCancellationRespectTheirOwnDelays() {
     var placement = delayedCompetitor(3, 3);
     for (int i = 0; i < 3; i++)
-      assertTrue(placement.step().events().stream().noneMatch(e -> e.type().equals("COMPETITOR_QUOTE")));
-    assertTrue(placement.step().events().stream().anyMatch(e -> e.type().equals("COMPETITOR_QUOTE")));
+      assertTrue(
+          placement.step().events().stream().noneMatch(e -> e.type().equals("COMPETITOR_QUOTE")));
+    assertTrue(
+        placement.step().events().stream().anyMatch(e -> e.type().equals("COMPETITOR_QUOTE")));
 
     var cancellation = delayedCompetitor(0, 3);
     for (int i = 0; i < 4; i++)
-      assertTrue(cancellation.step().events().stream().noneMatch(e -> e.type().equals("COMPETITOR_CANCEL")));
-    assertTrue(cancellation.step().events().stream().anyMatch(e -> e.type().equals("COMPETITOR_CANCEL")));
+      assertTrue(
+          cancellation.step().events().stream()
+              .noneMatch(e -> e.type().equals("COMPETITOR_CANCEL")));
+    assertTrue(
+        cancellation.step().events().stream().anyMatch(e -> e.type().equals("COMPETITOR_CANCEL")));
     assertEquals(delayedCompetitor(3, 3).run(), delayedCompetitor(3, 3).run());
   }
+
   private static Simulator persistent(String strategy, int direction) {
     var config = new SimulationConfig(10000, 100, strategy, "TRENDING", 2, 1, 0, 30, true);
     return new Simulator(
@@ -51,6 +61,17 @@ class PhaseTwoMarketTest {
     assertNotEquals(
         first.summary().get("exogenousPathSha256"),
         persistent("ADAPTIVE_V2", -1).run().summary().get("exogenousPathSha256"));
+  }
+
+  @Test
+  void finishedRunReportsRetainedIdentityAndPendingLabelCounts() {
+    var summary = persistent("ADAPTIVE_V2", 1).runMetrics();
+    assertTrue(((Number) summary.get("retainedOrderIds")).intValue() > 0);
+    assertEquals(
+        ((Number) summary.get("fills")).longValue(),
+        ((Number) summary.get("retainedExecutionIds")).longValue());
+    assertEquals(0, ((Number) summary.get("pendingEconomicLabels")).intValue());
+    assertTrue(((Number) summary.get("retainedAuditEvents")).intValue() <= 100);
   }
 
   @Test

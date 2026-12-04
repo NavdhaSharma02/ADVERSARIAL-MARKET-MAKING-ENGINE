@@ -23,5 +23,10 @@ public interface ExchangeAdapter {
 
   long best(Side side);
 
+  /** Optional local diagnostic; remote exchanges may not expose retained identity counts. */
+  default Integer retainedOrderIdCount() {
+    return null;
+  }
+
   void verify();
 }

@@ -33,6 +33,22 @@ public final class ExperimentCli {
       if (args.length != 5) throw new IllegalArgumentException("frozen manifest required");
       var freeze = json.readTree(Path.of(args[4]).toFile());
       if (!freeze.path("eligible").asBoolean(false)
+          || List.of(
+                  "invariants",
+                  "exactAttribution",
+                  "deterministicReplay",
+                  "positiveMean",
+                  "nonNegativeNonTrend",
+                  "publicExecutionFloor",
+                  "tailLoss",
+                  "drawdown",
+                  "activeInventory",
+                  "normalVolume",
+                  "persistentMarket",
+                  "stressInvariants",
+                  "finalReserved")
+              .stream()
+              .anyMatch(gate -> !freeze.path("validationGates").path(gate).asBoolean(false))
           || !ExperimentRunner.sha256(Files.readAllBytes(input))
               .equals(freeze.path("finalPlanSha256").asText())
           || specs.stream()
@@ -43,6 +59,10 @@ public final class ExperimentCli {
       throw new IllegalArgumentException("freeze is only valid for final execution");
     }
     Files.createDirectories(output.toAbsolutePath().getParent());
+    if (stage == ExperimentSpec.Stage.FINAL) {
+      if (Files.exists(output)) throw new FileAlreadyExistsException(output.toString());
+      claimFinalEvaluation(Path.of(args[4]), output);
+    }
     try (var writer = Files.newBufferedWriter(output, StandardOpenOption.CREATE_NEW);
         var pool = Executors.newFixedThreadPool(workers)) {
       int completed = 0;
@@ -65,5 +85,14 @@ public final class ExperimentCli {
         }
       }
     }
+  }
+
+  static void claimFinalEvaluation(Path freeze, Path output) throws java.io.IOException {
+    Path marker = freeze.toAbsolutePath().getParent().resolve("final-evaluation-consumed.txt");
+    Files.writeString(
+        marker,
+        "Final evaluation started. Output: " + output.toAbsolutePath() + "\n",
+        StandardOpenOption.CREATE_NEW,
+        StandardOpenOption.WRITE);
   }
 }

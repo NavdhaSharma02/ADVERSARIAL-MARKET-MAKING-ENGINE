@@ -1195,6 +1195,105 @@
           154629.19999999998
         ]
       }
+    },
+    {
+      "policies": {
+        "control": {
+          "runs": 120,
+          "meanExogenousPnl2": -2921.9666666666667,
+          "meanPublicPnl2": -2930.525,
+          "meanNetExecution2": -5858.641666666666,
+          "meanPublicNetExecution2": 1434.725,
+          "meanActiveInventory": 11.258333333333333,
+          "p95Drawdown": 0.01863744016203058,
+          "worstDecilePnl2": -42129.666666666664,
+          "filledVolume": 42946
+        },
+        "adaptive_v2": {
+          "runs": 120,
+          "meanExogenousPnl2": -6474.941666666667,
+          "meanPublicPnl2": -6511.55,
+          "meanNetExecution2": -6806.65,
+          "meanPublicNetExecution2": 1640.275,
+          "meanActiveInventory": 10.879691666666666,
+          "p95Drawdown": 0.017852213451314016,
+          "worstDecilePnl2": -42717.75,
+          "filledVolume": 55229
+        },
+        "adaptive_side_aware": {
+          "runs": 120,
+          "meanExogenousPnl2": -85.51666666666667,
+          "meanPublicPnl2": -139.45833333333334,
+          "meanNetExecution2": -2973.7083333333335,
+          "meanPublicNetExecution2": 576.4416666666667,
+          "meanActiveInventory": 9.854495833333333,
+          "p95Drawdown": 0.0162365568058657,
+          "worstDecilePnl2": -38584.75,
+          "filledVolume": 26199
+        }
+      },
+      "paired": {
+        "adaptive_v2": {
+          "mean2": -3552.975,
+          "median2": -4006.8333333333335,
+          "interval95": [
+            -5162.521250000001,
+            -1922.9745833333338
+          ],
+          "losingSeedFrequency": 0.85,
+          "losingRunFrequency": 0.7916666666666666,
+          "nonTrendingMean2": -3552.975,
+          "byRegime": {
+            "MIXED": -3552.975
+          },
+          "byMarket": {
+            "REFRESH_V1": -3444.4333333333334,
+            "PERSISTENT_V2": -3661.516666666667
+          }
+        },
+        "adaptive_side_aware": {
+          "mean2": 2836.4500000000003,
+          "median2": 1788.3333333333335,
+          "interval95": [
+            979.5502083333336,
+            4889.307291666667
+          ],
+          "losingSeedFrequency": 0.25,
+          "losingRunFrequency": 0.39166666666666666,
+          "nonTrendingMean2": 2836.45,
+          "byRegime": {
+            "MIXED": 2836.45
+          },
+          "byMarket": {
+            "REFRESH_V1": 2841.483333333333,
+            "PERSISTENT_V2": 2831.4166666666665
+          }
+        }
+      },
+      "name": "competitor-latency",
+      "distributions": {
+        "control": [
+          -41370.95,
+          -17846.25,
+          911.5,
+          14182.5,
+          30376.8
+        ],
+        "adaptive_v2": [
+          -41564.95,
+          -23364.5,
+          -4260.0,
+          9036.75,
+          27269.899999999994
+        ],
+        "adaptive_side_aware": [
+          -37529.3,
+          -17609.0,
+          1545.0,
+          17674.75,
+          33449.549999999996
+        ]
+      }
     }
   ],
   "decision": "{\"gates\": {\"adaptive_v2\": {\"invariants\": true, \"exactAttribution\": true, \"deterministicReplay\": true, \"positiveMean\": true, \"nonNegativeNonTrend\": true, \"publicExecutionFloor\": false, \"tailLoss\": true, \"drawdown\": true, \"activeInventory\": true, \"normalVolume\": true, \"persistentMarket\": true, \"stressInvariants\": true, \"finalReserved\": true}, \"adaptive_side_aware\": {\"invariants\": true, \"exactAttribution\": true, \"deterministicReplay\": true, \"positiveMean\": true, \"nonNegativeNonTrend\": true, \"publicExecutionFloor\": false, \"tailLoss\": true, \"drawdown\": true, \"activeInventory\": true, \"normalVolume\": true, \"persistentMarket\": true, \"stressInvariants\": true, \"finalReserved\": true}}, \"selected\": null, \"decision\": \"RETAIN_CONTROL\", \"finalAccessed\": false}",
@@ -1325,5 +1424,54 @@
         604844504
       ]
     }
+  },
+  "estimatorDiagnostics": {
+    "description": "Descriptive seed-block bootstrap; predictions recorded before outcomes; selection is not a P&L deduction",
+    "buckets": [
+      {
+        "bucket": "(0,2)",
+        "fillCount": 3176,
+        "seedCount": 30,
+        "meanSeedSelectionCents": -0.5970628894319006,
+        "meanSeedPredictionCents": 1.6769774113287375,
+        "selectionInterval95Cents": [
+          -1.5129028234573216,
+          0.37320445042198586
+        ]
+      },
+      {
+        "bucket": "0",
+        "fillCount": 22227,
+        "seedCount": 30,
+        "meanSeedSelectionCents": -3.1853893445417305,
+        "meanSeedPredictionCents": 0.0,
+        "selectionInterval95Cents": [
+          -3.4346786656408326,
+          -2.95041045040712
+        ]
+      },
+      {
+        "bucket": "4+",
+        "fillCount": 20845,
+        "seedCount": 30,
+        "meanSeedSelectionCents": -10.30760318325813,
+        "meanSeedPredictionCents": 8.856235187182572,
+        "selectionInterval95Cents": [
+          -10.790584164128388,
+          -9.845403422199189
+        ]
+      },
+      {
+        "bucket": "[2,4)",
+        "fillCount": 41088,
+        "seedCount": 30,
+        "meanSeedSelectionCents": -1.120345852468689,
+        "meanSeedPredictionCents": 2.964169991502917,
+        "selectionInterval95Cents": [
+          -1.2189306200357641,
+          -1.0157091577159396
+        ]
+      }
+    ]
   }
 }

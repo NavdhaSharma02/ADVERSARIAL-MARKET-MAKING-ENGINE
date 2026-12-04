@@ -45,6 +45,11 @@ public final class MatchingEngine implements ExchangeAdapter {
     return book.best(side);
   }
 
+  @Override
+  public Integer retainedOrderIdCount() {
+    return book.retainedOrderIdCount();
+  }
+
   public void verify() {
     book.verify();
   }

@@ -34,6 +34,11 @@ public final class OrderBook {
       asks = new TreeMap<>();
   private final Map<String, Entry> live = new HashMap<>();
   private final Set<String> used = new HashSet<>();
+
+  public int retainedOrderIdCount() {
+    return used.size();
+  }
+
   private long sequence, tradeSequence, lastTime;
   private final long tickSize, lotSize;
 

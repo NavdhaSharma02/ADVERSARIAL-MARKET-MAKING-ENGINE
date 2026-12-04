@@ -23,3 +23,9 @@ The promotion gate also requires the public-reference net execution contribution
 ## Feature ablations
 
 The completed ablation matrix has 1,440 training-seed runs and includes positive and negative persistent-trend environments. With default candidate parameters, mean exogenous P&L for `ADAPTIVE_V2` was −164.81 units versus −228.09 when directional defense and toxicity sizing were disabled. `ADAPTIVE_SIDE_AWARE` averaged −132.83 versus −311.14 with its empirical estimator disabled. These are descriptive, within-model development comparisons across 120 runs per setting. The raw paired outcomes, scenario composition and parameter manifests must be examined before drawing broader conclusions.
+
+## Expanded defensive and latency experiments
+
+The 1,560-run development ablation includes 120 runs per setting over ten training seeds. Candidate A mean exogenous P&L was −164.81 currency units with directional defense, −185.97 with the symmetric flow-magnitude variant and −228.09 with the defense and sizing disabled. These are synthetic development comparisons and do not change the predeclared validation outcome. A separate 360-run stress-seed study varies competing-maker placement and cancellation delays at 0, 2 and 10 steps across both market models and the three policies. Raw rows and per-cell means are in `results/phase2/completion/competitor-latency`.
+
+The estimator diagnostic groups predictions recorded before outcomes by predicted-cost bucket. Across 30 validation seed blocks, the 4+ cent bucket contained 20,845 matured fills and had mean seed selection −10.31 cents with a bootstrap 95% interval of [−10.79, −9.85]. The [2,4) bucket contained 41,088 fills and averaged −1.12 cents [−1.22, −1.02]. The zero bucket includes warm-up observations. Bucket membership, exposure and market regimes differ, so these descriptive results do not establish causal or real-market predictive performance. See `results/phase2/completion/estimator-diagnostics.json`.

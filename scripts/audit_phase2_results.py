@@ -2,13 +2,14 @@
 """Independently recheck saved Phase II result identities and paired paths."""
 import hashlib
 import json
+import sys
 from pathlib import Path
 
-root = Path('results/phase2/continuation')
+root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('results/phase2/continuation')
 checks = []
 errors = []
 for manifest in sorted(root.rglob('manifest.json')):
-    if 'superseded-scheduler' in manifest.parts:
+    if 'superseded-scheduler' in manifest.parts or 'ablations-schema-mismatch' in manifest.parts:
         continue
     info = json.loads(manifest.read_text())
     raw = manifest.parent / 'runs.jsonl'
@@ -41,7 +42,10 @@ for manifest in sorted(root.rglob('manifest.json')):
     if count != info['runs'] or h.hexdigest() != info['rawSha256']:
         errors.append(f'{raw}: manifest mismatch')
     checks.append({'artifact': str(raw), 'rows': count, 'pairedPaths': len(paths), 'sha256': h.hexdigest()})
-decision = json.loads((root/'validation/selection-decision.json').read_text())
+decision_path = root/'validation/selection-decision.json'
+if not decision_path.exists():
+    decision_path = Path('results/phase2/continuation/validation/selection-decision.json')
+decision = json.loads(decision_path.read_text())
 final_files = list(root.glob('final/**/runs.jsonl'))
 if decision['decision'] == 'RETAIN_CONTROL' and final_files:
     errors.append('final data exists despite retain-control decision')

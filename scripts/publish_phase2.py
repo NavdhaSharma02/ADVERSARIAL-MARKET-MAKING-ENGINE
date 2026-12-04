@@ -7,7 +7,8 @@ from run_phase2 import grouped, metric, percentile, read_rows
 root = Path('results/phase2/continuation')
 stages = []
 for name, folder in [(name, root / name) for name in ('screening', 'validation', 'final', 'ablations')] + [
-        ('defense-ablation', root.parent / 'completion' / 'ablations')]:
+        ('defense-ablation', root.parent / 'completion' / 'ablations'),
+        ('competitor-latency', root.parent / 'completion' / 'competitor-latency')]:
     aggregate = folder / 'aggregate.json'
     raw = folder / 'runs.jsonl'
     if not aggregate.exists() or not raw.exists():
@@ -31,4 +32,7 @@ publication = {'stages': stages, 'decision': json.dumps(decision) if decision el
                'Screening is complete. Validation and promotion remain pending.'}
 if systems.exists():
     publication['systems'] = json.loads(systems.read_text())
+estimator = root.parent / 'completion' / 'estimator-diagnostics.json'
+if estimator.exists():
+    publication['estimatorDiagnostics'] = json.loads(estimator.read_text())
 (root / 'publication.json').write_text(json.dumps(publication, indent=2) + '\n')

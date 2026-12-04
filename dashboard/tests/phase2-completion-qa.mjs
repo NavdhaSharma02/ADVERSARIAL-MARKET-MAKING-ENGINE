@@ -58,6 +58,11 @@ try {
     await page.getByRole('heading', {name:'Exact P&L attribution'}).waitFor();
     await page.screenshot({path:`../results/phase2/completion/screenshots/completion-${strategy.toLowerCase()}-overview.png`,fullPage:true});
   }
+  await page.getByRole('button', {name:/Adversarial Intelligence/}).first().click();
+  await page.getByRole('heading', {name:'Estimator buckets'}).waitFor();
+  await page.getByRole('heading', {name:'Ten-step selection markouts'}).waitFor();
+  await page.screenshot({path:'../results/phase2/completion/screenshots/completion-adversarial.png',fullPage:true});
+  checks.push('actual estimator and markout diagnostics displayed');
   await page.getByRole('button', {name:/Analytics/}).first().click();
   await page.getByRole('heading', {name:'Saved Phase II experiments'}).waitFor();
   await page.getByText('adaptive_side_aware', {exact:true}).waitFor();
