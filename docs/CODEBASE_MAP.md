@@ -30,3 +30,12 @@ Build: pom/mvnw/.mvn pin Java/Maven/dependencies; Makefile exposes reproducible 
 ## Phase II foundation
 
 Phase II adds simulation.ReferencePrice and MarketObservation, and analytics.PnlAttributionTracker, AttributionSnapshot and FillAttribution. See PHASE2_IMPLEMENTATION_REPORT for changed call paths.
+
+## Phase II completion source map
+
+- `strategy/QuoteDecision.java`, `QuoteIntentStrategy.java` and `CandidateQuoteRules.java` preserve the four-field order intention and report the rule responsible for each candidate-side omission.
+- `analytics/EconomicMarkoutTracker.java` handles fixed-horizon eligibility and censoring; `QuoteOutcomeTracker.java` records admitted, filled and unfilled order outcomes.
+- `simulation/MarketModelOptions.java` and `Simulator.java` implement persistent liquidity and separately configurable competing-maker placement and cancellation delay. `PhaseTwoMarketTest` verifies delay timing and queue behavior.
+- `application/ExperimentCli.java` validates split seeds, freezes and the one-use final-evaluation claim. `ExperimentSeedTest` verifies rejection of incomplete gates and repeated claims.
+- `scripts/run_phase2.py`, `run_competitor_latency.py`, `estimator_diagnostics.py` and `audit_phase2_results.py` generate and independently check versioned results. `benchmarks/RetainedHeapProbe.java` measures whole used heap after a requested GC while the simulator remains reachable.
+- `dashboard/components/PhaseTwoPanels.tsx` displays exact attribution, quote reasons, estimator evidence, saved comparisons and process scaling. The `phase2-completion` browser tests exercise local and container workflows.

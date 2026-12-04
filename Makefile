@@ -2,7 +2,7 @@
 SHELL := /bin/bash
 .PHONY: run test benchmark jmh profile server dashboard demo clean
 run:
-	source scripts/env.sh; ./mvnw -q verify exec:java -Dexec.mainClass=com.marketmaker.application.EvaluationCli -Dexec.args="sample results/sample.json"
+	source scripts/env.sh; ./mvnw -q -Dmaven.test.skip=true compile exec:java -Dexec.mainClass=com.marketmaker.application.EvaluationCli -Dexec.args="sample results/sample.json"
 test:
 	source scripts/env.sh; ./mvnw -q test
 	python3 scripts/check_submission.py

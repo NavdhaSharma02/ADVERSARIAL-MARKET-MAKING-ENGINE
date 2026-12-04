@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "ADAPTIVE_V2 configured and completed",
+    "ADAPTIVE_SIDE_AWARE configured and completed",
+    "actual estimator and markout diagnostics displayed",
+    "quote-side decision reasons displayed",
+    "actual saved screening evidence displayed"
+  ],
+  "errors": []
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "model": "REFRESH_V1",
+    "arrivalsPerStep": 1,
+    "elapsedSeconds": 0.6189958950008076,
+    "userCpuSeconds": 1.766184,
+    "systemCpuSeconds": 0.056377,
+    "cpuPercentOfOneCore": 294.43830156541213,
+    "maxRssKiB": 131564,
+    "exitCode": 0
+  },
+  {
+    "model": "REFRESH_V1",
+    "arrivalsPerStep": 5,
+    "elapsedSeconds": 0.6353495800003657,
+    "userCpuSeconds": 1.885421,
+    "systemCpuSeconds": 0.070273,
+    "cpuPercentOfOneCore": 307.8138495029578,
+    "maxRssKiB": 179772,
+    "exitCode": 0
+  },
+  {
+    "model": "REFRESH_V1",
+    "arrivalsPerStep": 10,
+    "elapsedSeconds": 0.6691400730005626,
+    "userCpuSeconds": 2.01505,
+    "systemCpuSeconds": 0.082411,
+    "cpuPercentOfOneCore": 313.45619319951214,
+    "maxRssKiB": 227268,
+    "exitCode": 0
+  },
+  {
+    "model": "PERSISTENT_V2",
+    "arrivalsPerStep": 1,
+    "elapsedSeconds": 0.6743469420007386,
+    "userCpuSeconds": 2.009181,
+    "systemCpuSeconds": 0.077776,
+    "cpuPercentOfOneCore": 309.478232941659,
+    "maxRssKiB": 160152,
+    "exitCode": 0
+  },
+  {
+    "model": "PERSISTENT_V2",
+    "arrivalsPerStep": 5,
+    "elapsedSeconds": 0.8385256439996738,
+    "userCpuSeconds": 2.523889,
+    "systemCpuSeconds": 0.093124,
+    "cpuPercentOfOneCore": 312.0969547832956,
+    "maxRssKiB": 202240,
+    "exitCode": 0
+  },
+  {
+    "model": "PERSISTENT_V2",
+    "arrivalsPerStep": 10,
+    "elapsedSeconds": 0.9027430750002168,
+    "userCpuSeconds": 2.694957,
+    "systemCpuSeconds": 0.11111399999999999,
+    "cpuPercentOfOneCore": 310.8382747770539,
+    "maxRssKiB": 233460,
+    "exitCode": 0
+  }
+]

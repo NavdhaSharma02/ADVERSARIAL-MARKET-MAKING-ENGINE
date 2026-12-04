@@ -3,7 +3,7 @@
 | Task | Objective | Status |
 |---|---|---|
 | II-00 | Baseline preservation | PASS |
-| II-01 | Correctness reproduction and evidence | PARTIAL |
+| II-01 | Correctness reproduction and evidence | PASS |
 | II-02 | Consistent market observations | PASS |
 | II-03 | Lifecycle and risk contract | PASS |
 | II-04 | Exact P&L attribution | PASS |
@@ -18,10 +18,10 @@
 | II-13 | Validation and candidate freeze | PASS — control retained |
 | II-14 | Held-out final evaluation | NOT_RUN — validation gates not met |
 | II-15 | Scalability and systems | PASS — intensity, retention, CPU, JMH and JFR measured |
-| II-16 | Quantitative dashboard | PARTIAL — detailed strategy omission causes unavailable |
-| II-17 | Documentation renewal | PARTIAL — continuation guidance added |
-| II-18 | Final verification | PARTIAL — remaining limitations in final audit |
-| II-19 | Review packages | IN_PROGRESS |
+| II-16 | Quantitative dashboard | PASS — candidate omission causes and workflows tested |
+| II-17 | Documentation renewal | PASS — source map, guide and evidence updated |
+| II-18 | Final verification | PASS — external dependencies documented |
+| II-19 | Review packages | PASS — see archive manifest and checksum verification |
 
 [Machine-readable evidence and limitations](../results/phase2/task-status.json).
 

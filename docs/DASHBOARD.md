@@ -79,10 +79,12 @@ Current API snapshot carries live depth/recent events; history is compacted and 
 
 ## Phase II foundation
 
-Phase II attribution is present in backend run summaries. Quantitative Phase II dashboard feature work is pending.
+At the foundation checkpoint, attribution was present in backend run summaries and the quantitative dashboard extensions were pending. The continuation section below describes their implementation.
 
 ## Phase II continuation
 
 The overview includes an exact doubled-cent attribution waterfall with public and offline exogenous reference choices. Live Market and Audit Replay display quote intentions and reference metadata. Adversarial Intelligence shows heuristic side risks, empirical estimates and economic censoring counts. Analytics reads saved screening and subsequent completed stages through `/api/phase2`. Both experimental candidates, market model and independent controls are selectable in Strategy Laboratory. Run `python3 scripts/publish_phase2.py` after completed stages to refresh the compact publication. Browser evidence and screenshots for this continuation are in `results/phase2/continuation`.
 
 The laboratory also exposes external cancellation, lifetime, repricing, arrival intensity and separate competitor placement and cancellation delays. The adversarial view shows estimator buckets, eligible markout statistics and synthetic-label confusion counts. Live quote diagnostics include working-order age and whether each intention side was omitted.
+
+The completion screenshots show [quote reasons](screenshots/phase2-quote-reasons.png) and [validation analytics](screenshots/phase2-analytics.png) from the running container. A test opened 16 unread direct SSE streams, received HTTP 429 for a seventeenth, and completed an identical-seed 100-step run with matching cash, inventory, equity, fees and fill count. Its baseline and saturated wall times are recorded in `results/phase2/completion/stream-backpressure.json`; the short shared-host test is not a production capacity guarantee.

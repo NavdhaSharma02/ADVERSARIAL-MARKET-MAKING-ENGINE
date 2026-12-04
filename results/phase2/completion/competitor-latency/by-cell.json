@@ -1,0 +1,110 @@
+[
+  {
+    "cell": "PERSISTENT_V2/MIXED/competitor-delay-0",
+    "strategy": "ADAPTIVE_CONTROL",
+    "runs": 20,
+    "meanExogenousPnl": -14.216249999999997
+  },
+  {
+    "cell": "PERSISTENT_V2/MIXED/competitor-delay-0",
+    "strategy": "ADAPTIVE_SIDE_AWARE",
+    "runs": 20,
+    "meanExogenousPnl": -0.7537500000000006
+  },
+  {
+    "cell": "PERSISTENT_V2/MIXED/competitor-delay-0",
+    "strategy": "ADAPTIVE_V2",
+    "runs": 20,
+    "meanExogenousPnl": -33.79275
+  },
+  {
+    "cell": "PERSISTENT_V2/MIXED/competitor-delay-10",
+    "strategy": "ADAPTIVE_CONTROL",
+    "runs": 20,
+    "meanExogenousPnl": -7.951000000000001
+  },
+  {
+    "cell": "PERSISTENT_V2/MIXED/competitor-delay-10",
+    "strategy": "ADAPTIVE_SIDE_AWARE",
+    "runs": 20,
+    "meanExogenousPnl": 3.2542500000000008
+  },
+  {
+    "cell": "PERSISTENT_V2/MIXED/competitor-delay-10",
+    "strategy": "ADAPTIVE_V2",
+    "runs": 20,
+    "meanExogenousPnl": -28.1935
+  },
+  {
+    "cell": "PERSISTENT_V2/MIXED/competitor-delay-2",
+    "strategy": "ADAPTIVE_CONTROL",
+    "runs": 20,
+    "meanExogenousPnl": -15.89725
+  },
+  {
+    "cell": "PERSISTENT_V2/MIXED/competitor-delay-2",
+    "strategy": "ADAPTIVE_SIDE_AWARE",
+    "runs": 20,
+    "meanExogenousPnl": 1.9062500000000004
+  },
+  {
+    "cell": "PERSISTENT_V2/MIXED/competitor-delay-2",
+    "strategy": "ADAPTIVE_V2",
+    "runs": 20,
+    "meanExogenousPnl": -31.001
+  },
+  {
+    "cell": "REFRESH_V1/MIXED/competitor-delay-0",
+    "strategy": "ADAPTIVE_CONTROL",
+    "runs": 20,
+    "meanExogenousPnl": -27.81575
+  },
+  {
+    "cell": "REFRESH_V1/MIXED/competitor-delay-0",
+    "strategy": "ADAPTIVE_SIDE_AWARE",
+    "runs": 20,
+    "meanExogenousPnl": -6.810999999999998
+  },
+  {
+    "cell": "REFRESH_V1/MIXED/competitor-delay-0",
+    "strategy": "ADAPTIVE_V2",
+    "runs": 20,
+    "meanExogenousPnl": -38.61275
+  },
+  {
+    "cell": "REFRESH_V1/MIXED/competitor-delay-10",
+    "strategy": "ADAPTIVE_CONTROL",
+    "runs": 20,
+    "meanExogenousPnl": -9.837
+  },
+  {
+    "cell": "REFRESH_V1/MIXED/competitor-delay-10",
+    "strategy": "ADAPTIVE_SIDE_AWARE",
+    "runs": 20,
+    "meanExogenousPnl": 10.58125
+  },
+  {
+    "cell": "REFRESH_V1/MIXED/competitor-delay-10",
+    "strategy": "ADAPTIVE_V2",
+    "runs": 20,
+    "meanExogenousPnl": -25.49525
+  },
+  {
+    "cell": "REFRESH_V1/MIXED/competitor-delay-2",
+    "strategy": "ADAPTIVE_CONTROL",
+    "runs": 20,
+    "meanExogenousPnl": -11.941749999999999
+  },
+  {
+    "cell": "REFRESH_V1/MIXED/competitor-delay-2",
+    "strategy": "ADAPTIVE_SIDE_AWARE",
+    "runs": 20,
+    "meanExogenousPnl": -10.742499999999998
+  },
+  {
+    "cell": "REFRESH_V1/MIXED/competitor-delay-2",
+    "strategy": "ADAPTIVE_V2",
+    "runs": 20,
+    "meanExogenousPnl": -37.153
+  }
+]

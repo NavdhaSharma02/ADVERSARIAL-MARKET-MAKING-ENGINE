@@ -24,3 +24,16 @@ The audit journal is bounded and not a durable event store. Seed/config/options 
 ## Phase II foundation
 
 OrderBook.amend rejects expired original or replacement before cancellation. Simulator.submit takes its pre-match reference before the exchange mutates the book, applies settlement through FillProcessor and updates both attribution channels. The final summary exposes the reference and exact attribution.
+
+## Phase II event trace
+
+1. `Simulator.advance` advances the virtual clock, expires orders, evolves the exogenous reference and replenishes liquidity according to `MarketModelOptions`. The persistent policy retains surviving order identities; the refresh policy rebuilds displayed liquidity.
+2. Due competitor placements and captured cancellation intentions are delivered according to their configured delays. A cancellation identifies orders that existed when its intention was created, so it cannot cancel a newly placed replacement by accident.
+3. `measureBook` captures the public book and exact doubled-cent reference. Reading the observation does not update volatility multiple times in one step.
+4. The strategy receives `PublicMarket`, current inventory and remaining steps. It returns the unchanged four-field `QuoteIntent`. Candidate implementations also produce a `QuoteDecision` with a reason for each side, using the same actual branch that creates the intention.
+5. After the configured delay, `deliver` checks each side against the current book, reference, intention age and risk. A retained order keeps only its existing remaining quantity and priority. The engine does not top up a retained order. A replacement receives new FIFO priority.
+6. `submit` captures the designated pre-match reference before the matching engine mutates the book. Every owned execution from that submission uses this reference. `FillProcessor` enforces execution-id idempotence and updates ledger and reservations.
+7. `PnlAttributionTracker` tracks both public and synthetic exogenous reference channels. `EconomicMarkoutTracker` separately matures or censors each fill at its exact future horizon. Only eligible outcomes update the empirical estimator.
+8. `SimulationService` publishes immutable snapshots and diagnostics for REST and bounded SSE clients. `PhaseTwoPanels` renders actual quote reasons, reference age, attribution and estimator information. Saved experiment tables come from the generated publication JSON.
+
+`ArrivalAndReferenceTest` covers the delayed-observation and multi-fill reference fixtures. `CandidateStrategyTest` checks side-specific decisions and numerical prices. `PhaseTwoMarketTest` covers retained queue behavior and separate competitor delays. `ExperimentSeedTest` checks split boundaries, required final gates and the one-use claim. The 1,620-row validation replay compares the full prior summaries after normalizing newly added diagnostic fields.

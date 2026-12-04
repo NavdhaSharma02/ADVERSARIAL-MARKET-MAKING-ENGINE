@@ -19,3 +19,5 @@ RiskManagerTest covers outstanding inventory/cash, sell availability, rate/stale
 ## Phase II foundation
 
 The position-notional cap gates exposure-increasing buy admissions at the current mark. A price increase can breach it without an admission. The new test covers the breach and a subsequent valid funded sell.
+
+Candidate quote reasons are decision diagnostics. They do not replace the independent gate. A delayed intention still meets the current observation, touch, age, reservation and risk checks at admission. Working-order ages shown in the dashboard are derived from the local simulator’s fixed 40-step order expiry. A circuit breaker cancels eligible outstanding orders and stops prohibited exposure; marked inventory can still lose value after the breaker trips.

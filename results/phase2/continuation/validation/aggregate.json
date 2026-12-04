@@ -1,0 +1,91 @@
+{
+  "policies": {
+    "control": {
+      "runs": 540,
+      "meanExogenousPnl2": -10134.06851851852,
+      "meanPublicPnl2": -10082.1,
+      "meanNetExecution2": -2615.9685185185185,
+      "meanPublicNetExecution2": 3104.3685185185186,
+      "meanActiveInventory": 10.789276851851852,
+      "p95Drawdown": 0.029626322226976563,
+      "worstDecilePnl2": -163119.57407407407,
+      "filledVolume": 107386
+    },
+    "adaptive_v2": {
+      "runs": 540,
+      "meanExogenousPnl2": 421.98148148148147,
+      "meanPublicPnl2": 445.462962962963,
+      "meanNetExecution2": -1209.8555555555556,
+      "meanPublicNetExecution2": 1672.7537037037036,
+      "meanActiveInventory": 4.609368518518519,
+      "p95Drawdown": 0.02789841008264924,
+      "worstDecilePnl2": -108456.81481481482,
+      "filledVolume": 51494
+    },
+    "adaptive_side_aware": {
+      "runs": 540,
+      "meanExogenousPnl2": -2027.4592592592592,
+      "meanPublicPnl2": -2011.2685185185185,
+      "meanNetExecution2": -1089.1148148148147,
+      "meanPublicNetExecution2": 1752.6629629629629,
+      "meanActiveInventory": 7.301919444444445,
+      "p95Drawdown": 0.027508087856954255,
+      "worstDecilePnl2": -131776.2037037037,
+      "filledVolume": 80565
+    }
+  },
+  "paired": {
+    "adaptive_v2": {
+      "mean2": 10556.05,
+      "median2": 10830.527777777777,
+      "interval95": [
+        9767.509629629629,
+        11334.211296296295
+      ],
+      "losingSeedFrequency": 0.0,
+      "losingRunFrequency": 0.4222222222222222,
+      "nonTrendingMean2": 930.0020833333333,
+      "byRegime": {
+        "STABLE": 617.4666666666667,
+        "TRENDING": 87564.43333333333,
+        "MEAN_REVERTING": 717.55,
+        "HIGH_VOLATILITY": 5977.233333333334,
+        "LOW_LIQUIDITY": -1963.8333333333333,
+        "SHOCK": 7190.333333333333,
+        "TOXIC": 301.8333333333333,
+        "AGGRESSIVE": -1971.6166666666666,
+        "MIXED": -3428.95
+      },
+      "byMarket": {
+        "REFRESH_V1": 6304.914814814815,
+        "PERSISTENT_V2": 14807.185185185184
+      }
+    },
+    "adaptive_side_aware": {
+      "mean2": 8106.6092592592595,
+      "median2": 7696.916666666667,
+      "interval95": [
+        7085.500648148148,
+        9165.345648148148
+      ],
+      "losingSeedFrequency": 0.0,
+      "losingRunFrequency": 0.5518518518518518,
+      "nonTrendingMean2": 497.14166666666665,
+      "byRegime": {
+        "STABLE": -222.95,
+        "TRENDING": 68982.35,
+        "MEAN_REVERTING": -805.55,
+        "HIGH_VOLATILITY": 7139.75,
+        "LOW_LIQUIDITY": -1763.0666666666666,
+        "SHOCK": 8045.133333333333,
+        "TOXIC": -317.3333333333333,
+        "AGGRESSIVE": -1861.3833333333334,
+        "MIXED": -6237.466666666666
+      },
+      "byMarket": {
+        "REFRESH_V1": 8744.062962962964,
+        "PERSISTENT_V2": 7469.155555555555
+      }
+    }
+  }
+}

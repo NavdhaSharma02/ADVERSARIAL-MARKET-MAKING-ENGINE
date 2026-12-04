@@ -1,0 +1,49 @@
+{
+  "description": "Descriptive seed-block bootstrap; predictions recorded before outcomes; selection is not a P&L deduction",
+  "buckets": [
+    {
+      "bucket": "(0,2)",
+      "fillCount": 3176,
+      "seedCount": 30,
+      "meanSeedSelectionCents": -0.5970628894319006,
+      "meanSeedPredictionCents": 1.6769774113287375,
+      "selectionInterval95Cents": [
+        -1.5129028234573216,
+        0.37320445042198586
+      ]
+    },
+    {
+      "bucket": "0",
+      "fillCount": 22227,
+      "seedCount": 30,
+      "meanSeedSelectionCents": -3.1853893445417305,
+      "meanSeedPredictionCents": 0.0,
+      "selectionInterval95Cents": [
+        -3.4346786656408326,
+        -2.95041045040712
+      ]
+    },
+    {
+      "bucket": "4+",
+      "fillCount": 20845,
+      "seedCount": 30,
+      "meanSeedSelectionCents": -10.30760318325813,
+      "meanSeedPredictionCents": 8.856235187182572,
+      "selectionInterval95Cents": [
+        -10.790584164128388,
+        -9.845403422199189
+      ]
+    },
+    {
+      "bucket": "[2,4)",
+      "fillCount": 41088,
+      "seedCount": 30,
+      "meanSeedSelectionCents": -1.120345852468689,
+      "meanSeedPredictionCents": 2.964169991502917,
+      "selectionInterval95Cents": [
+        -1.2189306200357641,
+        -1.0157091577159396
+      ]
+    }
+  ]
+}

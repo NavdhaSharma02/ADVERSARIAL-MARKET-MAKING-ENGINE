@@ -2,7 +2,7 @@
 
 > Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
 
-Run `make test` for Java unit/property/API tests plus submission shape/word count. `make run` also executes Java tests before the sample. Tests are JUnit5 and jqwik, with pinned versions through pom. Maven reports live in target/surefire-reports; results/verification.json captures actual aggregate counts and commands for the delivered state. CI configuration is checked in, but a remote Actions run is not claimed without remote execution.
+Run `make test` for Java unit/property/API tests plus submission shape/word count. `make run` checks simulation invariants and deterministic replay; it does not run the full Java test suite. Tests are JUnit5 and jqwik, with pinned versions through pom. Maven reports live in target/surefire-reports; results/verification.json captures the historical Phase I checks; results/phase2/completion/verification.json records current completion checks. CI configuration is checked in, but a remote Actions run is not claimed without remote execution.
 
 ## Layers and independent expectations
 - OrderBookTest: maker-price FIFO, partial/multiple fills, cancellation, expiry, duplicate IDs, self-trade prevention including a fill-before-own-order case, amendment priority/invalid replacement preservation, configurable tick/lot, aggregate overflow and backward-clock rejection.
@@ -35,3 +35,7 @@ The historical three frontend regression tests passed. Phase II adds expiry regr
 ## Continuation tests
 
 The corrected scheduler regression run reported 68 Surefire tests with no failures, errors or skips. Targeted tests cover delayed observations, multiple fills sharing a pre-match reference, exact half-cent outcomes, invalid and terminal censoring, and strategy and queue behavior. The seven-view browser report and candidate-specific browser report are stored under `results/phase2/continuation`. The latter checks that candidate and persistent-market selections reach a completed engine run.
+
+`make run` compiles production classes and runs the sample twice. Each simulation step verifies book, ledger, attribution and risk invariants, and the two complete results must match. Run `make test` separately for the complete unit, property and integration suite.
+
+The completion suite adds checks that configured competing-maker placements and cancellations respect their own virtual delays, that invalid latency and arrival settings are rejected, that candidate quote-omission reasons match the actual rule, and that final-seed claims require every validation gate and cannot be repeated. `tests/integration/stream_backpressure.py` compares a baseline run with a run under 16 unread direct SSE consumers and checks the seventeenth receives HTTP 429. Its short-run timings do not establish sustained production capacity.

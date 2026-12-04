@@ -70,3 +70,13 @@ Fresh Phase II check results are in [PHASE2_VERIFICATION](PHASE2_VERIFICATION.md
 ## Phase II continuation delivery
 
 The continuation adds reference eligibility, exact-horizon censoring, per-side intentions, persistent-liquidity and queue-refresh models, two experimental candidates, protected seed plans, quantitative dashboard panels and repeatable analyses. Corrected validation retained control after both candidates failed the public execution-contribution floor. The final seed split remains untouched. Core tests, browser workflows, isolated one-command runs, container startup, JMH and JFR have been executed. The independent artifact audit checked 27,841 rows without reconciliation or checksum errors. See `FINAL_AUDIT.md` for remaining partial items, and `PHASE2_VERIFICATION.md` for evidence locations.
+
+## Completion evidence
+
+The final simulation source checkpoint adds explicit quote-side decision reasons, separate competing-maker placement/cancellation delay, market-model controls, a symmetric-defense comparator and a one-use final-evaluation guard. The core test run has 75 tests with zero failures, errors or skips. The 1,620-row validation replay matches earlier financial summaries after normalizing added diagnostic fields. Both candidates failed the public execution-contribution gate, so control remains selected and final seeds are reserved.
+
+The final cold `make run` took 78.03 seconds with empty Maven distribution and artifact caches, and the warm run took 22.84 seconds. Java 21 and build tools were preinstalled. A predecessor that included the full suite took 181.00 seconds under shared-host contention. The full suite remains available through `make test`.
+
+A 100,000-step refresh-model run retained 1,165,234 order IDs, completed 2,762 owned fills and latched its circuit breaker. Peak RSS was 483,416 KiB with a 512 MiB heap cap. The requested-GC heap and snapshot-overhead probes, JMH forks, JFR recording, arrival and competitor-delay experiments are under `results/phase2/completion`. The last-source JMH run had high shared-host variability and is not a controlled speedup comparison.
+
+A rebuilt Docker stack, candidate controls and quote reasons were exercised through the browser. A short direct SSE test held 16 consumers unread, received HTTP 429 for a seventeenth and observed unchanged financial results. The official tournament protocol, calendar date of the stated Sunday cutoff, reviewer access and manual screen-reader review remain external or unperformed. The final submission commit SHA must be supplied separately from `SUBMISSION.md`.

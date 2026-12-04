@@ -1,0 +1,83 @@
+{
+  "policies": {
+    "control": {
+      "runs": 100,
+      "meanExogenousPnl2": -19055.03,
+      "meanPublicPnl2": -19152.54,
+      "meanNetExecution2": -3499.36,
+      "meanPublicNetExecution2": 2595.62,
+      "meanActiveInventory": 14.51486,
+      "p95Drawdown": 0.10826105100718865,
+      "worstDecilePnl2": -237184.2,
+      "filledVolume": 32323
+    },
+    "adaptive_v2": {
+      "runs": 100,
+      "meanExogenousPnl2": -15767.71,
+      "meanPublicPnl2": -15856.41,
+      "meanNetExecution2": -4334.84,
+      "meanPublicNetExecution2": 2852.56,
+      "meanActiveInventory": 13.497355,
+      "p95Drawdown": 0.08895105115051721,
+      "worstDecilePnl2": -198732.8,
+      "filledVolume": 43895
+    },
+    "adaptive_side_aware": {
+      "runs": 100,
+      "meanExogenousPnl2": -5338.41,
+      "meanPublicPnl2": -5435.84,
+      "meanNetExecution2": -1561.33,
+      "meanPublicNetExecution2": 1145.81,
+      "meanActiveInventory": 10.72742,
+      "p95Drawdown": 0.08397335824361407,
+      "worstDecilePnl2": -202715.4,
+      "filledVolume": 20116
+    }
+  },
+  "paired": {
+    "adaptive_v2": {
+      "mean2": 3287.32,
+      "median2": 3008.75,
+      "interval95": [
+        1694.6705000000002,
+        5044.273999999999
+      ],
+      "losingSeedFrequency": 0.0,
+      "losingRunFrequency": 0.62,
+      "nonTrendingMean2": -1305.625,
+      "byRegime": {
+        "STABLE": -1343.7,
+        "MIXED": -3085.9,
+        "TOXIC": -600.15,
+        "HIGH_VOLATILITY": -192.75,
+        "TRENDING": 21659.1
+      },
+      "byMarket": {
+        "REFRESH_V1": -1311.78,
+        "PERSISTENT_V2": 7886.42
+      }
+    },
+    "adaptive_side_aware": {
+      "mean2": 13716.62,
+      "median2": 13924.5,
+      "interval95": [
+        11509.709750000002,
+        15846.32425
+      ],
+      "losingSeedFrequency": 0.0,
+      "losingRunFrequency": 0.42,
+      "nonTrendingMean2": 1144.0625,
+      "byRegime": {
+        "STABLE": -105.55,
+        "MIXED": -4130.55,
+        "TOXIC": 407.15,
+        "HIGH_VOLATILITY": 8405.2,
+        "TRENDING": 64006.85
+      },
+      "byMarket": {
+        "REFRESH_V1": 19039.2,
+        "PERSISTENT_V2": 8394.04
+      }
+    }
+  }
+}

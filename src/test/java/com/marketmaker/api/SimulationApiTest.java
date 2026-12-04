@@ -66,6 +66,9 @@ class SimulationApiTest {
     http.postForEntity("/api/control", Map.of("action", "reset"), Map.class);
     request.put("arrivalsPerStep", 11);
     assertEquals(400, http.postForEntity("/api/run", request, Map.class).getStatusCode().value());
+    request.put("arrivalsPerStep", 1);
+    request.put("competitorCancellationLatency", -1);
+    assertEquals(400, http.postForEntity("/api/run", request, Map.class).getStatusCode().value());
   }
 
   @Test

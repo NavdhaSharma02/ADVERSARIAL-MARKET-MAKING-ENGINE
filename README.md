@@ -1,6 +1,6 @@
 # AMME — Adversarial Market-Making Engine
 
-A deterministic **Java 21 market microstructure laboratory** with a finite FIFO exchange, five quoting strategies, adversarial order flow, independent funded risk controls and a connected research terminal.
+A deterministic **Java 21 market microstructure laboratory** with a finite FIFO exchange, five historical and two experimental quoting strategies, adversarial order flow, independent funded risk controls and a connected research terminal.
 
 Built for **Problem 3 — Yubi × VIT Engineering Campus Challenge**. This is simulated trading only. It requires no credentials, paid APIs, external market data or real-money account. Tournament integration awaits Yubi's official protocol.
 
@@ -16,7 +16,7 @@ make run
 
 Prerequisites: **Java 21**, make, curl or wget, unzip, and internet for initial Maven dependencies. Set `JAVA_HOME` on a new machine; the helper also discovers the installed Temurin path on this Linux host. The checked-in Maven Wrapper pins Maven 3.9.11 and verifies its distribution SHA-256. No system Maven is needed.
 
-The command builds, runs the Java tests, evaluates 2,000 synthetic steps with ADAPTIVE/MIXED seed 42, checks every-step invariants and identical replay, prints real results, saves `results/sample.json`, then exits. Frozen-source cold dependency/distribution-cache build **36.08 s**, warm **7.33 s** (initial experiments:77.83 s/16.77 s), both below three minutes. Java installation and Docker/frontend downloads are separate prerequisites; OS/network caches were uncontrolled. See [timing evidence](results/build-timings.json).
+The command compiles production classes, evaluates 2,000 synthetic steps with ADAPTIVE/MIXED seed 42, checks every-step invariants and identical replay, prints results, saves `results/sample.json`, then exits. The final measured run took **78.03 s** with empty Maven distribution and artifact caches and **22.84 s** warm, with Java 21 and build tools preinstalled. Docker/frontend downloads are separate; OS and network caches were uncontrolled. See [cold timing evidence](results/phase2/completion/make-run-r8-cold.json) and [warm timing evidence](results/phase2/completion/make-run-r8-warm.json). Run `make test` for the full automated suite.
 
 An actual financial extract from the generated sample (prices and money are integer cents):
 
@@ -34,11 +34,11 @@ An actual financial extract from the generated sample (prices and money are inte
     "defenseEnabled": true
   },
   "summary": {
-    "pnl": -2583,
-    "finalEquity": 1497417,
-    "fees": 1147,
-    "fills": 256,
-    "fillRate": 0.3113755078351712,
+    "pnl": -3353,
+    "finalEquity": 1496647,
+    "fees": 1144,
+    "fills": 253,
+    "fillRate": 0.3114658925979681,
     "invariantsVerified": true
   },
   "deterministicReplay": true
@@ -95,9 +95,9 @@ flowchart LR
 
 One writer owns each financial run. The UI consumes copies and cannot authorize orders. The core is package-modular rather than JPMS; no distributed infrastructure or specialized queue is justified by this workload. [Architecture](docs/ARCHITECTURE.md), [ADRs](docs/adr), [source map](docs/CODEBASE_MAP.md).
 
-## Measured outcomes
+## Historical Phase I outcomes
 
-225 evaluation rows: nine synthetic regimes × five independent seeds × five strategies. Another 54 rows cover opponents, ablations, fees and latency; six rows test 2k/20k run lengths. Each strategy below has 45 outcomes; amounts are major currency units and include all modeled fees.
+The following Phase I measurements predate the corrected Phase II attribution and scheduler. They remain historical evidence. 225 evaluation rows: nine synthetic regimes × five independent seeds × five strategies. Another 54 rows cover opponents, ablations, fees and latency; six rows test 2k/20k run lengths. Each strategy below has 45 outcomes; amounts are major currency units and include all modeled fees.
 
 | Strategy | Mean net P&L | Sample SD | Mean excess over funded buy-and-hold |
 |---|---:|---:|---:|
@@ -113,6 +113,12 @@ One writer owns each financial run. The UI consumes copies and cannot authorize 
 
 JMH uses two forks, three warm-ups and five measured iterations per fork; full-step latency, allocation/GC/JFR and the filled 100,000-step stress are reported separately. Do not confuse virtual latency, JMH operation cost and measured full-engine step latency.
 
+## Phase II validation
+
+The corrected validation matrix contains 540 runs per policy across 30 seeds, nine regimes and two market models. Mean exogenous P&L was −50.67 currency units for control, 2.11 for ADAPTIVE_V2 and −10.14 for ADAPTIVE_SIDE_AWARE. Both candidates failed the predeclared public execution-contribution floor, so control was retained and final seeds remain reserved. See [validation results](docs/PHASE2_EXPERIMENT_RESULTS.md) and the [selection decision](results/phase2/continuation/validation/selection-decision.json).
+
+![Measured Phase II validation comparison](results/phase2/completion/validation-paired.png)
+
 ## Verify and reproduce
 
 ```bash
@@ -125,7 +131,7 @@ make demo          # docker compose up --build
 make clean         # remove generated Java build output
 ```
 
-Current evidence: **43 Java test methods, zero failures/errors/skips; 690 generated property checks; three frontend formatting regressions; four-JVM replay; container HTTP/SSE/browser workflows**. Automated axe reports zero violations across seven views. No previous visual baseline or manual screen-reader audit exists; neither full accessibility certification nor formal verification is claimed. [Verification JSON](results/verification.json), [testing guide](docs/TESTING.md), [browser evidence](results/browser-qa.json).
+Current evidence: **75 Java test methods, zero failures/errors/skips; property-based checks; three frontend formatting regressions; deterministic replay; container HTTP/SSE/browser workflows**. Automated axe reports zero violations across seven views. No previous visual baseline or manual screen-reader audit exists; neither full accessibility certification nor formal verification is claimed. [Current verification JSON](results/phase2/completion/verification.json), [testing guide](docs/TESTING.md), [browser evidence](results/browser-qa.json).
 
 After starting the stack:
 
@@ -153,6 +159,16 @@ Start with [Complete Project Guide](docs/COMPLETE_PROJECT_GUIDE.md), then [Marke
 
 Submission: [assessment traceability](docs/ASSESSMENT_REQUIREMENTS.md), [SUBMISSION.md](SUBMISSION.md), [deployment/freeze instructions](docs/DEPLOYMENT.md), [tournament checklist](docs/TOURNAMENT_INTEGRATION.md). Confirm the undated Sunday cutoff and reviewer repository access with the coordinator; send the actual frozen SHA separately. No remote push has been performed. Original source is MIT; dependencies retain their own licenses.
 
+`make run` performs the deterministic sample and checks book, ledger, attribution and risk invariants during the simulation. Run `make test` for the full automated test suite.
+
 ## Phase II continuation
 
 The research platform now includes exact reference-eligible economic markouts, independent bid and ask intentions, queue-preserving persistent liquidity, and the experimental `ADAPTIVE_V2` and `ADAPTIVE_SIDE_AWARE` strategies. The historical strategies remain available. See [the continuation guide](docs/PHASE2_CONTINUATION.md) and [task tracker](docs/PHASE2_TASK_TRACKER.md) for the current verification and experiment status. The dashboard reads completed local experiment summaries from `results/phase2/continuation/publication.json`; regenerate that compact file with `python3 scripts/publish_phase2.py` after new stages finish.
+
+The completion screenshots show actual local simulation data and the saved validation evidence.
+
+![Phase II quote decisions](docs/screenshots/phase2-quote-reasons.png)
+
+![Phase II validation analytics](docs/screenshots/phase2-analytics.png)
+
+The complete and review archives include the raw experiment rows, profiling recordings, test logs, original assessment and a Git history bundle. The repository tracks compact summaries and charts; the larger raw evidence is preserved in the archives and workspace results directory. See `docs/PHASE2_HANDOFF.md` for the source checkpoints and release instructions.

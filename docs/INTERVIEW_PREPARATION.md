@@ -96,3 +96,13 @@ Beginner: change fixed spread through StrategyParameters, predict resulting quot
 **Why retain a quote?** An unchanged surviving order keeps its time priority. New quantity cannot inherit that priority. The trade-off is an older quote that can become stale, so age, validity, passivity and risk checks still apply.
 
 **What can be claimed about the final split?** It remains unused because validation did not authorize a freeze. The 30 validation seeds are not held-out final evidence.
+
+**How are competitor cancellation delays modeled?** The simulator captures the competitor order IDs present when the cancellation intention is created and applies cancellation to those IDs when its configured delay expires. A later replacement is not accidentally canceled by the earlier intention. Omitted delay fields preserve the historical market-model behavior. `PhaseTwoMarketTest` verifies distinct placement and cancellation timing.
+
+**What does a quote-omission reason prove?** `QuoteDecision` reports the candidate rule that actually prevented a side from being emitted, such as unavailable sell inventory or an excessive required spread. It describes a strategy decision; the independent risk gate may still reject a proposed order later.
+
+**How is the final split protected?** `ExperimentCli` checks the seed range, frozen plan hash, source revision and every validation gate. It atomically claims the final evaluation once. A failure after the claim remains consumed for review because final outcomes may have been exposed. This is a local workflow control, not protection from a user who can alter the filesystem.
+
+**What did the snapshot probe establish?** On five shared-host seeds, full-history and metrics-only runs matched inventory, P&L, fees, fills, both attribution channels and the exogenous-path fingerprint. It measured wall time and current-thread allocation for both modes. The small fixed-order experiment is not a controlled production speedup claim.
+
+**What would you implement live?** Add a new quote-omission rule, write a numerical candidate test that demonstrates the exact reason and unchanged opposite side, then trace the value through `QuoteDecision`, the simulation diagnostic and `PhaseTwoPanels`. Explain why risk admission remains independent.

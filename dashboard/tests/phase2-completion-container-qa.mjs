@@ -64,6 +64,16 @@ try {
   await page.getByRole('heading', {name:'Ten-step selection markouts'}).waitFor();
   await page.screenshot({path:'../results/phase2/completion/screenshots/container-completion-adversarial.png',fullPage:true});
   checks.push('actual estimator and markout diagnostics displayed');
+  await page.getByRole('button', {name:/Live Market/}).first().click();
+  await page.getByRole('heading', {name:'Quote decision and reference'}).waitFor();
+  await page.getByText('Bid side', {exact:true}).waitFor();
+  await page.getByText('Ask side', {exact:true}).waitFor();
+  const observed = await (await page.request.get('http://127.0.0.1:13005/api/state')).json();
+  assert.ok(observed.diagnostics.phase2.quoteReasons.bid);
+  assert.ok(observed.diagnostics.phase2.quoteReasons.ask);
+  await page.getByText(observed.diagnostics.phase2.quoteReasons.bid, {exact:true}).first().waitFor();
+  await page.screenshot({path:'../results/phase2/completion/screenshots/container-quote-reasons.png',fullPage:true});
+  checks.push('quote-side decision reasons displayed');
   await page.getByRole('button', {name:/Analytics/}).first().click();
   await page.getByRole('heading', {name:'Saved Phase II experiments'}).waitFor();
   await page.getByRole('heading', {name:'Validation prediction buckets'}).waitFor();

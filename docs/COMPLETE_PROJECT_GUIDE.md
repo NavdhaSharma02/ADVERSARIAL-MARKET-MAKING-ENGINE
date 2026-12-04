@@ -38,3 +38,64 @@ For a practical walkthrough, consider a buy of two units at 10000 cents when the
 The candidate strategy obtains a public observation and returns independent bid and ask intentions. The simulator schedules the intentions. On arrival it checks the current observation, age and opposite touch, then asks the risk engine to reserve resources. Accepted orders join FIFO price levels. Executions update the ledger once, record attribution against the pre-match reference and schedule eligible markout evaluation. Dashboard publications are immutable snapshots and the offline experiment runner checks paired exogenous path fingerprints.
 
 The validation result illustrates why a single profit figure is insufficient. Both candidates showed positive mean paired exogenous P&L differences, yet their public net execution contribution fell below the specified control floor. The recorded decision retains control and leaves the final seed split unused. Study the raw `validation/aggregate.json`, `selection-decision.json`, and individual `runs.jsonl` entries alongside `PHASE2_EXPERIMENT_RESULTS.md` before making performance claims.
+
+## Market mechanics from first principles
+
+An order book holds instructions to buy or sell. A bid is a limit on a purchase price and an ask is a limit on a sale price. The best bid is the highest resting bid, and the best ask is the lowest resting ask. If they are 99.98 and 100.02, the midpoint is 100.00 and the quoted spread is 0.04. A market maker places orders on both sides and may earn execution edge when orders execute near a stable reference. Price changes, inventory, fees, queue position and competing orders can overwhelm that edge.
+
+The engine stores cents and whole units as checked integers. A bid at 9,998 cents for three units has 29,994 cents of gross notional. The exchange uses ordered price maps and FIFO queues, so the oldest order at the best price executes first. A market order can consume several resting orders and produce several execution records. Cancellation removes the remaining quantity. Price changes and quantity increases lose priority under the documented amendment policy. `OrderBook` owns these transitions and `OrderBookTest` exercises priority, expiry, self-trade prevention and aggregate overflow.
+
+A market maker is exposed to adverse selection when a counterparty trades with better information about the next price movement. Suppose an ask executes at 100.02 and a valid midpoint ten steps later is 100.20. The subsequent midpoint movement is unfavorable to the seller even though the sale initially captured half the displayed spread. A markout describes this subsequent movement. It is a diagnostic and is not deducted again from P&L, because the inventory revaluation already reflects the price movement.
+
+## Observations, references and exact outcomes
+
+`MarketObservation` is the public snapshot at a specific event sequence. It contains the touch, available displayed depth and a `ReferencePrice`. The simulator retains a last valid reference if the book becomes one-sided. That carried value is usable for continuity of financial valuation, and its validity and age identify that it is not a fresh observation. The strategy does not receive latent simulator price, future references or opponent identity.
+
+A midpoint can be half a cent. The engine therefore represents it in doubled cents. For bid 10,000 and ask 10,001 cents, `mid2 = 20,001`. A buy of two units at 10,000 has a gross execution edge of `2 × (20,001 − 20,000) = 2` doubled cents, equivalent to one cent before fees. Exact integer arithmetic retains the half-cent term. The ledger itself still settles cash and fees in integer cents.
+
+`EconomicMarkoutTracker` records the pre-match reference and each individual fill. It examines horizons 1, 5, 10 and 25 steps. A fill with an invalid initial reference is censored. A valid fill is censored at a horizon whose reference is invalid, and a horizon beyond termination is terminally censored. It never substitutes a later observation. `EconomicMarkoutTrackerTest` verifies invalid, terminal and half-cent cases. This eligibility rule governs learning labels while attribution continues to reconcile independently.
+
+## Two valuation channels and accounting
+
+The ledger records cash, inventory and fees. Its average-cost method assigns acquisition cost to sold units, with checked arithmetic and duplicate execution protection. Equity at a chosen mark is cash plus inventory times that mark. The public channel uses the observable book reference. The exogenous channel uses the simulator research reference and is available to offline analytics, not to strategies. Synthetic exogenous value is a modeling assumption, so neither channel establishes real-market fair value.
+
+The attribution tracker decomposes net marked P&L into execution edge, funded inventory carry, active inventory carry and fees. Funded carry is the movement of the initial 50 units. Active carry reflects the difference between actual inventory and those initial units. For example, if initial equity is 15,000, the final marked equity is 14,990, and fees are 2, the components must sum to −10 after fees. A zero residual tests this identity. Both channels are checked on every saved experiment row by `scripts/audit_phase2_results.py`.
+
+## From information to an order
+
+1. The virtual clock advances and the exchange expires eligible orders.
+2. The simulator evolves the synthetic reference and processes scheduled market activity.
+3. A coherent public observation is captured without advancing the once-per-step EWMA merely because it was read.
+4. The strategy returns a `QuoteIntent` with independent bid and ask price/quantity pairs. `QuoteDecision` records the applicable side rule. A null price requires zero quantity.
+5. An intention travels through the configured simulated delay. On delivery the current public reference, age, opposite touch and passivity are checked again.
+6. The independent risk gate considers reserved cash, inventory, possible outstanding fills, order count, notional limits, stale data and breaker state. A strategy cannot directly settle a fill.
+7. An admitted order joins its FIFO queue. A suitable surviving order can retain its position without increasing its quantity at that position.
+8. Every owned execution updates settlement once, is attributed using the pre-match reference and schedules economic markouts. Immutable publications supply the REST/SSE dashboard.
+
+An invalid or stale observation produces no candidate quote. An ask can be omitted for unavailable sell inventory, and either side can be omitted when its required protection exceeds the maximum spread. A risk rejection after a strategy intention is a separate event. Candidate-side reasons are recorded at the actual decision rule. Legacy strategy adapters use a generic reason if a side is omitted.
+
+## Candidate strategy mathematics
+
+Candidate A starts from midpoint `m` and displayed weighted touch `W = (ask × bidQuantity + bid × askQuantity) / (bidQuantity + askQuantity)`. A weighted-touch coefficient moves the center toward `W`. Optional trend is bounded, and inventory skew moves the reservation center down when holdings exceed 50. Volatility, the quote fee buffer and latency widen the base half-spread. With toxicity `T = 0.5` and signed aggressive flow `F = 0.8`, directional bid risk is zero and ask risk is `0.4`. At defense coefficient 8, the ask receives 3.2 additional cents before tick rounding. Inventory and toxicity quantity factors multiply, avoiding the historical adaptive control’s quantity overwrite. The symmetric ablation applies `T × abs(F)` to both sides and is disabled by default.
+
+Candidate B uses an Avellaneda–Stoikov-inspired reservation center and base spread. The classical model assumes a stylized price process and order-arrival intensity. The implementation uses a bounded effective horizon and observed volatility, then adds a side-specific adverse-cost estimate. Each eligible matured fill updates its side and imbalance bucket. Before 20 observations on a side the estimate is zero. A bucket estimate is shrunk toward the side-wide estimate with strength 20. The strategy records predictions before outcomes are observed. `AdverseSelectionEstimatorTest` checks warm-up, side separation and shrinkage. The model is an approximation for a finite FIFO simulator and does not guarantee an optimal live-market quote.
+
+## Why validation retained the control
+
+The experiment protocol freezes seed ranges before running. Screening and training use 10001–10030, validation uses 20001–20030, stress uses 40001–40020 and the bootstrap RNG is 900001. Complete seed blocks, rather than individual correlated regime outcomes, are resampled for the confidence interval. Final seeds 30001–30100 remain reserved because neither candidate met every validation gate.
+
+Each validation policy has 540 runs across 30 seeds, nine regimes and two liquidity models. Candidate A and B had positive paired mean exogenous P&L differences. Their public-reference net execution contribution nevertheless fell more than five cents per run below control. Both failed the predeclared floor. `selection-decision.json` therefore records `RETAIN_CONTROL`. The conclusion is a failed promotion gate under this simulator; it is not a tournament result or proof that one strategy is profitable in a real market.
+
+The estimator bucket report groups previously recorded predictions and uses seed-block bootstrap intervals. Bucket composition differs across regimes and the zero bucket contains warm-up observations. Compare counts and intervals before claiming that predicted cost orders future outcomes. The 4+ cent bucket has substantially worse mean selection than the [2,4) bucket in this validation sample, but observational bucket differences do not prove a causal improvement.
+
+## Replay, testing and performance
+
+A seed and configuration fix the virtual event schedule and separate random streams. Paired runs compare complete exogenous-path SHA-256 fingerprints. The simulator is single-writer, so its financial state does not depend on dashboard scheduling. Independent simulations may run concurrently. An asynchronous exchange adapter would require explicit acknowledgement, recovery and reconciliation semantics beyond this local simulator.
+
+Run `make test` for Java tests and submission checks, and run `npm test` plus `npm run typecheck` inside `dashboard`. Unit tests cover strategy arithmetic and ledger behavior. Property tests generate order and accounting sequences. Integration tests exercise delayed delivery, multiple fills and the API. Browser tests operate the running application and preserve screenshots. These are empirical checks and do not constitute formal proof.
+
+JMH reports warmed microbenchmarks for a 100-step simulator call, FIFO match and ledger round trip. Full-engine step rates, simulated latency, measured wall time, peak RSS and JFR allocation samples answer different questions. The 100,000-step test retained 1,165,234 order IDs and entered the circuit breaker. Exact duplicate protection explains the growth, and a bounded chart history does not bound identity memory. `RetainedHeapProbe` observes whole used heap after a requested GC while keeping the simulator reachable. That measurement is not an exact object-by-object retained-size proof.
+
+## Interview exercises
+
+Trace a two-fill match through `Simulator.submit`, reference capture, `FillProcessor`, ledger and attribution. Explain why a duplicate execution cannot settle twice. Then modify a candidate’s maximum spread in a temporary branch and predict which quote side is omitted before running `CandidateStrategyTest`. Finally, explain the failed validation gate using both public and exogenous result fields. Distinguish work you have personally reproduced from AI-assisted implementation and review.

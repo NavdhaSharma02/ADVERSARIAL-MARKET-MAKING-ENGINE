@@ -1,0 +1,132 @@
+{
+  "simulationSourceRevision": "a2289ec0d4e0f731fcb22ace8eee972428d9ab8f",
+  "tests": {
+    "tests": 75,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "checks": {
+    "java": true,
+    "validationReplay": true,
+    "resultAudit": true,
+    "profileParity": true,
+    "coldUnderThreeMinutes": true,
+    "warm": true,
+    "sampleInvariants": true,
+    "snapshotParity": true,
+    "p999Measured": true,
+    "streaming": true,
+    "candidateBrowser": true,
+    "docker": true,
+    "frontend": true,
+    "sevenViews": true,
+    "jmh": true,
+    "decision": true
+  },
+  "cold": {
+    "seconds": 78.0292521490046,
+    "exitCode": 0,
+    "emptyMavenDistributionAndArtifactCaches": true,
+    "preinstalledJava": true,
+    "sharedHost": true
+  },
+  "warm": {
+    "seconds": 22.835994292006944,
+    "exitCode": 0,
+    "preinstalledJava": true,
+    "sharedHost": true
+  },
+  "validationReplay": {
+    "rows": 1620,
+    "mismatches": [],
+    "source": "a2289ec0d4e0f731fcb22ace8eee972428d9ab8f"
+  },
+  "resultAudit": {
+    "rows": 1920,
+    "errors": []
+  },
+  "profileParity": {
+    "rows": 279,
+    "mismatches": [],
+    "note": "Removed instrumentation counters absent from earlier output; configuration fields and financial summaries compared"
+  },
+  "streaming": {
+    "concurrentUnreadStreams": 16,
+    "overflowStatus": 429,
+    "completedSteps": 100,
+    "elapsedSeconds": 0.4595160169992596,
+    "baselineElapsedSeconds": 0.44758542599447537,
+    "financialOutputsMatch": true,
+    "errors": []
+  },
+  "validationDecision": {
+    "gates": {
+      "adaptive_v2": {
+        "invariants": true,
+        "exactAttribution": true,
+        "deterministicReplay": true,
+        "positiveMean": true,
+        "nonNegativeNonTrend": true,
+        "publicExecutionFloor": false,
+        "tailLoss": true,
+        "drawdown": true,
+        "activeInventory": true,
+        "normalVolume": true,
+        "persistentMarket": true,
+        "stressInvariants": true,
+        "finalReserved": true
+      },
+      "adaptive_side_aware": {
+        "invariants": true,
+        "exactAttribution": true,
+        "deterministicReplay": true,
+        "positiveMean": true,
+        "nonNegativeNonTrend": true,
+        "publicExecutionFloor": false,
+        "tailLoss": true,
+        "drawdown": true,
+        "activeInventory": true,
+        "normalVolume": true,
+        "persistentMarket": true,
+        "stressInvariants": true,
+        "finalReserved": true
+      }
+    },
+    "selected": null,
+    "decision": "RETAIN_CONTROL",
+    "finalAccessed": false
+  },
+  "browserChecks": [
+    "ADAPTIVE_V2 configured and completed",
+    "ADAPTIVE_SIDE_AWARE configured and completed",
+    "actual estimator and markout diagnostics displayed",
+    "quote-side decision reasons displayed",
+    "actual saved screening evidence displayed"
+  ],
+  "fullBrowserChecks": [
+    "REST/SSE connected",
+    "invalid configuration blocked",
+    "pause holds virtual time",
+    "opponent and strategy options reached core",
+    "resume and stop",
+    "deterministic engine replay completes",
+    "seven views and actual screenshots",
+    "displayed net P&L reconciles to equity",
+    "five strategy comparison",
+    "historical snapshot slider",
+    "actual JSON export",
+    "responsive 375px no document overflow",
+    "responsive 768px no document overflow",
+    "disconnected/error state"
+  ],
+  "outstandingExternal": [
+    "official Yubi tournament protocol and asset rules",
+    "submission deadline date and reviewer access"
+  ],
+  "limitations": [
+    "synthetic research data",
+    "manual screen-reader audit not performed",
+    "JMH results reflect shared-host contention"
+  ]
+}

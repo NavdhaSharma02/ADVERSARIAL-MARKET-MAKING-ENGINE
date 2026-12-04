@@ -26,11 +26,11 @@ A framework-independent Java 21 core uses ordered price levels and FIFO queues f
 
 ### 5. Invariants, Concurrency and Edge Conditions
 
-An independent gate reserves cash and inventory for outstanding orders. Execution IDs prevent duplicate accounting. Delayed intentions are checked against current reference validity, passivity and risk. Queue preservation retains priority only for surviving quantity. Unit, property, integration and replay tests cover lifecycle, accounting, reference eligibility and determinism. The corrected core run reported 68 tests without failures, errors or skips. These checks are not a formal proof.
+An independent gate reserves cash and inventory for outstanding orders. Execution IDs prevent duplicate accounting. Delayed intentions are checked against current reference validity, passivity and risk. Queue preservation retains priority only for surviving quantity. Unit, property, integration and replay tests cover lifecycle, accounting, reference eligibility and determinism. The current core run reported 75 tests without failures, errors or skips. These checks are not a formal proof.
 
 ### 6. Empirical Benchmarks and Performance Metrics
 
-On 30 validation seeds, nine synthetic regimes and two liquidity models, each policy had 540 runs. Mean exogenous P&L was −50.67 currency units for control, 2.11 for candidate A and −10.14 for candidate B. Public net execution contribution averaged 15.52, 8.36 and 8.76 respectively. Both candidates failed the predeclared execution-contribution floor, so control was retained and final seeds were not accessed. A fresh build directory with populated Maven cache ran `make run` in 10.24 seconds and the warm repeat in 7.27 seconds. Raw results and environment assumptions are preserved.
+On 30 validation seeds, nine synthetic regimes and two liquidity models, each policy had 540 runs. Mean exogenous P&L was −50.67 currency units for control, 2.11 for candidate A and −10.14 for candidate B. Public net execution contribution averaged 15.52, 8.36 and 8.76 respectively. Both candidates failed the predeclared execution-contribution floor, so control was retained and final seeds were not accessed. An empty Maven distribution and artifact cache ran `make run` in 78.03 seconds and the warm repeat in 22.84 seconds, with Java 21 preinstalled. Raw results and environment assumptions are preserved.
 
 ### 7. Trade-Off Analysis and Scalability Limits
 

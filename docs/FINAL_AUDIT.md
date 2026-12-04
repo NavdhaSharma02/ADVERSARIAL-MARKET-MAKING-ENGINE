@@ -26,7 +26,7 @@ Date:2026-12-04. Scope: local Java simulator/agent, funded ledger/risk, REST/SSE
 | Deadline/repository/final frozen SHA | Candidate header and source checkpoints; no push; exact final SHA outside content | PARTIAL external submission steps; calendar date/reviewer access must be confirmed |
 | Technical mastery | First-principles guides/Q&A/demo/live exercises supplied | PASS material; candidate mastery needs personal practice |
 
-## Actual verification
+## Phase I verification
 
 results/verification.json records sequential commands, actual exit codes/durations, **43 Java test methods,0 failures/errors/skips**,690 generated jqwik checks,3 frontend regressions, complete two-fork/five-measurement JMH data, profile/unprofile financial parity, root HTTP/SSE/scenario checks, four-JVM replay and actual container browser QA. The browser covers seven views, inputs/opponents/parameters, pause/resume/stop, replay, comparison, audit controls, download, responsive375/768 and disconnection. Zero automated axe violations is not full accessibility certification. First screenshots are baselines; visual regression is INCONCLUSIVE.
 
@@ -44,11 +44,11 @@ Disposition: **working verified local delivery; external submission/tournament a
 
 ## Phase II foundation
 
-Phase II fixes and their evidence are recorded in PHASE2_DEFECT_REGISTER. Exact attribution reconciled in both channels for 285 diagnostic rows. Candidate evaluation remains pending. See the Phase II verification artifacts for the scope of the fresh checks.
+Phase II fixes and their evidence are recorded in PHASE2_DEFECT_REGISTER. Exact attribution reconciled in both channels for 285 diagnostic rows. Candidate evaluation was pending at that foundation checkpoint. See the later completion audit and Phase II verification artifacts.
 
-Fresh Phase II check results are in [PHASE2_VERIFICATION](PHASE2_VERIFICATION.md). The planned candidate selection and dashboard extensions remain open.
+Fresh Phase II check results are in [PHASE2_VERIFICATION](PHASE2_VERIFICATION.md). The subsequent candidate selection and dashboard extensions are recorded below.
 
-## Phase II continuation audit
+## Phase II continuation audit at the R2 checkpoint
 
 | Area | Status | Evidence and limitation |
 |---|---|---|
@@ -62,3 +62,18 @@ Fresh Phase II check results are in [PHASE2_VERIFICATION](PHASE2_VERIFICATION.md
 | Documentation and delivery | PARTIAL | Continuation guidance and evidence are updated. Some historical documents retain their earlier scope, marked with links to newer evidence. External coordinator deadline, repository access and final submission are unverified. |
 
 The scheduler issue invalidated the earlier exploratory screening for selection. Its evidence is retained separately. The corrected source revision is recorded in every current experiment manifest. Validation output and exact gate results are machine-readable in `results/phase2/continuation/validation`.
+
+## Completion audit
+
+| Requirement area | Disposition | Evidence |
+|---|---|---|
+| Reference eligibility, deterministic sequencing and accounting | PASS under local simulator assumptions | Targeted regression suite and zero-mismatch replay of 1,620 validation rows. |
+| Candidate training and promotion decision | PASS — control retained | Both candidates failed the public execution-contribution gate. The final split was not accessed. |
+| Directional, symmetric and disabled defense | PASS for the specified synthetic experiment | 1,560 saved ablation rows; the symmetric formulation and source revision are explicit. |
+| Competing-maker delay and persistent queues | PASS for configured local models | Separate placement/cancellation controls, timing fixtures and 360 stress-seed runs. |
+| Dashboard and bounded streaming | PASS for tested local workflows | Seven-view browser report, actual quote-reason and estimator screenshots, and 16 unread SSE consumers with the seventeenth rejected. Manual screen-reader review remains unperformed. |
+| Duration and arrival scaling | PASS for measured workloads | 1×/5×/10× arrivals, a 100,000-step run, peak RSS, requested-GC whole-heap observation, CPU, allocation, JMH and JFR are preserved. The 100,000-step scenario entered the circuit breaker. |
+| Official tournament protocol | BLOCKED | The assessment does not supply the external protocol or venue rules. No compatibility or tournament ranking is claimed. |
+| Real-market performance | NOT EVALUATED | Inputs and valuation references are synthetic. There is no live-money connection. |
+
+The archived Phase I and foundation results are historical evidence. The final-seed guard checks all recorded validation gates and creates a one-use claim before any authorized final run. A claimed run that fails after starting remains consumed for review, since outcomes may have been observed. This is a local workflow control, not tamper-proof access control.

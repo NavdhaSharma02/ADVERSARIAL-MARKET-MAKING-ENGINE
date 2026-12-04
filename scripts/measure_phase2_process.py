@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import time
 
-out=Path("results/phase2/completion/process-measurements-r2")
+out=Path(os.environ.get("AMME_PROCESS_OUTPUT", "results/phase2/completion/process-measurements-r3"))
 out.mkdir(parents=True,exist_ok=True)
 source=Path("results/phase2/continuation/systems/configuration.jsonl")
 plans=[json.loads(line) for line in source.open()]

@@ -1,0 +1,3 @@
+{"steps":2000,"usedHeapAfterRequestedGcBytes":5160256,"retainedOrderIds":23649,"retainedExecutionIds":257,"pendingEconomicLabels":0,"retainedAuditEvents":100,"fills":257,"riskStatus":"OK"}
+{"steps":20000,"usedHeapAfterRequestedGcBytes":30955408,"retainedOrderIds":238570,"retainedExecutionIds":2470,"pendingEconomicLabels":0,"retainedAuditEvents":100,"fills":2470,"riskStatus":"OK"}
+{"steps":100000,"usedHeapAfterRequestedGcBytes":112764232,"retainedOrderIds":1165234,"retainedExecutionIds":2762,"pendingEconomicLabels":0,"retainedAuditEvents":100,"fills":2762,"riskStatus":"CIRCUIT_BREAKER"}

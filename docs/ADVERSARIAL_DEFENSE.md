@@ -19,3 +19,5 @@ Limitations: depth refresh is stylized, score weights are heuristics, hidden liq
 ## Phase II foundation
 
 Phase I and corrected existing-policy ADAPTIVE each recorded zero true positives and 9,123 false negatives in the 45 primary rows. The score remains heuristic. The current ten-step markouts preserve half-cent pre-match references. Multi-horizon economic labeling is pending.
+
+The completed development matrix compares directional, symmetric and disabled defense. The symmetric comparator applies the observed flow magnitude to both sides; its result is a synthetic ablation and is not an official tournament benchmark. The empirical estimator diagnostics group pre-outcome predictions by bucket and report seed-block intervals. The informed-label confusion matrix concerns the simulator’s offline label and does not establish detection of real manipulation.

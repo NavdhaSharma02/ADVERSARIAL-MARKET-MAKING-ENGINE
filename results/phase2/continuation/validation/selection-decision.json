@@ -1,0 +1,37 @@
+{
+  "gates": {
+    "adaptive_v2": {
+      "invariants": true,
+      "exactAttribution": true,
+      "deterministicReplay": true,
+      "positiveMean": true,
+      "nonNegativeNonTrend": true,
+      "publicExecutionFloor": false,
+      "tailLoss": true,
+      "drawdown": true,
+      "activeInventory": true,
+      "normalVolume": true,
+      "persistentMarket": true,
+      "stressInvariants": true,
+      "finalReserved": true
+    },
+    "adaptive_side_aware": {
+      "invariants": true,
+      "exactAttribution": true,
+      "deterministicReplay": true,
+      "positiveMean": true,
+      "nonNegativeNonTrend": true,
+      "publicExecutionFloor": false,
+      "tailLoss": true,
+      "drawdown": true,
+      "activeInventory": true,
+      "normalVolume": true,
+      "persistentMarket": true,
+      "stressInvariants": true,
+      "finalReserved": true
+    }
+  },
+  "selected": null,
+  "decision": "RETAIN_CONTROL",
+  "finalAccessed": false
+}
