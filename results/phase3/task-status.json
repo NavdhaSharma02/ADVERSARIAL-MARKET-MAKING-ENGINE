@@ -172,7 +172,7 @@
       "name": "Final local release commit",
       "status": "PASS",
       "implementationAndEvidence": [
-        "tested source cce47ed53a6b76c2ceb7db5af2231478815532fd",
+        "tested source e59399aa37575958c95583995d0f7d594e7353ec",
         "final local release commit in archive verification JSON"
       ],
       "limitation": "Local only; not pushed or officially submitted.",
@@ -199,8 +199,8 @@
     "Manual screen-reader review and visual regression baseline were not performed.",
     "Final post-commit clean-checkout preservation verification and archives remain outstanding."
   ],
-  "testedSourceRevision": "cce47ed53a6b76c2ceb7db5af2231478815532fd",
-  "finalLocalReviewableCommit": "See AMME-Final-Archive-Verification.json; a commit cannot contain its own SHA.",
+  "testedSourceRevision": "e59399aa37575958c95583995d0f7d594e7353ec",
+  "finalLocalReviewableCommit": "Recorded in AMME-Final-Archive-Verification.json because a commit cannot contain its own SHA.",
   "tests": {
     "junitMethods": 79,
     "failures": 0,

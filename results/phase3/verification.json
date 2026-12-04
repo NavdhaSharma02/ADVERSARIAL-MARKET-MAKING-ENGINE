@@ -3,9 +3,9 @@
   "date": "2026-12-05",
   "status": "PASS_WITH_LIMITATIONS",
   "startingRevision": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae",
-  "testedSourceRevision": "cce47ed53a6b76c2ceb7db5af2231478815532fd",
+  "testedSourceRevision": "e59399aa37575958c95583995d0f7d594e7353ec",
   "testedBranch": "detached clean worktree for commands; main for container/browser",
-  "finalLocalReleaseCommitAtRecord": "cce47ed53a6b76c2ceb7db5af2231478815532fd",
+  "finalLocalReleaseCommitAtRecord": "See AMME-Final-Archive-Verification.json; this JSON is committed before archive generation to avoid recursive archive metadata.",
   "checks": [
     {
       "name": "Cold-cache sample",
@@ -15,28 +15,28 @@
       "environment": "OpenJDK 21.0.12.1+1-LTS; Linux amd64; Maven Wrapper 3.9.11 already cached; isolated Maven local repository initially empty; network available; 512 MiB heap",
       "exitCode": 0,
       "elapsedSeconds": 26.169,
-      "result": "2,000 steps; invariantsVerified=true; deterministicReplay=true; process downloads Maven dependencies to isolated cold cache; writes ignored runs/sample.json",
+      "result": "2,000 steps; invariantsVerified=true; deterministicReplay=true; process downloads Maven dependencies to isolated cold cache; writes ignored runs/sample.json Application code matches final tested source; subsequent commit adds only release evidence/docs.",
       "artifact": "results/phase3/evidence/final-release/make-run-cold.txt"
     },
     {
       "name": "Warm-cache sample",
       "command": "make run",
-      "workingDirectory": "/tmp/amme-phase3-final-cce47ed",
-      "sourceRevision": "cce47ed53a6b76c2ceb7db5af2231478815532fd",
+      "workingDirectory": "/tmp/amme-phase3-final-e59399a",
+      "sourceRevision": "e59399aa37575958c95583995d0f7d594e7353ec",
       "environment": "Same Java/Maven and populated isolated Maven cache as cold run",
       "exitCode": 0,
-      "elapsedSeconds": 2.373,
+      "elapsedSeconds": 3.52,
       "result": "2,000 steps; invariantsVerified=true; deterministicReplay=true; writes ignored runs/sample.json",
       "artifact": "results/phase3/evidence/final-release/make-run-warm.txt"
     },
     {
       "name": "Java/JUnit/jqwik and submission checks",
       "command": "make test",
-      "workingDirectory": "/tmp/amme-phase3-final-cce47ed",
-      "sourceRevision": "cce47ed53a6b76c2ceb7db5af2231478815532fd",
+      "workingDirectory": "/tmp/amme-phase3-final-e59399a",
+      "sourceRevision": "e59399aa37575958c95583995d0f7d594e7353ec",
       "environment": "OpenJDK 21.0.12.1+1-LTS; Maven 3.9.11; isolated populated Maven cache",
       "exitCode": 0,
-      "elapsedSeconds": 11.483,
+      "elapsedSeconds": 7.548,
       "tests": {
         "junitMethods": 79,
         "failures": 0,
@@ -51,19 +51,19 @@
     {
       "name": "Local benchmark command",
       "command": "make benchmark",
-      "workingDirectory": "/tmp/amme-phase3-final-cce47ed",
-      "sourceRevision": "cce47ed53a6b76c2ceb7db5af2231478815532fd",
+      "workingDirectory": "/tmp/amme-phase3-final-e59399a",
+      "sourceRevision": "e59399aa37575958c95583995d0f7d594e7353ec",
       "environment": "OpenJDK 21.0.12.1+1-LTS; Linux amd64; isolated populated Maven cache",
       "exitCode": 0,
-      "elapsedSeconds": 14.978,
+      "elapsedSeconds": 13.509,
       "result": "Built-in synthetic paired benchmark wrote ignored runs/benchmark.json; this is not the Phase III training/validation experiment",
       "artifact": "results/phase3/evidence/final-release/make-benchmark.txt"
     },
     {
       "name": "Historical evidence preservation and clean worktree",
       "command": "SHA-256 compare five baseline artifacts; git status --porcelain",
-      "workingDirectory": "/tmp/amme-phase3-final-cce47ed",
-      "sourceRevision": "cce47ed53a6b76c2ceb7db5af2231478815532fd",
+      "workingDirectory": "/tmp/amme-phase3-final-e59399a",
+      "sourceRevision": "e59399aa37575958c95583995d0f7d594e7353ec",
       "environment": "Clean detached Git worktree; Python hashlib",
       "exitCode": 0,
       "elapsedSeconds": 0.03,
@@ -202,11 +202,10 @@
     "Official deadline/timezone and external repository/reviewer access unverified.",
     "No official submission or push.",
     "Manual screen-reader audit and visual regression baseline not performed.",
-    "No real-market profitability or formal proof claimed.",
-    "Final review archives are generated from the final commit after this verification evidence is committed."
+    "No real-market profitability or formal proof claimed."
   ],
-  "releaseCloseoutSourceRevision": "cce47ed53a6b76c2ceb7db5af2231478815532fd",
-  "verificationArtifactNote": "This verification file was incorporated by the subsequent final documentation/evidence commit; application code was unchanged after testedSourceRevision.",
+  "releaseCloseoutSourceRevision": "e59399aa37575958c95583995d0f7d594e7353ec",
+  "verificationArtifactNote": "Clean worktree command checks were rerun on e59399a. Any subsequent changes are release metadata/documentation only; application source is unchanged.",
   "dashboardFailureEvidence": "results/phase3/evidence/final-release/browser-locator-first-failure.json; corrected locator and subsequent full suite passed.",
   "releaseEvidenceSha256": {
     "results/phase3/evidence/final-release/make-run-cold.txt": "1515111fb5253a46a1c48b930984ff3e2aa53a1d208a05d2621daca349a98084",

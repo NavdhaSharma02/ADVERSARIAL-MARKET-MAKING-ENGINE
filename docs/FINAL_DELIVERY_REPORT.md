@@ -18,7 +18,7 @@ AMME Phase III closure is locally release-ready after the final commit, clean-ch
 - Starting revision: `c51cb9e0e3d35ea368f568b53a88559a9b7c79ae`.
 - Validation source: `6489405fff9d7b45eea5b6b5ebfb88716390a1f9`.
 - Final evaluation source: `9539696f8dd461fad97a09260ab99dcfa3e715d9`.
-- Tested source revision: `cce47ed53a6b76c2ceb7db5af2231478815532fd`.
+- Tested source revision: `e59399aa37575958c95583995d0f7d594e7353ec` (clean checkout, final docs and evidence revision).
 - Final local release SHA: obtain with `git rev-parse HEAD`; the external release metadata records the exact value because a commit cannot contain its own SHA.
 - Complete archive and Review archive checksums: see `AMME-Final-Archive-Verification.json` after packaging.
 

@@ -18,7 +18,7 @@ make run
 
 Requires Java 21 and `make`; initial Maven dependency downloads require network access. Maven Wrapper pins Maven 3.9.11 and verifies its distribution checksum. The command runs a deterministic 2,000-step synthetic ADAPTIVE_V2 scenario, verifies invariants and deterministic replay, prints real run metrics and writes only to ignored `runs/sample.json`.
 
-On the verified Linux environment the warm command took **2.39 seconds**. The prior empty-Maven-cache R3 run took 78.03 seconds (Java was already installed); it is a distinct source revision. The current post-commit clean-checkout timing is recorded in `docs/PHASE3_VERIFICATION.md` and `results/phase3/verification.json`.
+In a clean checkout, `make run` took **26.17 seconds** with an isolated empty Maven artifact cache (Maven Wrapper distribution preinstalled), then **3.52 seconds** warm. Both are below the 180-second limit. The 78.03-second R3 empty-cache measurement is from an older source revision. Exact commands and artifact preservation checks are recorded in `docs/PHASE3_VERIFICATION.md` and `results/phase3/verification.json`.
 
 ## Current Phase III decision
 
