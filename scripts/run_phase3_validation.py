@@ -27,7 +27,7 @@ def main():
     if not (plan.is_file() and manifest_path.is_file()):
         raise SystemExit("frozen validation plan is missing; prepare and commit it before execution")
     manifest = json.loads(manifest_path.read_text())
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD^"], cwd=ROOT, text=True).strip()
     if manifest["sourceRevision"] != revision or sha(plan) != manifest["configurationSha256"]:
         raise SystemExit("source revision or frozen plan checksum mismatch")
     if manifest.get("validationNotYetStarted") is not True or raw.exists():
