@@ -66,3 +66,7 @@ Follow COMPLETE_PROJECT_GUIDE's thirteen-step route. Begin MARKET_MAKING_FROM_SC
 Phase II foundation results and limitations are in PHASE2_HANDOFF and PHASE2_EXPERIMENT_RESULTS. The Phase I measurements above remain historical.
 
 Fresh Phase II check results are in [PHASE2_VERIFICATION](PHASE2_VERIFICATION.md). The planned candidate selection and dashboard extensions remain open.
+
+## Phase II continuation delivery
+
+The continuation adds reference eligibility, exact-horizon censoring, per-side intentions, persistent-liquidity and queue-refresh models, two experimental candidates, protected seed plans, quantitative dashboard panels and repeatable analyses. Corrected validation retained control after both candidates failed the public execution-contribution floor. The final seed split remains untouched. Core tests, browser workflows, isolated one-command runs, container startup, JMH and JFR have been executed. The independent artifact audit checked 27,841 rows without reconciliation or checksum errors. See `FINAL_AUDIT.md` for remaining partial items, and `PHASE2_VERIFICATION.md` for evidence locations.

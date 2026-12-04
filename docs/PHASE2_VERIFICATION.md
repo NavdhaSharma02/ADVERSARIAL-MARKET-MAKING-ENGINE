@@ -10,7 +10,7 @@ The financial foundation and existing-strategy attribution diagnostic are delive
 - 2,000 steps: median 67,941 steps/s and median per-run p99 of 19.918 μs.
 - 20,000 steps: median 58,464 steps/s and median per-run p99 of 23.875 μs.
 
-Only run-duration scaling was executed. Separately controlled arrival-intensity scaling and candidate performance are NOT_RUN. The existing terminal was exercised using the corrected backend. New quantitative panels are pending. Full evidence appears in results/phase2/verification.json.
+At the foundation checkpoint, only run-duration scaling had been executed. The later continuation measurements, candidate validation and dashboard checks are recorded below. Foundation evidence appears in results/phase2/verification.json.
 
 The official tournament adapter remains blocked on missing Yubi protocol and asset rules. Phase II candidate selection is incomplete. No candidate was frozen or promoted, and no held-out candidate results exist. The source checkpoint and documentation commits are local. The frozen Phase I submission evidence is retained.
 
@@ -25,3 +25,5 @@ The ablation matrix completed 1,440 runs. The systems matrix completed 35 runs w
 `make run` passed in an isolated build tree in 10.24 seconds with a fresh target directory and populated Maven cache, then 7.27 seconds warm. Network-free cold dependency download timing is not represented by these two measurements. Docker Compose built and started an isolated stack, with healthy engine and Phase II publication served through the dashboard proxy. Candidate browser checks exercised both strategies and submitted candidate-specific parameter changes. The browser report does not constitute a manual screen-reader audit.
 
 An independent streaming audit re-read 27,841 saved rows across 17 current artifacts. It recomputed both valuation identities, checked each artifact checksum and count, compared paired exogenous path fingerprints, and found zero errors. The retain-control decision has no final raw files. A fresh JFR profile produced a 13-second recording and a summary with 209 recorded young collections in that profiled workload. JFR event counts describe this recording and do not establish peak retained heap. The first failed profile attempt is preserved separately.
+
+The last `make test` passed and the frontend test suite passed all three tests, followed by TypeScript checking. The final test report is `results/phase2/continuation/verification.json`. The JMH and JFR artifacts, failed profiling attempt, isolated build logs, browser screenshots and container logs are preserved alongside the raw experiment records.

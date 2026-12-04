@@ -52,3 +52,7 @@ The channel example calls Problem4 a Low-Latency Smart Order Router, while the l
 ## Phase II foundation
 
 This table preserves the reviewed Phase I assessment evidence. Phase II foundation verification is recorded in PHASE2_TASK_TRACKER and FINAL_AUDIT. Official protocol and coordinator confirmation remain external.
+
+## Phase II continuation
+
+The original assessment matrix above remains scoped to the assessment. The continuation adds a seed-protected experimental comparison, exact reference eligibility and additional dashboard diagnostics. Current evidence and remaining limitations are classified in `FINAL_AUDIT.md` and `PHASE2_TASK_TRACKER.md`. No official tournament compatibility, live profitability, coordinator access or submission is asserted.

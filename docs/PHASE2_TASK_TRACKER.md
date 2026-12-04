@@ -17,10 +17,10 @@
 | II-12 | Screening and training | PASS |
 | II-13 | Validation and candidate freeze | PASS — control retained |
 | II-14 | Held-out final evaluation | NOT_RUN — validation gates not met |
-| II-15 | Scalability and systems | PARTIAL — intensity measured, profiling pending |
-| II-16 | Quantitative dashboard | IN_PROGRESS |
-| II-17 | Documentation renewal | PARTIAL |
-| II-18 | Final verification | PARTIAL |
+| II-15 | Scalability and systems | PARTIAL — intensity, JMH and JFR measured |
+| II-16 | Quantitative dashboard | PARTIAL — browser verified, some diagnostics unavailable |
+| II-17 | Documentation renewal | PARTIAL — continuation guidance added |
+| II-18 | Final verification | PARTIAL — remaining limitations in final audit |
 | II-19 | Review packages | IN_PROGRESS |
 
 [Machine-readable evidence and limitations](../results/phase2/task-status.json).
