@@ -141,7 +141,9 @@
       "sourceRevision": "cce47ed53a6b76c2ceb7db5af2231478815532fd source; image generated from same app source before docs-only closure",
       "environment": "Docker 29.10.1; Compose 5.8.1; host network required for Maven DNS in this environment",
       "exitCode": 0,
-      "result": "Engine healthy; dashboard served actual state and /api/phase3 decisions. Initial build failure due omitted compact decisions was corrected; first bridge attempt DNS failure retained."
+      "result": "Engine healthy; dashboard served actual state and /api/phase3 decisions. Initial build failure due omitted compact decisions was corrected; first bridge attempt DNS failure retained.",
+      "artifact": "results/phase3/evidence/final-release/docker-engine-build.txt; results/phase3/evidence/final-release/docker-dashboard-build.txt",
+      "limitation": "Bridge-network Maven DNS failed in this host; host-network build passed. First builder attempt did not include compact Phase III decision JSON; corrected builder copied only decision summaries, then image built and Compose health passed."
     },
     {
       "name": "Container-backed browser QA",
@@ -163,8 +165,7 @@
       "runs": 4000,
       "rawSha256": "c7b4f142219351f6e882bb83f8e2448b4ac350645f27dc643cb6093dc0fc3a05",
       "result": "All frozen rows, invariants, attribution, fingerprints and replays reconciled; V2 alone qualified.",
-      "artifact": "results/phase3/evidence/final-release/docker-engine-build.txt; results/phase3/evidence/final-release/docker-dashboard-build.txt",
-      "limitation": "Bridge-network Maven DNS failed in this host; host-network build passed. First builder attempt did not include compact Phase III decision JSON; fixed builder copied only decision summaries and rebuilt successfully."
+      "artifact": "results/phase3/validation/runs.jsonl; results/phase3/validation/aggregate.json; results/phase3/validation/selection-decision.json; results/phase3/validation/verification.json"
     },
     {
       "name": "One-shot held-out final",
