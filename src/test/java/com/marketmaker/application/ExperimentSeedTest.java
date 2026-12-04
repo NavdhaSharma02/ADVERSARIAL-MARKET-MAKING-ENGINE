@@ -87,5 +87,10 @@ class ExperimentSeedTest {
     ExperimentSpec.Stage.TRAINING.requireSeed(10030);
     ExperimentSpec.Stage.VALIDATION.requireSeed(20030);
     ExperimentSpec.Stage.STRESS.requireSeed(40020);
+    ExperimentSpec.Stage.PHASE3_VALIDATION.requireSeed(50001);
+    ExperimentSpec.Stage.PHASE3_VALIDATION.requireSeed(50050);
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> ExperimentSpec.Stage.PHASE3_VALIDATION.requireSeed(50051));
   }
 }

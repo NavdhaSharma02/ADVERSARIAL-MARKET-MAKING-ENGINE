@@ -130,6 +130,31 @@ class SimulatorTest {
     }
   }
 
+  @org.junit.jupiter.api.Test
+  void explicitTrendDirectionChangesPublicMarketPathButIsNotAFeatureLabel() {
+    var upConfig = new SimulationConfig(50003, 80, "ADAPTIVE_FIXED", "TRENDING", 2, 1, 2, 30, true);
+    var downConfig = new SimulationConfig(50003, 80, "ADAPTIVE_FIXED", "TRENDING", 2, 1, 2, 30, true);
+    var up = new Simulator(upConfig, com.marketmaker.adversarial.OpponentConfig.defaults(),
+        com.marketmaker.strategy.StrategyOptions.defaultsFor("ADAPTIVE_FIXED", true),
+        com.marketmaker.strategy.StrategyParameters.defaults(),
+        new MarketModelOptions(MarketModel.REFRESH_V1, .10, 30, 8, 1, 1));
+    var down = new Simulator(downConfig, com.marketmaker.adversarial.OpponentConfig.defaults(),
+        com.marketmaker.strategy.StrategyOptions.defaultsFor("ADAPTIVE_FIXED", true),
+        com.marketmaker.strategy.StrategyParameters.defaults(),
+        new MarketModelOptions(MarketModel.REFRESH_V1, .10, 30, 8, 1, -1));
+    var upSummary = up.run().summary();
+    var downSummary = down.run().summary();
+    assertEquals(1, upSummary.get("trendDirection"));
+    assertEquals(-1, downSummary.get("trendDirection"));
+    assertNotEquals(upSummary.get("exogenousPathSha256"), downSummary.get("exogenousPathSha256"));
+    var components = java.util.Arrays.stream(com.marketmaker.strategy.PublicMarket.class.getRecordComponents())
+        .map(java.lang.reflect.RecordComponent::getName).toList();
+    assertFalse(components.contains("regime"));
+    assertFalse(components.contains("trendDirection"));
+    assertFalse(components.contains("exogenousPrice"));
+    assertFalse(components.contains("opponentType"));
+  }
+
   @Test
   void oneSidedBookRetainsTheLastPublicHalfCentReference() {
     var initial = new ReferencePrice(20000, 0, 0, false, "FUNDED_INITIAL");

@@ -46,4 +46,17 @@ class StrategiesTest {
             .summary()
             .get("invariantsVerified"));
   }
+
+  @Test
+  void adaptiveFixedComposesToxicitySizingAfterInventoryReduction() {
+    var market = new PublicMarket(1, 10000, 9990, 10010, 2, 0, 0, 0);
+    var options =
+        new StrategyOptions(true, true, true, false, true, true, true, false, false, 15);
+    var parameters = new StrategyParameters(.05, .5, 5, 3);
+    var historical = Strategies.create("ADAPTIVE_CONTROL", options, parameters);
+    var fixed = Strategies.create("ADAPTIVE_FIXED", options, parameters);
+    assertEquals(5, historical.quote(market, 160, 1000).quantity());
+    assertEquals(2, fixed.quote(market, 160, 1000).quantity());
+    assertTrue(Strategies.NAMES.contains("ADAPTIVE_FIXED"));
+  }
 }

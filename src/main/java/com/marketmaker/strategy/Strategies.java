@@ -13,6 +13,7 @@ public final class Strategies {
           "AVELLANEDA",
           "ADAPTIVE",
           "ADAPTIVE_CONTROL",
+          "ADAPTIVE_FIXED",
           "ADAPTIVE_V2",
           "ADAPTIVE_SIDE_AWARE");
 
@@ -54,9 +55,13 @@ public final class Strategies {
       String name, StrategyOptions options, StrategyParameters parameters) {
     java.util.Objects.requireNonNull(options);
     java.util.Objects.requireNonNull(parameters);
-    if (!LEGACY.contains(name) && !"ADAPTIVE_CONTROL".equals(name))
+    if (!LEGACY.contains(name)
+        && !"ADAPTIVE_CONTROL".equals(name)
+        && !"ADAPTIVE_FIXED".equals(name))
       throw new IllegalArgumentException("unknown strategy: " + name);
-    String policy = "ADAPTIVE_CONTROL".equals(name) ? "ADAPTIVE" : name;
+    String policy =
+        "ADAPTIVE_CONTROL".equals(name) || "ADAPTIVE_FIXED".equals(name) ? "ADAPTIVE" : name;
+    boolean fixedSizing = "ADAPTIVE_FIXED".equals(name);
     return (m, inventory, remaining) -> {
       double sigma = Math.max(0.5, m.volatility()),
           center = m.mid(),
@@ -93,8 +98,14 @@ public final class Strategies {
             if (options.directionalDefense()) {
               half += m.toxicity() * 12 + Math.abs(m.imbalance()) * 3;
             }
-            if (options.toxicitySizing())
-              qty = Math.max(1, Math.round(parameters.baseSize() * (1 - .8 * m.toxicity())));
+            if (options.toxicitySizing()) {
+              long toxicityAdjusted =
+                  Math.max(
+                      1,
+                      Math.round(
+                          (fixedSizing ? qty : parameters.baseSize()) * (1 - .8 * m.toxicity())));
+              qty = toxicityAdjusted;
+            }
             if (options.trendAdjustment()) center += Math.max(-8, Math.min(8, m.trend())) * .4;
           }
         }
