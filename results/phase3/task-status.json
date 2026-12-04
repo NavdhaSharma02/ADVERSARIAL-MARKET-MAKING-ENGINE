@@ -10,7 +10,7 @@
   "phaseIIIFinalSeedRange": "30001-30100",
   "currentSelectedStrategy": "ADAPTIVE_V2",
   "phaseIIISelection": "PROMOTE relative to control; absolute profitability not established; broad generalization claim restricted by trend concentration",
-  "status": "PASS_WITH_LIMITATIONS",
+  "status": "PARTIAL",
   "tasks": [
     {
       "id": "III-01",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "date": "2026-12-05",
-  "status": "PASS_WITH_LIMITATIONS",
+  "status": "PARTIAL",
   "startingRevision": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae",
   "testedSourceRevision": "e59399aa37575958c95583995d0f7d594e7353ec",
   "testedBranch": "detached clean worktree for commands; main for container/browser",
