@@ -3,31 +3,73 @@
   "status": "PARTIAL",
   "checks": [
     {
-      "command": "make run",
+      "command": "clean detached worktree: make run",
       "status": "PASS",
       "exitCode": 0,
-      "result": "runs/sample.json; 2,000 synthetic steps; invariantsVerified=true; deterministicReplay=true"
+      "sourceRevision": "bfe124187e145e75f23c8d9f717b2d4f9ce2d0ee",
+      "result": "2,000 steps; invariantsVerified=true; deterministicReplay=true; local ignored runs/sample.json"
     },
     {
-      "command": "make test",
+      "command": "clean detached worktree: make test",
       "status": "PASS",
       "exitCode": 0,
-      "result": "Maven/JUnit/jqwik suite passed; submission checker passed 591/800 words"
+      "sourceRevision": "bfe124187e145e75f23c8d9f717b2d4f9ce2d0ee",
+      "result": "Maven/JUnit/jqwik suite exited 0; submission checker 591/800 words"
     },
     {
-      "command": "git diff --check",
+      "command": "historical artifact SHA-256 before/after clean-worktree run and tests",
       "status": "PASS",
-      "exitCode": 0
+      "exitCode": 0,
+      "artifacts": [
+        "results/benchmark.json",
+        "results/calibration.json",
+        "results/strategy-summary.csv",
+        "results/verification.json",
+        "results/phase2/completion/verification.json"
+      ],
+      "result": "all hashes identical"
     },
     {
-      "command": "frontend/production build/docker/browser after Phase III edits",
+      "command": "dashboard npm run typecheck && npm test",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "3 frontend tests passed"
+    },
+    {
+      "command": "dashboard npm run build",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "Next production build completed; BACKEND_URL set to local engine at build time"
+    },
+    {
+      "command": "Playwright Analytics validation-stage check",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "public/exogenous execution per unit, filled quantity, RETAIN_CONTROL and gate explanation visible; no page errors; screenshot results/phase3/analytics-closure.png"
+    },
+    {
+      "command": "isolated Docker rebuild",
+      "status": "BLOCKED",
+      "exitCode": 1,
+      "result": "Maven Central could not resolve Spring Boot parent POM in container build"
+    },
+    {
+      "command": "full seven-view browser QA after Phase III edits",
       "status": "NOT_RUN"
     },
     {
-      "command": "clean-checkout historical hash acceptance",
+      "command": "full clean checkout plus all REST/SSE/Docker/browser acceptance",
       "status": "NOT_RUN"
+    },
+    {
+      "command": "SUBMISSION word-count check",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "591 words; all eight required sections"
     }
   ],
   "historicalEvidence": "results/phase2/completion/verification.json",
-  "phase3FinalSeedsAccessed": false
+  "phase3FinalSeedsAccessed": false,
+  "testedCheckpoint": "bfe124187e145e75f23c8d9f717b2d4f9ce2d0ee",
+  "latestReviewableCommit": "5e413ba02f256653684506571b4558fc8e62dc80"
 }
