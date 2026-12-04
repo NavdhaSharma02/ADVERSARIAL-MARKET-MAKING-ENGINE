@@ -1,0 +1,16 @@
+[
+  {
+    "check": "frontend-tests",
+    "command": "docker run --rm --entrypoint npm amme-phase3-compose-dashboard:local test",
+    "exitCode": 0,
+    "elapsedSeconds": 5.788,
+    "outputTail": "npm notice run amme-terminal@1.0.0 test\nnpm notice run node --test tests/*.test.mjs\n\u2714 net P&L subtracts actual fees (0.950285ms)\n\u2714 drawdown ratios render as percentages, money as cents (15.651195ms)\n\u2714 missing or undefined metrics stay absent (0.227407ms)\n\u2139 tests 3\n\u2139 suites 0\n\u2139 pass 3\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 138.766843\n"
+  },
+  {
+    "check": "frontend-typecheck",
+    "command": "docker run --rm --entrypoint npm amme-phase3-compose-dashboard:local run typecheck",
+    "exitCode": 2,
+    "elapsedSeconds": 5.744,
+    "outputTail": "npm notice run amme-terminal@1.0.0 typecheck\nnpm notice run tsc --noEmit\nerror TS5033: Could not write file '/app/tsconfig.tsbuildinfo': EACCES: permission denied, open '/app/tsconfig.tsbuildinfo'.\n"
+  }
+]

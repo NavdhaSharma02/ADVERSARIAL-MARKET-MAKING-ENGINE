@@ -393,5 +393,15 @@
     "tests/integration/stream_backpressure.py": "f8b0e5af27da00b37b1a5866ba900df3d74fbc1c3cb86cf2ef7f8dd5abfea5e3",
     "tests/integration/stream_proxy.py": "348f53fad641e34c993f6d170a35440943e1d5268743f6706ed73037bbfb2e25",
     "tests/scenarios/cross_process_replay.py": "a3679465164fe5703229af8977ff5a1df6c9c46e8bc3b30c6a5cb7826e15e81b"
-  }
+  },
+  "phase3BaselineHead": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae",
+  "continuationStartHead": "0233dff66f63478c89be4efbd8699a7552a352ef",
+  "continuationStartBranch": "main",
+  "continuationStartWorkingTree": "Tracked files clean; 85 pre-existing untracked Phase II raw-evidence/cache paths preserved at this continuation start.",
+  "historicalR3ArchiveSha256": {
+    "AMME-Phase-II-Complete-R3.zip": "94ef268c15c89cba0f1026c8446dbc698a28d5d6cbccfb5a70933732bdada88d",
+    "AMME-Phase-II-Review-R3.zip": "94ef268c15c89cba0f1026c8446dbc698a28d5d6cbccfb5a70933732bdada88d",
+    "AMME-Phase-II-Archive-Verification-R3.json": "f13a975fdb7afc0b62ae71ca09dc3a1d6015788767caa9c69ad0443dd32ed87c"
+  },
+  "archiveNote": "The prior R3 complete and review paths currently have identical bytes and SHA-256. Both were preserved; the new Phase III complete/review archives are generated with distinct scopes."
 }

@@ -119,6 +119,8 @@ The corrected validation matrix contains 540 runs per policy across 30 seeds, ni
 
 ![Measured Phase II validation comparison](results/phase2/completion/validation-paired.png)
 
+The Phase II decision remains **RETAIN_CONTROL**: candidates improved some portfolio and inventory measures but failed the frozen public-reference execution-income floor. See the [detailed comparison](docs/PHASE2_STRATEGY_COMPARISON.md) and [losslessly compressed raw validation evidence](results/phase3/evidence/phase2-validation-r3-runs.jsonl.gz). The [Phase III evidence index](docs/PHASE3_EVIDENCE_INDEX.md) distinguishes historical Phase II results from any future Phase III validation; no new Phase III or final seed results are presented.
+
 ## Verify and reproduce
 
 ```bash
@@ -131,7 +133,7 @@ make demo          # docker compose up --build
 make clean         # remove generated Java build output
 ```
 
-Current evidence: **75 Java test methods, zero failures/errors/skips; property-based checks; three frontend formatting regressions; deterministic replay; container HTTP/SSE/browser workflows**. Automated axe reports zero violations across seven views. No previous visual baseline or manual screen-reader audit exists; neither full accessibility certification nor formal verification is claimed. [Current verification JSON](results/phase2/completion/verification.json), [testing guide](docs/TESTING.md), [browser evidence](results/browser-qa.json).
+Current evidence: **75 Java test methods, zero failures/errors/skips; 890 jqwik generated checks; three frontend regressions; deterministic replay; container HTTP/SSE/browser workflows**. The clean R3 release worktree's `make run` took 4.15 s with Maven dependencies warm; empty-cache R3 evidence took 78.03 s. Docker Compose image build/start plus all seven browser workflows passed in the local environment. Automated axe reported zero violations; no previous visual baseline or manual screen-reader audit exists, so full accessibility certification and formal verification are not claimed. See the [Phase III verification record](docs/PHASE3_VERIFICATION.md), [task tracker](docs/PHASE3_TASK_TRACKER.md), [evidence index](docs/PHASE3_EVIDENCE_INDEX.md), [testing guide](docs/TESTING.md), and [browser screenshots](results/phase3/default-compose-views/).
 
 After starting the stack:
 

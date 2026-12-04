@@ -1,95 +1,176 @@
 {
-  "baseline": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae",
+  "phase": "III",
+  "baselineRevision": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae",
+  "continuationStartRevision": "0233dff66f63478c89be4efbd8699a7552a352ef",
+  "branchAtContinuationStart": "main",
+  "status": "PARTIAL",
+  "phase2Decision": "RETAIN_CONTROL",
+  "selectedHistoricalStrategy": "ADAPTIVE_CONTROL",
+  "phase3ValidationSeedsAccessed": false,
+  "phase3FinalSeedsAccessed": false,
   "tasks": [
     {
-      "id": "III-01 Preserve R3",
+      "id": "III-01",
+      "name": "Preserve R3",
       "status": "PASS",
-      "evidence": "`results/phase3/baseline-manifest.json` records HEAD, status, tracked-file hashes, validation config hashes, tests and selected strategy",
-      "limitation": "Raw historical result files remain untracked as received; preserved"
+      "implementationAndEvidence": [
+        "results/phase3/baseline-manifest.json"
+      ],
+      "limitation": "Initial R3 tracked hashes and configuration hashes are recorded; historical raw untracked paths were preserved.",
+      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
     },
     {
-      "id": "III-02 Tracker/evidence navigation",
-      "status": "PARTIAL",
-      "evidence": "This tracker and baseline manifest",
-      "limitation": "Historical `results/phase2/task-status.json` and all Phase II tracker inconsistencies need full synchronization"
+      "id": "III-02",
+      "name": "Synchronize trackers",
+      "status": "PASS",
+      "implementationAndEvidence": [
+        "docs/PHASE2_TASK_TRACKER.md",
+        "docs/PHASE2_STRATEGY_COMPARISON.md",
+        "docs/PHASE2_HANDOFF.md",
+        "docs/PHASE2_REMAINING_WORK.md",
+        "results/phase2/task-status.json"
+      ],
+      "limitation": "Older checkpoint detail remains historical in Git.",
+      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
     },
     {
-      "id": "III-03 AI disclosure renewal",
-      "status": "PARTIAL",
-      "evidence": "Existing `docs/AI_ASSISTANCE_LOG.md`, `docs/ENGINEERING_LOG.md`, `SUBMISSION.md`",
-      "limitation": "Phase III agent actions not yet appended"
+      "id": "III-03",
+      "name": "AI disclosure",
+      "status": "PASS",
+      "implementationAndEvidence": [
+        "docs/AI_ASSISTANCE_LOG.md",
+        "docs/ENGINEERING_LOG.md",
+        "SUBMISSION.md"
+      ],
+      "limitation": "Current runtime model identifier unavailable; no owner review is claimed.",
+      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
     },
     {
-      "id": "III-04 Non-destructive defaults",
-      "status": "PARTIAL",
-      "evidence": "Makefile defaults now write sample/benchmark/JMH/JFR into ignored `runs/`; README and deployment/benchmark docs updated",
-      "limitation": "Clean checkout acceptance hashes and command verification not yet run; CLI generic default still `results/<mode>.json`"
+      "id": "III-04",
+      "name": "Non-destructive ordinary commands",
+      "status": "PASS",
+      "implementationAndEvidence": [
+        "results/phase3/evidence/make-run-release-0233dff.log",
+        "results/phase3/evidence/make-test-release-0233dff.log",
+        "results/phase3/evidence/make-benchmark-release-0233dff.log"
+      ],
+      "limitation": "Clean detached R3 checkout stayed clean; 5 historical artifact hashes match baseline manifest. Build/dependency caches warm.",
+      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
     },
     {
-      "id": "III-05 Reviewer evidence",
-      "status": "PARTIAL",
-      "evidence": "Phase II raw evidence retained locally and packaged in R3",
-      "limitation": "Compact tracked lossless validation evidence and new provenance index not completed"
+      "id": "III-05",
+      "name": "Reviewer evidence",
+      "status": "PASS",
+      "implementationAndEvidence": [
+        "docs/PHASE3_EVIDENCE_INDEX.md",
+        "results/phase3/evidence/phase2-validation-r3-evidence-index.json",
+        "results/phase3/evidence/phase2-validation-r3-runs.jsonl.gz"
+      ],
+      "limitation": "Compressed data is historical Phase II, not fresh Phase III validation.",
+      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
     },
     {
-      "id": "III-06 Dashboard closure",
+      "id": "III-06",
+      "name": "Dashboard",
+      "status": "PASS",
+      "implementationAndEvidence": [
+        "dashboard/tests/phase3-container-qa.mjs",
+        "results/phase3/default-compose-browser-qa.json",
+        "results/phase3/default-compose-views/"
+      ],
+      "limitation": "Automated axe was zero violations; manual screen-reader and visual-diff baseline not done.",
+      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+    },
+    {
+      "id": "III-07",
+      "name": "ADAPTIVE_FIXED",
       "status": "NOT_RUN",
-      "evidence": "Existing dashboard remains intact",
-      "limitation": "Targeted public/exogenous metric presentation, loading/error states and fresh QA not done"
+      "implementationAndEvidence": [],
+      "limitation": "Phase III implementation is authorized and starts after mandatory Part A checkpoint.",
+      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
     },
     {
-      "id": "III-07 ADAPTIVE_FIXED",
+      "id": "III-08",
+      "name": "Balanced trend direction",
       "status": "NOT_RUN",
-      "evidence": "No new strategy code",
-      "limitation": "Regression and implementation deferred"
+      "implementationAndEvidence": [],
+      "limitation": "Phase III experiment source work not started.",
+      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
     },
     {
-      "id": "III-08 Balanced trend directions",
+      "id": "III-09",
+      "name": "Frozen validation protocol",
       "status": "NOT_RUN",
-      "evidence": "No experiment change",
-      "limitation": "Both directions and models not run"
+      "implementationAndEvidence": [],
+      "limitation": "No Phase III validation seeds accessed; protocol/source must be committed before the run.",
+      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
     },
     {
-      "id": "III-09 Frozen Phase III protocol",
-      "status": "NOT_RUN",
-      "evidence": "No Phase III validation",
-      "limitation": "Deadline and compute window not confirmed; new seeds not touched"
-    },
-    {
-      "id": "III-10 Held-out evaluation",
+      "id": "III-10",
+      "name": "Held-out evaluation",
       "status": "CONDITIONALLY_WITHHELD",
-      "evidence": "Phase II decision remains RETAIN_CONTROL",
-      "limitation": "Requires passing fresh Phase III validation; final seeds remain reserved"
+      "implementationAndEvidence": [],
+      "limitation": "Requires a candidate to pass fresh validation; final seeds 30001\u201330100 remain unused.",
+      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
     },
     {
-      "id": "III-11 Release verification",
+      "id": "III-11",
+      "name": "Release verification",
+      "status": "PASS",
+      "implementationAndEvidence": [
+        "results/phase3/evidence/default-compose-startup-check.json",
+        "results/phase3/evidence/final-compose-browser-qa-timing.json"
+      ],
+      "limitation": "75 Java tests and all front-end/build/Compose/browser checks passed at checkpoint; subsequent Phase III source changes must rerun affected checks.",
+      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+    },
+    {
+      "id": "III-12",
+      "name": "Assessment compliance",
       "status": "PARTIAL",
-      "evidence": "Existing R3 evidence: 75 Java, 3 frontend tests; 78.03s cold/22.84s warm",
-      "limitation": "Phase III source changes not independently verified; current closure edits not tested"
+      "implementationAndEvidence": [
+        "docs/ASSESSMENT_REQUIREMENTS.md",
+        "SUBMISSION.md"
+      ],
+      "limitation": "Local structure and word limit verified; official deadline date, repository access and external submission remain unverified.",
+      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
     },
     {
-      "id": "III-12 Assessment compliance",
+      "id": "III-13",
+      "name": "Documentation synchronization",
       "status": "PARTIAL",
-      "evidence": "Original assessment and Phase II compliance docs retained",
-      "limitation": "Final reassessment not run"
+      "implementationAndEvidence": [
+        "docs/PHASE3_EVIDENCE_INDEX.md",
+        "docs/PHASE3_TASK_TRACKER.md"
+      ],
+      "limitation": "Affected current-state docs synchronized; full later-phase learning-guide audit remains.",
+      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
     },
     {
-      "id": "III-13 Documentation sync",
-      "status": "PARTIAL",
-      "evidence": "README, deployment, benchmark references adjusted for local `runs/` output",
-      "limitation": "Full Markdown review/synchronization incomplete"
-    },
-    {
-      "id": "III-14 Release checkpoint",
+      "id": "III-14",
+      "name": "Final release commit",
       "status": "NOT_RUN",
-      "evidence": "No final commit created",
-      "limitation": "Await closure completion"
+      "implementationAndEvidence": [],
+      "limitation": "Part A checkpoint commit is being created before Phase III experiment work.",
+      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
     },
     {
-      "id": "III-15 Final archives",
+      "id": "III-15",
+      "name": "Final packages",
       "status": "NOT_RUN",
-      "evidence": "R3 archives preserved",
-      "limitation": "Final distinct complete/review archives not created"
+      "implementationAndEvidence": [],
+      "limitation": "Final complete/review packages follow the experimental outcome and final verification.",
+      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
     }
-  ]
+  ],
+  "currentEvidenceIndex": {
+    "tracker": "docs/PHASE3_TASK_TRACKER.md",
+    "verification": "results/phase3/verification.json",
+    "evidence": "docs/PHASE3_EVIDENCE_INDEX.md",
+    "R3Baseline": "results/phase3/baseline-manifest.json",
+    "Phase2Decision": "results/phase2/continuation/validation/selection-decision.json",
+    "Phase2Verification": "results/phase2/completion/verification.json"
+  },
+  "phase3ExperimentStatus": "NOT_RUN",
+  "phase3ExperimentAuthorization": "Owner response: Flexible; proceed with experiment."
 }

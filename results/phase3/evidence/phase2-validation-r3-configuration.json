@@ -1,0 +1,58 @@
+{
+  "plan": "configuration.jsonl",
+  "runs": 1620,
+  "stage": "validation",
+  "protocol": {
+    "screening": [
+      10001,
+      10010
+    ],
+    "training": [
+      10001,
+      10030
+    ],
+    "validation": [
+      20001,
+      20030
+    ],
+    "final": [
+      30001,
+      30100
+    ],
+    "stress": [
+      40001,
+      40020
+    ],
+    "bootstrapRng": 900001,
+    "bootstrapReplications": 10000,
+    "screeningRegimes": [
+      "STABLE",
+      "MIXED",
+      "TOXIC",
+      "HIGH_VOLATILITY",
+      "TRENDING"
+    ],
+    "primaryRegimes": [
+      "STABLE",
+      "TRENDING",
+      "MEAN_REVERTING",
+      "HIGH_VOLATILITY",
+      "LOW_LIQUIDITY",
+      "SHOCK",
+      "TOXIC",
+      "AGGRESSIVE",
+      "MIXED"
+    ],
+    "marketModels": [
+      "REFRESH_V1",
+      "PERSISTENT_V2"
+    ],
+    "steps": 2000,
+    "volatility": 2,
+    "liquidity": 30,
+    "feeBps": 1,
+    "latencySteps": 2,
+    "primaryComparator": "ADAPTIVE_CONTROL"
+  },
+  "sourceRevision": "4ad092446c52366d32926389a7c2441a603e77c5"
+}

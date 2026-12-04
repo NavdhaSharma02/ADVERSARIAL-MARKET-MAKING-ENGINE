@@ -38,4 +38,4 @@ The single writer favors reproducibility. Actual arrival-intensity experiments i
 
 ### 8. AI Assistance Audit Log
 
-Codex assisted design, implementation, testing and documentation. Review found that due acknowledgements could follow random opposing flow in an experimental scheduler. The scheduler was corrected and the affected screening rerun; earlier evidence is preserved as superseded. TypeScript also caught incompatible bigint literals in the new dashboard, which were replaced and rebuilt. The audit log distinguishes AI work from personal owner review.
+Codex assisted design, implementation, research, testing and documentation. Review found that due acknowledgements could follow random opposing flow in an experimental scheduler; the scheduler was corrected and screening rerun. The Phase III release pass also identified a container DNS limitation and a test-network alias mismatch; these were isolated to verification setup, corrected using host-network image builds and a service alias, then Docker Compose browser workflows passed. The audit log distinguishes AI-performed work from personal owner review; no owner review is asserted here.

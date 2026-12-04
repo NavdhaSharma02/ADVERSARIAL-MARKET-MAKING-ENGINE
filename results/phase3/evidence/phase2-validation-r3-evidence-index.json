@@ -1,0 +1,31 @@
+{
+  "evidenceScope": "Historical Phase II validation; not Phase III validation",
+  "sourceRevision": "4ad092446c52366d32926389a7c2441a603e77c5",
+  "reviewedReleaseRevision": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae",
+  "decision": "RETAIN_CONTROL",
+  "finalSeedRange30001to30100Accessed": false,
+  "rawRows": {
+    "path": "results/phase2/continuation/validation/runs.jsonl",
+    "bytes": 16640245,
+    "sha256": "8392af387b842830faece5536f243166c3f0c255d442ea566959a80b1c85304d"
+  },
+  "compressedRows": {
+    "path": "results/phase3/evidence/phase2-validation-r3-runs.jsonl.gz",
+    "bytes": 1944222,
+    "sha256": "7966b31da02f15e2dda22abd7be9d2abe9426ee20bf91791120f7be1c0037f0b"
+  },
+  "compactCopies": {
+    "phase2-validation-r3-configuration.json": "ce07b871f8b795aed95105fe9f42ebb3e7b7519185ca83bdf22e50b6ae320023",
+    "phase2-validation-r3-configuration.jsonl": "74c20f85f5c4e75a722d902dfb87eae59ff0d34c02dbbb63058aadfd334e41d5",
+    "phase2-validation-r3-manifest.json": "cc53100d3ed3a6e8960ee8c0564eb059163a524aa27d928b8cac9f5385533535",
+    "phase2-validation-r3-paired-differences.csv": "2b850a2ac2b4649c97195bba40d567788667a305c7b40186e5c72dc3ab86facc"
+  },
+  "canonicalTrackedSummaries": [
+    "results/phase2/continuation/training/selected-candidates.json",
+    "results/phase2/continuation/validation/aggregate.json",
+    "results/phase2/continuation/validation/selection-decision.json",
+    "results/phase2/completion/verification.json",
+    "results/phase2/attribution-summary.json"
+  ],
+  "interpretation": "Both Phase II candidates improved several portfolio and risk statistics in multiple aggregates but failed the frozen public execution-contribution promotion gate. This archived dataset is historical and must not be reused as fresh Phase III validation."
+}

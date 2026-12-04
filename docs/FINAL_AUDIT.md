@@ -77,3 +77,20 @@ The scheduler issue invalidated the earlier exploratory screening for selection.
 | Real-market performance | NOT EVALUATED | Inputs and valuation references are synthetic. There is no live-money connection. |
 
 The archived Phase I and foundation results are historical evidence. The final-seed guard checks all recorded validation gates and creates a one-use claim before any authorized final run. A claimed run that fails after starting remains consumed for review, since outcomes may have been observed. This is a local workflow control, not tamper-proof access control.
+
+## Phase III mandatory closure checkpoint — 2026-12-05
+
+The owner authorized the bounded Phase III experiment after confirming flexible timing. This checkpoint closes mandatory Part A before that experiment begins. It was tested on source `0233dff66f63478c89be4efbd8699a7552a352ef`, with no Java production changes since that R3 closure source.
+
+| Audit area | Result | Evidence / remaining limit |
+|---|---|---|
+| R3 baseline and historical evidence | PASS | Initial branch/tree/hash/config/test/archive metadata are in `results/phase3/baseline-manifest.json`; old untracked validation evidence was preserved. |
+| Phase II human/machine trackers | PASS | Phase II task table, strategy outcomes, handoff and remaining-work docs agree with `results/phase2/task-status.json`; final evaluation is `CONDITIONALLY_WITHHELD`. |
+| Non-destructive run/test/benchmark | PASS | Clean detached worktree output stayed under ignored `runs/`; five historical result SHA-256 values matched; 75 Java tests and 890 jqwik generated checks passed. |
+| Reviewer evidence | PASS | Phase II raw validation rows are losslessly compressed and checksum-indexed under `results/phase3/evidence/`. They are still historical Phase II results. |
+| Dashboard | PASS for automated local workflows | Default Docker Compose stack and all seven browser workflows passed; 0 page errors and 0 axe violations. Manual screen-reader and visual-diff baseline remain unperformed. |
+| Build/deployment | PASS locally | `docker compose up --build -d` built and started pinned images; default bridge builder had a DNS failure on a separate attempt and host-network image builds passed. This does not establish another host's network configuration. |
+| Assessment/submission document | PASS locally | Four-page PDF reread; `SUBMISSION.md` has 8 sections and 612 words. External reviewer access/deadline/submission remain unverified. |
+| Phase III competitive experiment | NOT RUN at this checkpoint | Owner has since authorized it; implementation and a frozen protocol/source checkpoint must precede seeds `50001–50050`. Final seeds `30001–30100` remain protected. |
+
+The R3 `RETAIN_CONTROL` decision remains unchanged. The dashboard shows why the historical candidates failed the predeclared public execution-income gate. These checks do not demonstrate absolute profitability or tournament compatibility.

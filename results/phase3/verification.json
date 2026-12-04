@@ -1,99 +1,279 @@
 {
-  "sourceBaseline": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae",
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "scope": "Phase III mandatory Part A release checkpoint, before Phase III experiment implementation",
   "status": "PARTIAL",
+  "sourceBaseline": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae",
+  "testedSourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef",
+  "branchAtCheckpoint": "main",
   "checks": [
     {
-      "command": "clean detached worktree: make run",
-      "status": "PASS",
+      "name": "One-command core sample",
+      "command": "make run",
+      "workingDirectory": "/tmp/amme-phase3-release-0233dff",
+      "sourceRevision": "0233dff66f63478c89be4efbd8699a7552a352ef",
+      "environment": "OpenJDK 21.0.12.1+1-LTS; Linux amd64; Maven dependencies cached; detached worktree target initially empty",
       "exitCode": 0,
-      "sourceRevision": "bfe124187e145e75f23c8d9f717b2d4f9ce2d0ee",
-      "result": "2,000 steps; invariantsVerified=true; deterministicReplay=true; local ignored runs/sample.json"
-    },
-    {
-      "command": "clean detached worktree: make test",
-      "status": "PASS",
-      "exitCode": 0,
-      "sourceRevision": "bfe124187e145e75f23c8d9f717b2d4f9ce2d0ee",
-      "result": "Maven/JUnit/jqwik suite exited 0; submission checker 591/800 words"
-    },
-    {
-      "command": "historical artifact SHA-256 before/after clean-worktree run and tests",
-      "status": "PASS",
-      "exitCode": 0,
+      "elapsedSeconds": 4.153,
+      "tests": null,
+      "result": "2,000 synthetic steps; invariantsVerified=true; deterministicReplay=true; wrote ignored runs/sample.json",
       "artifacts": [
-        "results/benchmark.json",
-        "results/calibration.json",
-        "results/strategy-summary.csv",
-        "results/verification.json",
-        "results/phase2/completion/verification.json"
+        "results/phase3/evidence/make-run-release-0233dff.log"
       ],
-      "result": "all hashes identical"
+      "limitations": "This is a warm dependency-cache measurement. Empty Maven distribution+artifact cache timing of 78.03 seconds is historical R3 evidence."
     },
     {
-      "command": "dashboard npm run typecheck && npm test",
-      "status": "PASS",
+      "name": "Java/JUnit/jqwik and submission tests",
+      "command": "make test",
+      "workingDirectory": "/tmp/amme-phase3-release-0233dff",
+      "sourceRevision": "0233dff66f63478c89be4efbd8699a7552a352ef",
+      "environment": "OpenJDK 21.0.12.1+1-LTS; Linux amd64; Maven dependencies cached",
       "exitCode": 0,
-      "result": "3 frontend tests passed"
+      "elapsedSeconds": 11.752,
+      "tests": {
+        "javaMethods": 75,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "jqwikProperties": 5,
+        "jqwikGeneratedCases": 890
+      },
+      "result": "Maven suite passed; submission checker passed at 591 words on the tested source checkout. Current SUBMISSION was separately checked at 612 words after final Part A edits.",
+      "artifacts": [
+        "results/phase3/evidence/make-test-release-0233dff.log"
+      ],
+      "limitations": "Phase III experiment source changes require a fresh regression run."
     },
     {
-      "command": "dashboard npm run build",
-      "status": "PASS",
+      "name": "Sample financial benchmark",
+      "command": "make benchmark",
+      "workingDirectory": "/tmp/amme-phase3-release-0233dff",
+      "sourceRevision": "0233dff66f63478c89be4efbd8699a7552a352ef",
+      "environment": "OpenJDK 21.0.12.1+1-LTS; Linux amd64; Maven dependencies cached",
       "exitCode": 0,
-      "result": "Next production build completed; BACKEND_URL set to local engine at build time"
+      "elapsedSeconds": 14.69,
+      "result": "Wrote ignored runs/benchmark.json; no committed result paths were targeted.",
+      "artifacts": [
+        "results/phase3/evidence/make-benchmark-release-0233dff.log"
+      ],
+      "limitations": "This deterministic sample is not Phase III candidate validation."
     },
     {
-      "command": "Playwright Analytics validation-stage check",
-      "status": "PASS",
+      "name": "Historical committed result integrity",
+      "command": "SHA-256 compare for five historical paths against results/phase3/baseline-manifest.json",
+      "workingDirectory": "/tmp/amme-phase3-release-0233dff",
+      "sourceRevision": "0233dff66f63478c89be4efbd8699a7552a352ef",
+      "environment": "Python hashlib; clean detached Git worktree",
       "exitCode": 0,
-      "result": "public/exogenous execution per unit, filled quantity, RETAIN_CONTROL and gate explanation visible; no page errors; screenshot results/phase3/analytics-closure.png"
+      "elapsedSeconds": 0.02,
+      "result": "All five hashes match: results/benchmark.json, calibration.json, strategy-summary.csv, verification.json, results/phase2/completion/verification.json. Git status stayed clean after run/test/benchmark.",
+      "artifacts": [
+        "results/phase3/baseline-manifest.json"
+      ],
+      "limitations": "The main worktree retains pre-existing untracked Phase II raw evidence; it was not altered."
     },
     {
-      "command": "isolated Docker rebuild",
-      "status": "BLOCKED",
-      "exitCode": 1,
-      "result": "Maven Central could not resolve Spring Boot parent POM in container build"
-    },
-    {
-      "command": "full seven-view browser QA after Phase III edits",
-      "status": "NOT_RUN"
-    },
-    {
-      "command": "full clean checkout plus all REST/SSE/Docker/browser acceptance",
-      "status": "NOT_RUN"
-    },
-    {
-      "command": "SUBMISSION word-count check",
-      "status": "PASS",
+      "name": "Assessment submission format",
+      "command": "python3 scripts/check_submission.py",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "0233dff66f63478c89be4efbd8699a7552a352ef",
+      "environment": "Python 3",
       "exitCode": 0,
-      "result": "591 words; all eight required sections"
+      "result": "612/800 words; all eight sections and required header fields present.",
+      "artifacts": [
+        "SUBMISSION.md"
+      ],
+      "limitations": "Official repository access/submission remains unverified."
     },
     {
-      "command": "Playwright read-only navigation across seven views",
-      "status": "PASS",
+      "name": "Markdown local-link check",
+      "command": "custom Python local Markdown-link sweep over README.md, SUBMISSION.md and docs/**/*.md",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "0233dff66f63478c89be4efbd8699a7552a352ef",
+      "environment": "Python 3; 55 Markdown files",
       "exitCode": 0,
-      "result": "Overview, Live Market, Strategy Laboratory, Adversarial Intelligence, Risk, Analytics, Audit Replay; zero page errors; screenshots under results/phase3/views/"
+      "result": "Zero missing local links.",
+      "artifacts": [
+        "docs/PHASE3_EVIDENCE_INDEX.md"
+      ],
+      "limitations": "External links were not fetched/validated."
     },
     {
-      "command": "axe-core WCAG 2.1 AA scan at 1440px and 390px across seven views",
-      "status": "PASS",
+      "name": "Frontend tests",
+      "command": "docker run --rm --entrypoint npm amme-phase3-compose-dashboard:local test",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "0233dff66f63478c89be4efbd8699a7552a352ef",
+      "environment": "Pinned Node 26.13.1/npm 12.2.3 image",
       "exitCode": 0,
-      "result": "14 view-width scans; zero automated violations; results/phase3/axe-views.json"
+      "elapsedSeconds": 5.788,
+      "tests": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "result": "Fee-aware net-P&L, units, and missing-data formatting tests passed.",
+      "artifacts": [
+        "results/phase3/evidence/frontend-tests-and-typecheck-initial.json"
+      ],
+      "limitations": "Manual screen-reader validation remains outstanding."
     },
     {
-      "command": "Playwright keyboard navigation to Analytics",
-      "status": "PASS",
+      "name": "Frontend typecheck",
+      "command": "docker run --rm --user root --entrypoint npm amme-phase3-compose-dashboard:local run typecheck",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "0233dff66f63478c89be4efbd8699a7552a352ef",
+      "environment": "Pinned Node 26.13.1/npm 12.2.3 image; disposable root user to write compiler cache",
       "exitCode": 0,
-      "result": "Analytics button reached with Tab in 8 presses and activated with Enter; Analytics heading appeared"
+      "elapsedSeconds": 3.006,
+      "result": "TypeScript check passed.",
+      "artifacts": [
+        "results/phase3/evidence/frontend-tests-and-typecheck-initial.json"
+      ],
+      "limitations": "Default non-root invocation hits a permissions error for root-owned /app/tsconfig.tsbuildinfo; production image build itself passed TypeScript as root."
     },
     {
-      "command": "make benchmark plus historical SHA-256 preservation check",
-      "status": "PASS",
+      "name": "Docker default Compose build and startup",
+      "command": "docker compose -p amme-phase3-default up --build -d",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "0233dff66f63478c89be4efbd8699a7552a352ef",
+      "environment": "Docker 29.10.1; Compose 5.8.1; pinned Java 21/Maven and Node/npm images; cached Docker layers",
       "exitCode": 0,
-      "result": "wrote ignored runs/benchmark.json; historical benchmark/calibration/strategy-summary/verification hashes unchanged"
+      "elapsedSeconds": 37.436,
+      "result": "Both images built; engine health returned status ok; dashboard /api/state returned IDLE.",
+      "artifacts": [
+        "results/phase3/evidence/default-compose-startup-check.json"
+      ],
+      "limitations": "This run reused cached Docker layers. Initial cold bridge DNS failure is preserved; host network was used for a successful uncached build."
+    },
+    {
+      "name": "Pinned host-network Docker image builds",
+      "command": "docker build --network=host -t amme-phase3-engine:local .; docker build --network=host --build-arg BACKEND_URL=http://engine:8080 -f dashboard.Dockerfile -t amme-phase3-compose-dashboard:local ./dashboard",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "0233dff66f63478c89be4efbd8699a7552a352ef",
+      "environment": "Docker 29.10.1; image digests pinned in Dockerfiles",
+      "exitCode": 0,
+      "elapsedSeconds": [
+        0.5,
+        31.295
+      ],
+      "result": "Engine image build passed; dashboard npm ci, production build, and integrated TypeScript build passed.",
+      "artifacts": [
+        "results/phase3/evidence/docker-engine-build-host-network.log",
+        "results/phase3/evidence/docker-dashboard-build-host-network.log"
+      ],
+      "limitations": "Initial default bridge Maven DNS failure reproduced; host networking was required in this environment."
+    },
+    {
+      "name": "Full production-container browser QA",
+      "command": "AMME_BASE_URL=http://127.0.0.1:3000 AMME_QA_OUT=../results/phase3/default-compose-views AMME_QA_REPORT=../results/phase3/default-compose-browser-qa.json PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/home/aayushdwivedi/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome node tests/phase3-container-qa.mjs",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME/dashboard",
+      "sourceRevision": "0233dff66f63478c89be4efbd8699a7552a352ef",
+      "environment": "Docker Compose default engine/dashboard; Playwright with local Chromium",
+      "exitCode": 0,
+      "elapsedSeconds": 16.459,
+      "result": "14 end-to-end checks passed: REST/SSE, invalid input, run/pause/resume/stop, replay, comparison, seven views, P&L display reconciliation, audit slider/search/export, responsive 375/768px and disconnected state; zero page errors and zero axe violations.",
+      "artifacts": [
+        "results/phase3/default-compose-browser-qa.json",
+        "results/phase3/default-compose-views/",
+        "results/phase3/evidence/final-compose-browser-qa-timing.json"
+      ],
+      "limitations": "Visual regression has no prior baseline; manual screen-reader review and web vitals were not done."
+    },
+    {
+      "name": "Original assessment re-read",
+      "command": "pdfinfo and pdftotext over the supplied 4-page PDF, then read the complete extracted text",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "0233dff66f63478c89be4efbd8699a7552a352ef",
+      "environment": "Poppler pdfinfo/pdftotext",
+      "exitCode": 0,
+      "result": "4 pages; exact source hash recorded in docs/ASSESSMENT_REQUIREMENTS.md.",
+      "artifacts": [
+        "docs/ASSESSMENT_REQUIREMENTS.md"
+      ],
+      "limitations": "The coordinator calendar deadline and tournament protocol remain unavailable."
     }
   ],
-  "historicalEvidence": "results/phase2/completion/verification.json",
+  "failedAttempts": [
+    {
+      "command": "docker compose -p amme-phase3-final -f docker-compose.yml build",
+      "status": "FAIL_THEN_CORRECTED",
+      "exitCode": 1,
+      "result": "Default isolated builder could not resolve repo.maven.apache.org. Host curl returned HTTP 200; host-network Docker build then passed.",
+      "artifact": "results/phase3/evidence/docker-default-bridge-build-failure.log"
+    },
+    {
+      "command": "first manual-container browser QA",
+      "status": "FAIL_THEN_CORRECTED",
+      "exitCode": 1,
+      "result": "Ad hoc network omitted expected amme-phase3-engine alias; dashboard proxy returned ENOTFOUND. Added the alias; manual container QA and standard Compose QA passed.",
+      "artifact": "results/phase3/evidence/manual-container-browser-qa-alias-failure.json"
+    },
+    {
+      "command": "docker run --rm --entrypoint npm amme-phase3-compose-dashboard:local run typecheck",
+      "status": "FAIL_THEN_CORRECTED",
+      "exitCode": 2,
+      "result": "Non-root check could not write root-owned /app/tsconfig.tsbuildinfo; same check passed in disposable root-run container.",
+      "artifact": "results/phase3/evidence/frontend-tests-and-typecheck-initial.json"
+    },
+    {
+      "command": "/usr/bin/time -f ... docker run ...",
+      "status": "NOT_RUN",
+      "exitCode": 127,
+      "result": "/usr/bin/time not installed; no test or measurement was performed by this command. Later timings use Python monotonic clock."
+    }
+  ],
+  "testCounts": {
+    "javaMethods": 75,
+    "javaFailures": 0,
+    "javaErrors": 0,
+    "javaSkipped": 0,
+    "jqwikProperties": 5,
+    "jqwikGeneratedCases": 890,
+    "frontendPassed": 3,
+    "frontendFailed": 0,
+    "frontendSkipped": 0
+  },
+  "submissionWords": 612,
+  "browserQa": {
+    "views": [
+      "Overview",
+      "Live Market",
+      "Strategy Laboratory",
+      "Adversarial Intelligence",
+      "Risk",
+      "Analytics",
+      "Audit Replay"
+    ],
+    "automatedAxeViolations": 0,
+    "pageErrors": 0,
+    "manualScreenReader": "not performed",
+    "visualRegression": "INCONCLUSIVE: no previous baseline"
+  },
+  "historicalEvidenceHashesPreserved": true,
+  "phase2Decision": "RETAIN_CONTROL",
+  "phase2FinalSeedsAccessed": false,
+  "phase3ValidationSeedsAccessed": false,
   "phase3FinalSeedsAccessed": false,
-  "testedCheckpoint": "bfe124187e145e75f23c8d9f717b2d4f9ce2d0ee",
-  "latestReviewableCommit": "5e413ba02f256653684506571b4558fc8e62dc80"
+  "phase3Experiment": "Authorized by owner (flexible timing); implementation and frozen protocol not started at this Part A checkpoint; no new seed data accessed.",
+  "externalBlockers": [
+    "Official tournament API/venue rules/dataset unavailable",
+    "External repository publication/access and formal submission not performed",
+    "Exact coordinator calendar deadline not established"
+  ],
+  "testedEnvironment": {
+    "java": "21.0.12.1+1-LTS",
+    "node": "26.13.1",
+    "npm": "12.2.3",
+    "docker": "29.10.1",
+    "dockerCompose": "5.8.1",
+    "os": "Linux amd64; 12 logical processors; 512 MiB Java heap for sample"
+  },
+  "knownLimitations": [
+    "Synthetic market only; no profitability or real-market readiness claim",
+    "No manual screen-reader audit",
+    "No prior visual comparison baseline",
+    "R3 experiment promotion gate limitation is documented; historical decision unchanged",
+    "Part B validation and held-out final evaluation remain pending"
+  ],
+  "mandatoryPartAStatus": "PASS"
 }

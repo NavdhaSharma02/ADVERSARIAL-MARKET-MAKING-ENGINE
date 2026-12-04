@@ -1,0 +1,7 @@
+{
+  "command": "docker compose -p amme-phase3-default up --build -d",
+  "exitCode": 0,
+  "elapsedSeconds": 37.436,
+  "engineHealth": "{\"status\":\"ok\",\"mode\":\"synthetic-simulation\"}",
+  "dashboardState": "{\"status\":\"IDLE\",\"config\":{\"seed\":42,\"steps\":1000,\"strategy\":\"ADAPTIVE\",\"regime\":\"MIXED\",\"latencySteps\":2,\"feeBps\":1,\"volatility\":2.0,\"liquidity\":12,\"defenseEnabled\":true},\"snapshot\":null,\"history\":[],\"summary\":{},\"error\":null,\"runOptions\":{},\"diagnostics\":{}}"
+}

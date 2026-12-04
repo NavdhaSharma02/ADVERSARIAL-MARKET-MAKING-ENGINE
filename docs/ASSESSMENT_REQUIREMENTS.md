@@ -2,7 +2,7 @@
 
 > Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
 
-Primary source: supplied **Yubi Engineering Campus Challenge: Guidelines & Protocol**, four pages. Read completely before implementation and re-read during final audit on2026-12-04. PDF is not redistributed. PASS means implemented and exercised in the stated local scope, not official tournament acceptance. No real-market profitability or formal verification is implied.
+Primary source: supplied **Yubi Engineering Campus Challenge: Guidelines & Protocol**, four pages. Read completely before implementation and re-read during the Phase III closure audit on 2026-12-05 (PDF SHA-256 `7d96cb768d37494f426bca90899476add0c318b155c93fad4fd783b0722d4ce8`). A copy is included in the local complete review archive; no external link is claimed. PASS means implemented and exercised in the stated local scope, not official tournament acceptance. No real-market profitability or formal verification is implied.
 
 ## Exact assessment mandates
 

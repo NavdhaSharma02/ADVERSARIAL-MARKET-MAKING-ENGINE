@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-12-04T19:06:00.601Z",
+  "checks": [
+    "REST/SSE connected",
+    "invalid configuration blocked",
+    "pause holds virtual time",
+    "opponent and strategy options reached core",
+    "resume and stop",
+    "deterministic engine replay completes",
+    "seven views and actual screenshots",
+    "displayed net P&L reconciles to equity",
+    "five strategy comparison",
+    "historical snapshot slider",
+    "actual JSON export",
+    "responsive 375px no document overflow",
+    "responsive 768px no document overflow",
+    "disconnected/error state"
+  ],
+  "consoleErrors": [],
+  "accessibility": [
+    {
+      "view": "Overview",
+      "violations": []
+    },
+    {
+      "view": "Live Market",
+      "violations": []
+    },
+    {
+      "view": "Strategy Laboratory",
+      "violations": []
+    },
+    {
+      "view": "Adversarial Intelligence",
+      "violations": []
+    },
+    {
+      "view": "Risk",
+      "violations": []
+    },
+    {
+      "view": "Analytics",
+      "violations": []
+    },
+    {
+      "view": "Audit Replay",
+      "violations": []
+    }
+  ],
+  "visualRegression": "INCONCLUSIVE: first captured baseline; no previous baseline",
+  "manualScreenReader": "not performed",
+  "vitals": "not benchmarked",
+  "verdict": "SHIP"
+}

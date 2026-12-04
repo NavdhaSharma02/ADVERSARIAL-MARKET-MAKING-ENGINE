@@ -1,0 +1,25 @@
+{
+  "command": "AMME_BASE_URL=... AMME_QA_OUT=... AMME_QA_REPORT=... PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=... node tests/phase3-container-qa.mjs",
+  "workingDirectory": "dashboard",
+  "exitCode": 0,
+  "elapsedSeconds": 16.459,
+  "checks": [
+    "REST/SSE connected",
+    "invalid configuration blocked",
+    "pause holds virtual time",
+    "opponent and strategy options reached core",
+    "resume and stop",
+    "deterministic engine replay completes",
+    "seven views and actual screenshots",
+    "displayed net P&L reconciles to equity",
+    "five strategy comparison",
+    "historical snapshot slider",
+    "actual JSON export",
+    "responsive 375px no document overflow",
+    "responsive 768px no document overflow",
+    "disconnected/error state"
+  ],
+  "consoleErrors": [],
+  "axeViolations": 0,
+  "manualScreenReader": "not performed"
+}

@@ -1,11 +1,14 @@
-# Final delivery report — Phase III closure status
+# Phase III delivery status — Part A checkpoint
 
-This is a local review checkpoint, not an official submission or a claim of full closure.
+This is an intermediate handoff to the authorized bounded Phase III experiment, not the final delivery report.
 
-- Source: `bfe124187e145e75f23c8d9f717b2d4f9ce2d0ee`; based on R3 `c51cb9e0e3d35ea368f568b53a88559a9b7c79ae`.
-- Strategy: ADAPTIVE_CONTROL retained. Both Phase II candidates failed the predeclared public execution contribution gate. Their positive relative portfolio outcomes do not establish absolute profitability. Final seeds were not accessed.
-- Verification: clean worktree `make run` and `make test` passed; `SUBMISSION.md` is 591 words with all eight sections. Frontend typecheck, 3 tests, production build passed. Focused Playwright validation Analytics check passed with screenshot and zero page errors. Existing R3 reports 75 Java tests; current clean worktree test suite passed, but count needs to be refreshed in the evidence JSON.
-- Limitation: isolated Docker rebuild could not fetch Spring Boot parent from Maven Central. Full seven-view browser QA after Phase III edits and exact deadline confirmation remain outstanding. Official tournament API remains unavailable.
-- No final Phase III validation/final evaluation, no official publication, no push and no submission occurred.
+- R3 baseline: `c51cb9e0e3d35ea368f568b53a88559a9b7c79ae`.
+- Part A source: `0233dff66f63478c89be4efbd8699a7552a352ef`; Part A changes are prepared for a local checkpoint.
+- Selected historical strategy: `ADAPTIVE_CONTROL`; Phase II decision remains `RETAIN_CONTROL`.
+- Part A tasks III-01 through III-06 passed locally. Trackers, AI/engineering disclosure, non-destructive commands, compact reviewer evidence and seven-view browser verification are recorded in `docs/PHASE3_TASK_TRACKER.md` and `results/phase3/verification.json`.
+- Clean R3 worktree: `make run` 4.153 s, `make test` 75 Java tests / 890 jqwik cases / zero failures, `make benchmark` 14.690 s. Default Compose build/start 37.436 s. Seven-view browser QA 16.459 s, no page errors and zero axe violations. Manual screen-reader and visual-diff verification remain unperformed.
+- Historical validation evidence is losslessly compressed and checksummed under `results/phase3/evidence/`; its R3 decision is not fresh Phase III validation.
+- The user authorized the bounded Phase III experiment with flexible timing. It has not started at this checkpoint. Phase III seeds `50001–50050` and final seeds `30001–30100` remain untouched.
+- No official submission, push, tournament API integration or external reviewer access is claimed.
 
-See `PHASE3_TASK_TRACKER.md` and `PHASE3_VERIFICATION.md` for detailed statuses. R3 archives remain historical; local complete and review archives now exist and pass ZIP integrity and manifest checksum verification; see `AMME-Final-Archive-Verification.json`.
+Continue at [Phase III handoff](PHASE3_HANDOFF.md). The final delivery report and packages must be regenerated after the experiment and post-experiment verification.
