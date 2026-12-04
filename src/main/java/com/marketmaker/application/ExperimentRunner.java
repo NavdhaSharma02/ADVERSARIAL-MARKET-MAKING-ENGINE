@@ -38,16 +38,16 @@ public final class ExperimentRunner {
         summary);
   }
 
-  private static java.util.Map<String, Long> stepPercentiles(long[] samples) {
+  static java.util.Map<String, Long> stepPercentiles(long[] samples) {
     if (samples == null) return java.util.Map.of();
     java.util.Arrays.sort(samples);
-    return java.util.Map.of(
-        "p50",
-        samples[(samples.length - 1) / 2],
-        "p95",
-        samples[(int) Math.ceil(.95 * samples.length) - 1],
-        "p99",
-        samples[(int) Math.ceil(.99 * samples.length) - 1]);
+    var percentiles = new java.util.LinkedHashMap<String, Long>();
+    percentiles.put("p50", samples[(samples.length - 1) / 2]);
+    percentiles.put("p95", samples[(int) Math.ceil(.95 * samples.length) - 1]);
+    percentiles.put("p99", samples[(int) Math.ceil(.99 * samples.length) - 1]);
+    if (samples.length >= 10_000)
+      percentiles.put("p999", samples[(int) Math.ceil(.999 * samples.length) - 1]);
+    return java.util.Collections.unmodifiableMap(percentiles);
   }
 
   static String sha256(byte[] data) {

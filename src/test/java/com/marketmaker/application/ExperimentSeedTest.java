@@ -15,6 +15,13 @@ import org.junit.jupiter.api.io.TempDir;
 
 class ExperimentSeedTest {
   @Test
+  void reportsExtremeLatencyPercentileOnlyForSufficientSamples() {
+    long[] samples = java.util.stream.LongStream.rangeClosed(1, 10_000).toArray();
+    assertEquals(9_990L, ExperimentRunner.stepPercentiles(samples).get("p999"));
+    assertFalse(ExperimentRunner.stepPercentiles(new long[] {1, 2, 3}).containsKey("p999"));
+  }
+
+  @Test
   void finalPlanWithoutEveryValidationGateIsRejectedBeforeExecution(@TempDir Path directory)
       throws Exception {
     var revision = "a".repeat(40);
