@@ -75,9 +75,33 @@ class ExperimentSeedTest {
   }
 
   @Test
+  void phaseThreeFinalSeedRequiresQualifiedFrozenPlan(@TempDir Path directory) throws Exception {
+    var revision = "a".repeat(40);
+    var spec =
+        new ExperimentSpec(
+            "final-fixture", "REFRESH_V1/STABLE/NONE", revision,
+            new SimulationConfig(30001, 10, "FIXED", "STABLE", 0, 0, 0, 30, true),
+            OpponentConfig.defaults(), StrategyOptions.defaults(true), StrategyParameters.defaults(),
+            MarketModelOptions.defaults(MarketModel.REFRESH_V1),
+            AdaptiveV2Parameters.defaults(), AdaptiveSideAwareStrategy.Thresholds.defaults());
+    var mapper = new ObjectMapper();
+    var plan = directory.resolve("phase3-final.jsonl");
+    Files.writeString(plan, mapper.writeValueAsString(spec) + "\n");
+    var freeze = directory.resolve("phase3-freeze.json");
+    Files.writeString(freeze, mapper.writeValueAsString(Map.of(
+        "eligible", true, "validationDecision", "QUALIFIED", "codeRevision", revision,
+        "selectedStrategy", "ADAPTIVE_V2", "validationGates", Map.of(),
+        "finalPlanSha256", ExperimentRunner.sha256(Files.readAllBytes(plan)))));
+    assertThrows(IllegalArgumentException.class,
+        () -> ExperimentCli.main(new String[] {"PHASE3_FINAL", plan.toString(),
+            directory.resolve("phase3-result.jsonl").toString(), "1", freeze.toString()}));
+    assertFalse(Files.exists(directory.resolve("final-evaluation-consumed.txt")));
+  }
+
+  @Test
   void reservedSeedsCannotRunInDevelopmentSplits() {
     for (var stage : ExperimentSpec.Stage.values()) {
-      if (stage != ExperimentSpec.Stage.FINAL) {
+      if (stage != ExperimentSpec.Stage.FINAL && stage != ExperimentSpec.Stage.PHASE3_FINAL) {
         assertThrows(IllegalArgumentException.class, () -> stage.requireSeed(30001));
       }
     }

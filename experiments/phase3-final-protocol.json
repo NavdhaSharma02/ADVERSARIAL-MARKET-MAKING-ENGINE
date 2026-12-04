@@ -1,0 +1,24 @@
+{
+  "protocol": "AMME_PHASE3_HELD_OUT_FINAL_V1",
+  "conditionalAuthorization": "Execute once only after a candidate passes every frozen Phase III validation eligibility gate and is frozen in a committed plan.",
+  "seeds": [30001, 30100],
+  "bootstrap": {
+    "unit": "complete seed block containing all 20 frozen scenario cells",
+    "replications": 10000,
+    "rngSeed": 900001,
+    "interval": "two-sided percentile 95%"
+  },
+  "stepsPerRun": 2000,
+  "strategies": ["ADAPTIVE_CONTROL", "ADAPTIVE_FIXED", "ADAPTIVE_V2", "FIXED", "INVENTORY", "VOLATILITY", "AVELLANEDA"],
+  "scenarioWeighting": "Identical to validation: equal weight per market-model/regime/direction cell; explicit UP and DOWN TRENDING cells are each equally weighted.",
+  "riskAndMarketConfiguration": "Identical to the frozen validation configuration.",
+  "primaryValuation": "Exogenous synthetic reference; public-touch channel reported alongside.",
+  "references": {
+    "fundedHold": "Starting 50-unit inventory valued against the exogenous reference path; calculated from exact fundedInventoryCarry2.",
+    "allCash": "Equivalent 1,500,000-cent starting equity held entirely as cash; zero simulated P&L before external interest, which is not modeled."
+  },
+  "eligibility": "Apply every Phase III validation gate unchanged. Promotion additionally requires final paired 95% confidence interval lower bound strictly above zero.",
+  "absoluteProfitability": "Report the candidate's absolute mean net P&L and seed-block 95% confidence interval separately; relative improvement is not absolute profitability.",
+  "decisionVocabulary": ["PROMOTE", "RETAIN_CONTROL", "INCONCLUSIVE", "CONDITIONALLY_WITHHELD"],
+  "singleUse": "A durable final-evaluation claim marker is created before running. Final seeds are evaluated once only; no retries, retuning or candidate switching after outcomes."
+}

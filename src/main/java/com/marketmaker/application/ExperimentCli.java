@@ -29,37 +29,83 @@ public final class ExperimentCli {
       }
     }
     if (specs.isEmpty()) throw new IllegalArgumentException("empty run plan");
-    if (stage == ExperimentSpec.Stage.FINAL) {
+    boolean finalStage =
+        stage == ExperimentSpec.Stage.FINAL || stage == ExperimentSpec.Stage.PHASE3_FINAL;
+    if (finalStage) {
       if (args.length != 5) throw new IllegalArgumentException("frozen manifest required");
       var freeze = json.readTree(Path.of(args[4]).toFile());
-      if (!freeze.path("eligible").asBoolean(false)
-          || List.of(
-                  "invariants",
-                  "exactAttribution",
-                  "deterministicReplay",
-                  "positiveMean",
-                  "nonNegativeNonTrend",
-                  "publicExecutionFloor",
-                  "tailLoss",
-                  "drawdown",
-                  "activeInventory",
-                  "normalVolume",
-                  "persistentMarket",
-                  "stressInvariants",
-                  "finalReserved")
-              .stream()
-              .anyMatch(gate -> !freeze.path("validationGates").path(gate).asBoolean(false))
+      boolean freezeInvalid;
+      if (stage == ExperimentSpec.Stage.PHASE3_FINAL) {
+        freezeInvalid =
+            !freeze.path("eligible").asBoolean(false)
+                || !"QUALIFIED".equals(freeze.path("validationDecision").asText())
+                || List.of(
+                        "invariants",
+                        "bothAttributionChannelsReconcile",
+                        "deterministicReplay",
+                        "positiveMeanPairedExogenousPnl",
+                        "paired95PercentConfidenceIntervalAboveZero",
+                        "nonTrendingMeanNonnegative",
+                        "meanNonnegativeUnderEachMarketModel",
+                        "publicNetExecutionContributionPerFilledUnitAtLeast95PercentControl",
+                        "exogenousNetExecutionContributionNotWorseByOver0_1CentPerUnit",
+                        "normalScenarioFilledQuantityAtLeast25PercentControl",
+                        "worstDecileDownsideLossNotWorseByOver10Percent",
+                        "p95DrawdownNotWorseByOver0_25PercentagePoints",
+                        "meanAbsoluteActiveInventoryNotOver15PercentControl",
+                        "runtimeInformationBoundary",
+                        "finalSeedsReserved")
+                    .stream()
+                    .anyMatch(gate -> !freeze.path("validationGates").path(gate).asBoolean(false))
+                || specs.stream()
+                    .anyMatch(
+                        spec -> !spec.revision().equals(freeze.path("codeRevision").asText()))
+                || specs.stream()
+                    .noneMatch(
+                        spec ->
+                            spec.simulation().strategy()
+                                .equals(freeze.path("selectedStrategy").asText()));
+      } else {
+        freezeInvalid =
+            !freeze.path("eligible").asBoolean(false)
+                || List.of(
+                        "invariants",
+                        "exactAttribution",
+                        "deterministicReplay",
+                        "positiveMean",
+                        "nonNegativeNonTrend",
+                        "publicExecutionFloor",
+                        "tailLoss",
+                        "drawdown",
+                        "activeInventory",
+                        "normalVolume",
+                        "persistentMarket",
+                        "stressInvariants",
+                        "finalReserved")
+                    .stream()
+                    .anyMatch(gate -> !freeze.path("validationGates").path(gate).asBoolean(false))
+                || specs.stream()
+                    .anyMatch(
+                        spec -> !spec.revision().equals(freeze.path("revision").asText()));
+      }
+      if (freezeInvalid
           || !ExperimentRunner.sha256(Files.readAllBytes(input))
               .equals(freeze.path("finalPlanSha256").asText())
-          || specs.stream()
-              .anyMatch(spec -> !spec.revision().equals(freeze.path("revision").asText()))) {
+          || stage == ExperimentSpec.Stage.PHASE3_FINAL
+              && specs.stream()
+                  .anyMatch(
+                      spec -> !List.of(
+                              freeze.path("selectedStrategy").asText(),
+                              "ADAPTIVE_CONTROL", "ADAPTIVE_FIXED", "FIXED", "INVENTORY",
+                              "VOLATILITY", "AVELLANEDA")
+                          .contains(spec.simulation().strategy()))) {
         throw new IllegalArgumentException("final plan does not match the qualified freeze");
       }
     } else if (args.length != 4) {
       throw new IllegalArgumentException("freeze is only valid for final execution");
     }
     Files.createDirectories(output.toAbsolutePath().getParent());
-    if (stage == ExperimentSpec.Stage.FINAL) {
+    if (finalStage) {
       if (Files.exists(output)) throw new FileAlreadyExistsException(output.toString());
       claimFinalEvaluation(Path.of(args[4]), output);
     }

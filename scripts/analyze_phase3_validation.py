@@ -3,6 +3,7 @@
 import csv
 import json
 import math
+import os
 from pathlib import Path
 import random
 import statistics
@@ -37,13 +38,20 @@ def strategy_label(row):
     return row["spec"]["id"].split("/", 1)[0]
 
 
+def normalized_spec(value):
+    """Normalize Java record primitive defaults when comparing planned and executed JSON."""
+    result = json.loads(json.dumps(value))
+    result.setdefault("features", {}).setdefault("symmetricDefense", False)
+    return result
+
+
 def audit(rows, plan):
     if len(rows) != len(plan) or len(rows) != 4000:
         raise ValueError(f"validation row count mismatch: {len(rows)}/{len(plan)}")
     paths = {}
     summaries = {}
     for row, spec in zip(rows, plan, strict=True):
-        if row["spec"] != spec:
+        if normalized_spec(row["spec"]) != normalized_spec(spec):
             raise ValueError(f"executed configuration mismatch: {spec['id']}")
         summary = row["summary"]
         if summary["invariantsVerified"] is not True:
@@ -224,27 +232,33 @@ def main():
     stats, paired = summarize(rows)
     gate_results = gates(stats, paired)
 
-    # Independent one-row replay is run from the exact frozen spec and compared byte-for-byte at summary level.
+    # Independently replay every strategy from its exact frozen row, not a single shared proxy.
     replay_root = OUT / "determinism-replay"
     replay_root.mkdir(exist_ok=True)
-    replay_plan = replay_root / "configuration.jsonl"
-    replay_output = replay_root / "run.jsonl"
-    if replay_output.exists():
-        raise SystemExit("determinism replay output already exists")
-    reference = next(row for row in plan if row["id"].startswith("adaptive_fixed/"))
-    replay_plan.write_text(json.dumps(reference, separators=(",", ":")) + "\n")
     java = str(Path(os.environ["JAVA_HOME"]) / "bin/java") if os.environ.get("JAVA_HOME") else "java"
     classpath = "target/classes:" + (ROOT / "target/classpath.txt").read_text().strip()
-    command = [java, "-Xmx512m", "-cp", classpath, "com.marketmaker.application.ExperimentCli",
-               "PHASE3_VALIDATION", str(replay_plan), str(replay_output), "1"]
-    subprocess.run(command, cwd=ROOT, check=True)
-    replay_row = json.loads(replay_output.read_text().strip())
-    original = next(row for row in rows if row["spec"]["id"] == reference["id"])
-    deterministic = replay_row["summary"] == original["summary"]
-    if not deterministic:
-        raise ValueError("independent deterministic replay mismatch")
-    for result in gate_results.values():
-        result["deterministicReplay"] = deterministic
+    replay_results = {}
+    for label in LABELS:
+        reference = next(row for row in plan if row["id"].startswith(label + "/"))
+        if label == "adaptive_fixed" and (replay_root / "run.jsonl").exists():
+            replay_output = replay_root / "run.jsonl"
+        else:
+            replay_plan = replay_root / f"{label}-configuration.jsonl"
+            replay_output = replay_root / f"{label}-run.jsonl"
+            if replay_output.exists():
+                raise SystemExit(f"determinism replay output already exists: {label}")
+            replay_plan.write_text(json.dumps(reference, separators=(",", ":")) + "\n")
+            command = [java, "-Xmx512m", "-cp", classpath,
+                       "com.marketmaker.application.ExperimentCli", "PHASE3_VALIDATION",
+                       str(replay_plan), str(replay_output), "1"]
+            subprocess.run(command, cwd=ROOT, check=True)
+        replay_row = json.loads(replay_output.read_text().strip())
+        original = next(row for row in rows if row["spec"]["id"] == reference["id"])
+        replay_results[label] = replay_row["summary"] == original["summary"]
+        if not replay_results[label]:
+            raise ValueError(f"independent deterministic replay mismatch: {label}")
+    for label, result in gate_results.items():
+        result["deterministicReplay"] = replay_results[label]
 
     eligible = [name for name, gate in gate_results.items()
                 if all(value is True for key, value in gate.items() if key != "regimeConcentrationRestrictsGeneralization")]
@@ -260,8 +274,8 @@ def main():
         "sourceRevision": json.loads((OUT / "frozen-manifest.json").read_text())["sourceRevision"],
         "rawRunCount": len(rows), "verifiedPathGroups": len(path_hashes),
         "historicalFinalSeedsAccessed": False, "allRunInvariantsAndBothAttributionsVerified": True,
-        "independentReplay": {"strategy": "ADAPTIVE_FIXED", "runId": reference["id"],
-                              "summaryIdentical": deterministic},
+        "independentReplay": {"summaryIdenticalByStrategy": replay_results,
+                              "allIdentical": all(replay_results.values())},
         "strategyStatistics": stats, "pairedStatistics": paired, "eligibilityGates": gate_results,
         "eligibleCandidates": ranking, "selectedCandidate": selected, "decision": decision,
         "finalEvaluation": "NOT_AUTHORIZED_BY_GATES" if not selected else "REQUIRES_FREEZE_BEFORE_FINAL_SEED_ACCESS",
@@ -273,7 +287,8 @@ def main():
     write(OUT / "verification.json", {"rawRuns": len(rows), "expectedRuns": 4000,
                                        "allInvariants": True, "attributionChannelsReconciled": True,
                                        "pathFingerprints": len(path_hashes), "pathFingerprintsMatchAcrossStrategies": True,
-                                       "replayDeterministic": deterministic,
+                                       "replayDeterministicByStrategy": replay_results,
+                                       "allReplaysDeterministic": all(replay_results.values()),
                                        "finalSeedsAccessed": False, "reservedRange": [30001, 30100]})
     print(json.dumps({"decision": decision, "selectedCandidate": selected,
                       "eligibleCandidates": ranking,
