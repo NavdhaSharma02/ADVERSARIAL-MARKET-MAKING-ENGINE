@@ -1,5 +1,7 @@
 # Testing and reproduction
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 Run `make test` for Java unit/property/API tests plus submission shape/word count. `make run` also executes Java tests before the sample. Tests are JUnit5 and jqwik, with pinned versions through pom. Maven reports live in target/surefire-reports; results/verification.json captures actual aggregate counts and commands for the delivered state. CI configuration is checked in, but a remote Actions run is not claimed without remote execution.
 
 ## Layers and independent expectations
@@ -29,3 +31,7 @@ The optional `make verify-release` reproduces the sequential container/financial
 ## Phase II foundation
 
 The historical three frontend regression tests passed. Phase II adds expiry regressions that failed on Phase I, half-cent observation and markout tests, mark-driven notional admission checks, and exact attribution examples and generated cases.
+
+## Continuation tests
+
+The corrected scheduler regression run reported 68 Surefire tests with no failures, errors or skips. Targeted tests cover delayed observations, multiple fills sharing a pre-match reference, exact half-cent outcomes, invalid and terminal censoring, and strategy and queue behavior. The seven-view browser report and candidate-specific browser report are stored under `results/phase2/continuation`. The latter checks that candidate and persistent-market selections reach a completed engine run.

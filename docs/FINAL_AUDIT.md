@@ -1,5 +1,7 @@
 # Final independent and integration audit
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 Date:2026-12-04. Scope: local Java simulator/agent, funded ledger/risk, REST/SSE, Next terminal, builds/tests/measurements/docs and all applicable four-page assessment mandates. The PDF was re-read after implementation. A separate read-only AI reviewer inspected the original integrated core; the parent reproduced/corrected findings and then ran a sequential delivery verification. No formal proof, production certification or candidate personal review is implied.
 
 ## Findings and disposition
@@ -45,3 +47,18 @@ Disposition: **working verified local delivery; external submission/tournament a
 Phase II fixes and their evidence are recorded in PHASE2_DEFECT_REGISTER. Exact attribution reconciled in both channels for 285 diagnostic rows. Candidate evaluation remains pending. See the Phase II verification artifacts for the scope of the fresh checks.
 
 Fresh Phase II check results are in [PHASE2_VERIFICATION](PHASE2_VERIFICATION.md). The planned candidate selection and dashboard extensions remain open.
+
+## Phase II continuation audit
+
+| Area | Status | Evidence and limitation |
+|---|---|---|
+| Reference eligibility and exact attribution | PASS under simulator assumptions | Targeted regressions pass. An independent streaming audit checked 27,841 current experiment rows and both attribution identities with zero errors. |
+| Candidate strategies and protected splits | PARTIAL | Both candidates are selectable and trained. Validation and stress completed. Neither satisfied the public execution-contribution floor, so no candidate was frozen or promoted and final seeds remain untouched. |
+| Simulator fairness and queue behavior | PARTIAL | Paired runs share complete exogenous path fingerprints and queue behavior has regression coverage. Persistent-liquidity rules remain synthetic and uncalibrated. |
+| API and dashboard | PARTIAL | Seven-view and candidate-specific browser workflows passed, including container candidate selection. Manual screen-reader review and some requested per-order and market-model controls remain open. |
+| Systems measurements | PARTIAL | Fixed-duration intensity scaling, JMH and JFR executed. JFR is sampled, not a proof of peak or retained heap. CPU utilization, full queue-retention memory attribution and dashboard backpressure at load remain unmeasured in this continuation. |
+| One-command run | PASS with stated prerequisites | Isolated fresh build directory with populated Maven cache completed in 10.24 seconds and warm in 7.27 seconds. A fully empty dependency-cache timing was not repeated here. |
+| Tournament integration | BLOCKED | Official protocol, venue rules and data are unavailable. |
+| Documentation and delivery | PARTIAL | Continuation guidance and evidence are updated. Some historical documents retain their earlier scope, marked with links to newer evidence. External coordinator deadline, repository access and final submission are unverified. |
+
+The scheduler issue invalidated the earlier exploratory screening for selection. Its evidence is retained separately. The corrected source revision is recorded in every current experiment manifest. Validation output and exact gate results are machine-readable in `results/phase2/continuation/validation`.

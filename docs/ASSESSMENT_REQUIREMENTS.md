@@ -1,5 +1,7 @@
 # Assessment traceability — final local delivery
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 Primary source: supplied **Yubi Engineering Campus Challenge: Guidelines & Protocol**, four pages. Read completely before implementation and re-read during final audit on2026-12-04. PDF is not redistributed. PASS means implemented and exercised in the stated local scope, not official tournament acceptance. No real-market profitability or formal verification is implied.
 
 ## Exact assessment mandates

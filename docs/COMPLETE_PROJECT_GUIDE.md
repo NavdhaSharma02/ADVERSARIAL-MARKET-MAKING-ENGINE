@@ -1,5 +1,7 @@
 # Complete project guide
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 This is an implementation, an experiment and a learning resource. It is not a live trading product or a validated source of financial returns. Start with the actual commands, then learn enough to challenge their outputs.
 
 ## Study route
@@ -26,3 +28,13 @@ Draw the data/control boundaries; implement FIFO partial fill and explain cancel
 ## Phase II foundation
 
 For the Phase II foundation, read PHASE2_IMPLEMENTATION_REPORT, then reproduce the three worked P&L examples and half-cent fixture in PnlAttributionTrackerTest. Use PHASE2_EXPERIMENT_RESULTS when discussing the corrected observation policy.
+
+## Phase II continuation — learning path
+
+Start with `PHASE2_CONTINUATION.md`, then read `MarketObservation`, `EconomicMarkoutTracker`, `QuoteIntent`, the two candidate strategies and `Simulator`. A market observation contains only information available at its event sequence. A fill is associated with the public reference captured before its matching submission. A ten-step outcome is eligible only if both that reference and the reference exactly ten steps later are valid. A missing exact-horizon observation is censored. The ledger still settles the fill and attribution still reconciles using its valuation policy.
+
+For a practical walkthrough, consider a buy of two units at 10000 cents when the valid pre-match midpoint is 20001 doubled cents. Its initial gross execution edge is two doubled cents, equivalent to one cent in total. Actual execution fees are deducted separately. If the exact ten-step reference is invalid, there is no eligible ten-step estimator update, even though cash and inventory have changed and the attribution identity remains defined.
+
+The candidate strategy obtains a public observation and returns independent bid and ask intentions. The simulator schedules the intentions. On arrival it checks the current observation, age and opposite touch, then asks the risk engine to reserve resources. Accepted orders join FIFO price levels. Executions update the ledger once, record attribution against the pre-match reference and schedule eligible markout evaluation. Dashboard publications are immutable snapshots and the offline experiment runner checks paired exogenous path fingerprints.
+
+The validation result illustrates why a single profit figure is insufficient. Both candidates showed positive mean paired exogenous P&L differences, yet their public net execution contribution fell below the specified control floor. The recorded decision retains control and leaves the final seed split unused. Study the raw `validation/aggregate.json`, `selection-decision.json`, and individual `runs.jsonl` entries alongside `PHASE2_EXPERIMENT_RESULTS.md` before making performance claims.

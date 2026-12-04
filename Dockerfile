@@ -9,6 +9,7 @@ RUN addgroup -S amme && adduser -S -G amme amme
 WORKDIR /app
 COPY --from=build /build/target/amme-1.0.0-server.jar /app/server.jar
 COPY results/benchmark.json /app/results/benchmark.json
+COPY results/phase2/continuation/publication.json /app/results/phase2/continuation/publication.json
 USER amme
 ENV SERVER_ADDRESS=0.0.0.0
 EXPOSE 8080

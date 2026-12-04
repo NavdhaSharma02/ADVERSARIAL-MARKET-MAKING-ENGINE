@@ -1,5 +1,7 @@
 # Technical defense
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 ## 30 seconds
 “I built a Java21 synthetic market-making laboratory with a deterministic FIFO exchange, five quoting strategies, opposing agents, independent capital risk and exact integer accounting. A connected Next terminal exposes trading, risk, adversarial analysis and replay. I prioritize reproducible invariants over profit claims: the adaptive strategy improves average simulated outcomes in the measured matrix, but all strategies trail the funded buy-and-hold reference on average. Tournament compatibility awaits the official protocol.”
 
@@ -42,3 +44,7 @@ Inspect OrderBook.submit/amend, RiskManager.reserve/verify, Ledger.apply/verify,
 Common traps: claiming fees are included when quoting gross realized P&L; calling a weighted touch the complete microprice; calling a score a malicious-actor probability; treating per-step equity-change ratios as annualized return Sharpe; calling after-run heap peak memory; calling simulation steps exchange events; claiming bounded snapshots mean bounded dedup state; claiming a15% breaker guarantees a15% liquidation-loss ceiling; claiming a Dockerfile alone proves execution; claiming an embedded previous SHA is the final self-identifying commit.
 
 Live exercises and honest limitations are in INTERVIEW_PREPARATION.md, KNOWN_LIMITATIONS.md and FINAL_AUDIT.md. The official wire adapter, real-data calibration and durable recovery remain future engineering work.
+
+## Phase II demonstration
+
+Explain the observation boundary and the half-cent markout example in `COMPLETE_PROJECT_GUIDE.md`. Show the two experimental strategies and persistent-liquidity setting in the laboratory, then show attribution reconciliation and censoring in the dashboard. Open the validation decision and explain why control was retained despite positive paired P&L. Finish with the synthetic-market assumptions, identity-retention growth and missing official tournament adapter. The final seed split remains unused.

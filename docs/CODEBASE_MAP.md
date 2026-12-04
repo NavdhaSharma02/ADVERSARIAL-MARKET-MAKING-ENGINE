@@ -1,5 +1,7 @@
 # Codebase map
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 All source paths are relative to the repository. Start with the ownership boundary, then inspect methods from IMPLEMENTATION_WALKTHROUGH.
 
 | Package | Responsibility | Files |

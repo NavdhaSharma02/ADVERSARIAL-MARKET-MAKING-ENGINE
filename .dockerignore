@@ -6,3 +6,8 @@ dashboard/.next
 results/*
 !results/benchmark.json
 *.log
+!results/phase2/
+results/phase2/*
+!results/phase2/continuation/
+results/phase2/continuation/*
+!results/phase2/continuation/publication.json

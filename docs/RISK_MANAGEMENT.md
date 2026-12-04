@@ -1,5 +1,7 @@
 # Risk management and accounting
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 A strategy proposes; the independent gate authorizes. This protects against buggy strategy code as well as adverse market conditions. `Simulator.admit` always calls RiskManager before submission, and FillProcessor accepts only owned fills covered by a reservation. Strategy ablations cannot disable the gate.
 
 Default limits:200 inventory units,20/order,8 open orders,30 accepted admissions per20 steps,50-step maximum observation age,8% quote collar,15% latched drawdown breaker,500,000 cents outstanding gross order notional,2,500,000 cents proposed worst-case position notional. Sell inventory is fully funded, no short selling or borrowing. Configurable Limits are a core constructor boundary; the dashboard displays defaults but does not allow casually disabling them.

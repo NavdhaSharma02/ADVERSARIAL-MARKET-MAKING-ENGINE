@@ -32,3 +32,9 @@ Final actual commands, counts and remaining limitations are in verification.json
 ## Phase II foundation
 
 Phase II used Codex gpt-6.2-sol for implementation and verification. The first implementation combined JUnit and jqwik tests in a class; Surefire reported the jqwik method in the shared report instead of preserving both engine counts. Splitting the classes and running clean test produced separate reports. An exploratory profiling run overlapped a clean and lost its generated classpath. The repeat uses an isolated build tree.
+
+## Phase II continuation
+
+Codex performed the source changes, review and tests. A scheduler review found that randomly ordered flow could run before previously due acknowledgements, contrary to the intended sequence. The first pilot and screening plus interrupted training are preserved as superseded evidence. The event schedule was corrected before repeating the experiment. The corrected core run has 68 passing tests. The new dashboard initially used bigint literal syntax incompatible with the project's TypeScript target, which `tsc` identified. The display now uses `BigInt(...)`, preserving exact integer conversion. These are AI-discovered and AI-corrected issues, with no claim of owner verification.
+
+The continuation's first isolated profiling command referenced `target/classpath.txt`, which that build had not generated. Java failed to load Jackson. The failure is recorded in `results/phase2/continuation/profile.log`; the retry uses the generated `target/jmh-classpath.txt`. This was an execution setup error, and the failed recording is not benchmark evidence.

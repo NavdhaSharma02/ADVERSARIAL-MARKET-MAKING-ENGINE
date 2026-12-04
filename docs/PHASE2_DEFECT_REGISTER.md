@@ -12,3 +12,9 @@ Reviewed revision `8f7d346fd915c533cc655433154b357b43a99009`.
 | F-06 expiry amendment | Both new tests fail against the baseline revision and pass against corrected source. Invalid replacement expiry no longer cancels the original, and an expired original cannot be amended. | FIXED_AND_VERIFIED |
 | F-07 fill metrics | Phase I divided execution records by attempts. Added executionRecordsPerOrderAttempt and kept fillRatio as an alias. Quantity fillRate retains its original denominator. | FIXED_AND_VERIFIED |
 | F-08 one-sided stale mark | ReferencePrice now retains last valid mark and its age and provenance. One-sided books cannot initiate new quote decisions. | FIXED_AND_VERIFIED |
+
+## Continuation findings
+
+- **Corrected — due acknowledgement ordering.** The earlier experimental scheduler could process random opposing flow before orders already due at a step. This affected pilot and screening interpretation. Those rows are preserved under `superseded-scheduler`, and the corrected scheduler is used for the new experiment plan. The core regression run passed after the change.
+- **Corrected — dashboard TypeScript target.** Bigint literal syntax failed the existing TypeScript target. The exact-money component now uses `BigInt(...)`, and typecheck and production build passed.
+- **Open verification — experimental promotion.** Validation retained the control because both candidates failed the public execution-contribution floor. Final seeds remain unused.

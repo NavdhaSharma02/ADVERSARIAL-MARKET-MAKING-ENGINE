@@ -1,5 +1,7 @@
 # Adversarial defense
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 Adverse selection means trading with someone whose information makes our quoted price unfavorable. Toxic flow is an economic description, not proof of intent. A large price jump alone is insufficient to identify an adversary. The strategy must infer public symptoms, while the simulator may retain labels for evaluation.
 
 `ToxicityMonitor` observes actual executions (aggressor side and quantity) and completed-step public mid/depth. Signed flow is an EWMA of `(buyVolume−sellVolume)/(buyVolume+sellVolume)`. Other features measure normalized momentum, depth depletion and arrivals relative to an online baseline. The score is a bounded weighted heuristic with stronger weight when price movement agrees with flow. `Evidence` exposes each component. `AnalyticsTest` verifies that a jump with no directional trading has zero toxicity and that all scores remain bounded. This is neither canonical Cont OFI (which tracks quote changes) nor VPIN nor a calibrated malicious-trader probability. Dashboard depth imbalance is labeled separately from signed trade flow.

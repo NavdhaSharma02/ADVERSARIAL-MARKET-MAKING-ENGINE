@@ -1,5 +1,7 @@
 # Scalability and observed limits
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 The scenario suite measures2,000 versus20,000 configured steps across three independent seeds. Results and heap/latency/allocation fields are in BENCHMARKS/results. This is10× run length, not10× arrival rate, live book size or parallel clients. MIXED regime blocks become longer, so financial trajectories differ; no linear capacity or causal scaling exponent is claimed from six runs.
 
 The filled100,000-step stress is a more useful memory test than the initial extreme-latency run with zero fills. It processes over a million submissions and retains historical order IDs plus owned execution identities. Source establishes O(total orders+executions) identity memory even with bounded live depth/history. After-run heap/GC are measured, but not retained-size/peak-capacity proofs. The run completes in512MiB; indefinite uptime needs a different retention contract.
@@ -15,3 +17,7 @@ Revisit optimizations with an isolated target workload, warm-up/repetitions, sav
 ## Phase II foundation
 
 Tenfold run length and tenfold arrival intensity are separate experiments. Phase II existing-policy benchmark repeats the former. Independent intensity scaling remains pending.
+
+## Arrival intensity
+
+The Phase II matrix varies arrivals per step while keeping 2,000 steps fixed. Actual median submissions rise from 23,653 to 49,530 for refresh liquidity and 17,143 to 45,741 for persistent liquidity between 1× and 10×. The raw manifest contains all five seeds per cell and per-step latency samples. Historical identity retention remains a memory-growth limitation. The 20,000-step run and earlier foundation duration measurements address a separate workload dimension.

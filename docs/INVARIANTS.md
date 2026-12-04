@@ -1,5 +1,7 @@
 # Invariants and empirical verification
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 No formal proof/model checking is claimed. A single-writer/independent-gate boundary is guaranteed by the intended ownership architecture; correctness of each implementation is exercised empirically by assertions and tests. Arbitrary concurrent mutation of a core object is unsupported. Money is long cents; lots whole units. Every simulator step and finalization calls book/ledger/risk verification.
 
 | # / Definition and why | Enforcement / source | Automated evidence | Counterexamples, assumptions and limits |
@@ -34,3 +36,7 @@ Final actual counts/commands are in results/verification.json. The initial worke
 ## Phase II foundation
 
 Both Phase II attribution channels must reconcile with each other’s source ledger balances and their own reference-path identities. Invalid amendments are rejected before the original can be canceled. An exogenous mark is reserved for research valuations.
+
+## Phase II reference and queue conditions
+
+A fill's economic label is eligible only with valid pre-match and exact-horizon references. A terminal or invalid observation is censored. Delayed intentions are checked against the current public reference, touch, age and risk gate. A retained quote cannot receive additional quantity at its old queue position. Complete exogenous path fingerprints are compared within paired experiment cells. `ArrivalAndReferenceTest`, `EconomicMarkoutTrackerTest` and `PhaseTwoMarketTest` exercise these conditions. These are automated checks under the local simulator assumptions, not a formal proof.

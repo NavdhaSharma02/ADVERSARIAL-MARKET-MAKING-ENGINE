@@ -1,0 +1,822 @@
+{
+  "stages": [
+    {
+      "policies": {
+        "control": {
+          "runs": 100,
+          "meanExogenousPnl2": -19055.03,
+          "meanPublicPnl2": -19152.54,
+          "meanNetExecution2": -3499.36,
+          "meanPublicNetExecution2": 2595.62,
+          "meanActiveInventory": 14.51486,
+          "p95Drawdown": 0.10826105100718865,
+          "worstDecilePnl2": -237184.2,
+          "filledVolume": 32323
+        },
+        "adaptive_v2": {
+          "runs": 100,
+          "meanExogenousPnl2": -15767.71,
+          "meanPublicPnl2": -15856.41,
+          "meanNetExecution2": -4334.84,
+          "meanPublicNetExecution2": 2852.56,
+          "meanActiveInventory": 13.497355,
+          "p95Drawdown": 0.08895105115051721,
+          "worstDecilePnl2": -198732.8,
+          "filledVolume": 43895
+        },
+        "adaptive_side_aware": {
+          "runs": 100,
+          "meanExogenousPnl2": -5338.41,
+          "meanPublicPnl2": -5435.84,
+          "meanNetExecution2": -1561.33,
+          "meanPublicNetExecution2": 1145.81,
+          "meanActiveInventory": 10.72742,
+          "p95Drawdown": 0.08397335824361407,
+          "worstDecilePnl2": -202715.4,
+          "filledVolume": 20116
+        }
+      },
+      "paired": {
+        "adaptive_v2": {
+          "mean2": 3287.32,
+          "median2": 3008.75,
+          "interval95": [
+            1694.6705000000002,
+            5044.273999999999
+          ],
+          "losingSeedFrequency": 0.0,
+          "losingRunFrequency": 0.62,
+          "nonTrendingMean2": -1305.625,
+          "byRegime": {
+            "STABLE": -1343.7,
+            "MIXED": -3085.9,
+            "TOXIC": -600.15,
+            "HIGH_VOLATILITY": -192.75,
+            "TRENDING": 21659.1
+          },
+          "byMarket": {
+            "REFRESH_V1": -1311.78,
+            "PERSISTENT_V2": 7886.42
+          }
+        },
+        "adaptive_side_aware": {
+          "mean2": 13716.62,
+          "median2": 13924.5,
+          "interval95": [
+            11509.709750000002,
+            15846.32425
+          ],
+          "losingSeedFrequency": 0.0,
+          "losingRunFrequency": 0.42,
+          "nonTrendingMean2": 1144.0625,
+          "byRegime": {
+            "STABLE": -105.55,
+            "MIXED": -4130.55,
+            "TOXIC": 407.15,
+            "HIGH_VOLATILITY": 8405.2,
+            "TRENDING": 64006.85
+          },
+          "byMarket": {
+            "REFRESH_V1": 19039.2,
+            "PERSISTENT_V2": 8394.04
+          }
+        }
+      },
+      "name": "screening",
+      "distributions": {
+        "control": [
+          -324255.1,
+          -15131.25,
+          -1129.5,
+          11347.5,
+          64219.59999999999
+        ],
+        "adaptive_v2": [
+          -265956.0,
+          -15388.25,
+          -1250.5,
+          8412.75,
+          58662.65
+        ],
+        "adaptive_side_aware": [
+          -251223.0,
+          -14801.5,
+          -709.0,
+          10399.75,
+          153001.0
+        ]
+      }
+    },
+    {
+      "policies": {
+        "control": {
+          "runs": 540,
+          "meanExogenousPnl2": -10134.06851851852,
+          "meanPublicPnl2": -10082.1,
+          "meanNetExecution2": -2615.9685185185185,
+          "meanPublicNetExecution2": 3104.3685185185186,
+          "meanActiveInventory": 10.789276851851852,
+          "p95Drawdown": 0.029626322226976563,
+          "worstDecilePnl2": -163119.57407407407,
+          "filledVolume": 107386
+        },
+        "adaptive_v2": {
+          "runs": 540,
+          "meanExogenousPnl2": 421.98148148148147,
+          "meanPublicPnl2": 445.462962962963,
+          "meanNetExecution2": -1209.8555555555556,
+          "meanPublicNetExecution2": 1672.7537037037036,
+          "meanActiveInventory": 4.609368518518519,
+          "p95Drawdown": 0.02789841008264924,
+          "worstDecilePnl2": -108456.81481481482,
+          "filledVolume": 51494
+        },
+        "adaptive_side_aware": {
+          "runs": 540,
+          "meanExogenousPnl2": -2027.4592592592592,
+          "meanPublicPnl2": -2011.2685185185185,
+          "meanNetExecution2": -1089.1148148148147,
+          "meanPublicNetExecution2": 1752.6629629629629,
+          "meanActiveInventory": 7.301919444444445,
+          "p95Drawdown": 0.027508087856954255,
+          "worstDecilePnl2": -131776.2037037037,
+          "filledVolume": 80565
+        }
+      },
+      "paired": {
+        "adaptive_v2": {
+          "mean2": 10556.05,
+          "median2": 10830.527777777777,
+          "interval95": [
+            9767.509629629629,
+            11334.211296296295
+          ],
+          "losingSeedFrequency": 0.0,
+          "losingRunFrequency": 0.4222222222222222,
+          "nonTrendingMean2": 930.0020833333333,
+          "byRegime": {
+            "STABLE": 617.4666666666667,
+            "TRENDING": 87564.43333333333,
+            "MEAN_REVERTING": 717.55,
+            "HIGH_VOLATILITY": 5977.233333333334,
+            "LOW_LIQUIDITY": -1963.8333333333333,
+            "SHOCK": 7190.333333333333,
+            "TOXIC": 301.8333333333333,
+            "AGGRESSIVE": -1971.6166666666666,
+            "MIXED": -3428.95
+          },
+          "byMarket": {
+            "REFRESH_V1": 6304.914814814815,
+            "PERSISTENT_V2": 14807.185185185184
+          }
+        },
+        "adaptive_side_aware": {
+          "mean2": 8106.6092592592595,
+          "median2": 7696.916666666667,
+          "interval95": [
+            7085.500648148148,
+            9165.345648148148
+          ],
+          "losingSeedFrequency": 0.0,
+          "losingRunFrequency": 0.5518518518518518,
+          "nonTrendingMean2": 497.14166666666665,
+          "byRegime": {
+            "STABLE": -222.95,
+            "TRENDING": 68982.35,
+            "MEAN_REVERTING": -805.55,
+            "HIGH_VOLATILITY": 7139.75,
+            "LOW_LIQUIDITY": -1763.0666666666666,
+            "SHOCK": 8045.133333333333,
+            "TOXIC": -317.3333333333333,
+            "AGGRESSIVE": -1861.3833333333334,
+            "MIXED": -6237.466666666666
+          },
+          "byMarket": {
+            "REFRESH_V1": 8744.062962962964,
+            "PERSISTENT_V2": 7469.155555555555
+          }
+        }
+      },
+      "name": "validation",
+      "distributions": {
+        "control": [
+          -62390.65,
+          -8305.75,
+          477.0,
+          10330.75,
+          56869.799999999945
+        ],
+        "adaptive_v2": [
+          -56947.19999999999,
+          -6843.5,
+          1067.5,
+          9199.25,
+          115781.94999999998
+        ],
+        "adaptive_side_aware": [
+          -54022.94999999997,
+          -8200.25,
+          -220.0,
+          9202.75,
+          129393.84999999999
+        ]
+      }
+    },
+    {
+      "policies": {
+        "control": {
+          "runs": 120,
+          "meanExogenousPnl2": -42932.058333333334,
+          "meanPublicPnl2": -43020.708333333336,
+          "meanNetExecution2": -3182.85,
+          "meanPublicNetExecution2": 2191.016666666667,
+          "meanActiveInventory": 20.37344166666667,
+          "p95Drawdown": 0.12380733333333334,
+          "worstDecilePnl2": -366578.8333333333,
+          "filledVolume": 34758
+        },
+        "adaptive_v2": {
+          "runs": 120,
+          "meanExogenousPnl2": -32961.2,
+          "meanPublicPnl2": -33049.45,
+          "meanNetExecution2": -4031.4083333333333,
+          "meanPublicNetExecution2": 2400.6,
+          "meanActiveInventory": 17.210491666666666,
+          "p95Drawdown": 0.09651117290180654,
+          "worstDecilePnl2": -293988.1666666667,
+          "filledVolume": 48545
+        },
+        "adaptive_v2_touch_off": {
+          "runs": 120,
+          "meanExogenousPnl2": -33167.791666666664,
+          "meanPublicPnl2": -33256.09166666667,
+          "meanNetExecution2": -4022.8166666666666,
+          "meanPublicNetExecution2": 2403.991666666667,
+          "meanActiveInventory": 17.300133333333335,
+          "p95Drawdown": 0.09705680756394018,
+          "worstDecilePnl2": -295403.9166666667,
+          "filledVolume": 48497
+        },
+        "adaptive_v2_refresh": {
+          "runs": 120,
+          "meanExogenousPnl2": -33399.1,
+          "meanPublicPnl2": -33488.791666666664,
+          "meanNetExecution2": -4049.9166666666665,
+          "meanPublicNetExecution2": 2392.8083333333334,
+          "meanActiveInventory": 17.286458333333332,
+          "p95Drawdown": 0.09720210412639156,
+          "worstDecilePnl2": -296356.9166666667,
+          "filledVolume": 48470
+        },
+        "adaptive_v2_defense_off": {
+          "runs": 120,
+          "meanExogenousPnl2": -45618.683333333334,
+          "meanPublicPnl2": -45706.833333333336,
+          "meanNetExecution2": -4455.591666666666,
+          "meanPublicNetExecution2": 2521.5666666666666,
+          "meanActiveInventory": 21.11195,
+          "p95Drawdown": 0.11501453333333332,
+          "worstDecilePnl2": -350389,
+          "filledVolume": 54827
+        },
+        "adaptive_v2_trend_0.25": {
+          "runs": 120,
+          "meanExogenousPnl2": -28367.266666666666,
+          "meanPublicPnl2": -28464.4,
+          "meanNetExecution2": -3992.0916666666667,
+          "meanPublicNetExecution2": 2384.4333333333334,
+          "meanActiveInventory": 15.0824125,
+          "p95Drawdown": 0.09196465500966601,
+          "worstDecilePnl2": -281951.0833333333,
+          "filledVolume": 48320
+        },
+        "adaptive_v2_trend_0.5": {
+          "runs": 120,
+          "meanExogenousPnl2": -23422,
+          "meanPublicPnl2": -23528.241666666665,
+          "meanNetExecution2": -3944.725,
+          "meanPublicNetExecution2": 2370.675,
+          "meanActiveInventory": 13.264075,
+          "p95Drawdown": 0.08674509999999999,
+          "worstDecilePnl2": -268025.8333333333,
+          "filledVolume": 48106
+        },
+        "adaptive_side_aware": {
+          "runs": 120,
+          "meanExogenousPnl2": -26566.158333333333,
+          "meanPublicPnl2": -26677.366666666665,
+          "meanNetExecution2": -1598.275,
+          "meanPublicNetExecution2": 964.6583333333333,
+          "meanActiveInventory": 15.6426,
+          "p95Drawdown": 0.1079797,
+          "worstDecilePnl2": -327364.5833333333,
+          "filledVolume": 23621
+        },
+        "adaptive_side_aware_touch_off": {
+          "runs": 120,
+          "meanExogenousPnl2": -26614.891666666666,
+          "meanPublicPnl2": -26727.45,
+          "meanNetExecution2": -1620.3666666666666,
+          "meanPublicNetExecution2": 963.9166666666666,
+          "meanActiveInventory": 15.636741666666667,
+          "p95Drawdown": 0.10461939999999999,
+          "worstDecilePnl2": -328735.25,
+          "filledVolume": 23690
+        },
+        "adaptive_side_aware_refresh": {
+          "runs": 120,
+          "meanExogenousPnl2": -26832.166666666668,
+          "meanPublicPnl2": -26944.916666666668,
+          "meanNetExecution2": -1614.6166666666666,
+          "meanPublicNetExecution2": 957.725,
+          "meanActiveInventory": 15.540579166666667,
+          "p95Drawdown": 0.1088426,
+          "worstDecilePnl2": -329602.75,
+          "filledVolume": 23553
+        },
+        "adaptive_side_aware_empirical_off": {
+          "runs": 120,
+          "meanExogenousPnl2": -62227.208333333336,
+          "meanPublicPnl2": -62324.3,
+          "meanNetExecution2": -4867.933333333333,
+          "meanPublicNetExecution2": 2291.366666666667,
+          "meanActiveInventory": 27.909416666666665,
+          "p95Drawdown": 0.14878843020909716,
+          "worstDecilePnl2": -457827.6666666667,
+          "filledVolume": 65461
+        },
+        "adaptive_side_aware_trend": {
+          "runs": 120,
+          "meanExogenousPnl2": -24952.15,
+          "meanPublicPnl2": -25066.791666666668,
+          "meanNetExecution2": -1601.85,
+          "meanPublicNetExecution2": 957.6583333333333,
+          "meanActiveInventory": 14.886775,
+          "p95Drawdown": 0.10352746666666666,
+          "worstDecilePnl2": -317114.5833333333,
+          "filledVolume": 23647
+        }
+      },
+      "paired": {
+        "adaptive_v2": {
+          "mean2": 9970.858333333334,
+          "median2": 9684.083333333334,
+          "interval95": [
+            8271.115833333333,
+            11895.027499999998
+          ],
+          "losingSeedFrequency": 0.0,
+          "losingRunFrequency": 0.525,
+          "nonTrendingMean2": -1305.625,
+          "byRegime": {
+            "STABLE": -1343.7,
+            "MIXED": -3085.9,
+            "TOXIC": -600.15,
+            "HIGH_VOLATILITY": -192.75,
+            "TRENDING": 32523.825
+          },
+          "byMarket": {
+            "REFRESH_V1": -1311.78,
+            "PERSISTENT_V2": 18029.885714285716
+          }
+        },
+        "adaptive_v2_touch_off": {
+          "mean2": 9764.266666666666,
+          "median2": 9599.541666666668,
+          "interval95": [
+            7923.657708333333,
+            11796.766666666666
+          ],
+          "losingSeedFrequency": 0.0,
+          "losingRunFrequency": 0.525,
+          "nonTrendingMean2": -1182.925,
+          "byRegime": {
+            "STABLE": -1334.15,
+            "MIXED": -2532.9,
+            "TOXIC": -518.45,
+            "HIGH_VOLATILITY": -346.2,
+            "TRENDING": 31658.65
+          },
+          "byMarket": {
+            "REFRESH_V1": -1312.62,
+            "PERSISTENT_V2": 17676.32857142857
+          }
+        },
+        "adaptive_v2_refresh": {
+          "mean2": 9532.958333333334,
+          "median2": 9512.916666666668,
+          "interval95": [
+            7734.474999999999,
+            11559.891458333334
+          ],
+          "losingSeedFrequency": 0.0,
+          "losingRunFrequency": 0.5333333333333333,
+          "nonTrendingMean2": -1437.8,
+          "byRegime": {
+            "STABLE": -1363.05,
+            "MIXED": -2998.9,
+            "TOXIC": -704.85,
+            "HIGH_VOLATILITY": -684.4,
+            "TRENDING": 31474.475
+          },
+          "byMarket": {
+            "REFRESH_V1": -1331.84,
+            "PERSISTENT_V2": 17293.52857142857
+          }
+        },
+        "adaptive_v2_defense_off": {
+          "mean2": -2686.625,
+          "median2": -2267.2916666666665,
+          "interval95": [
+            -4752.906458333333,
+            -672.6979166666667
+          ],
+          "losingSeedFrequency": 0.8,
+          "losingRunFrequency": 0.6333333333333333,
+          "nonTrendingMean2": -1291.1625,
+          "byRegime": {
+            "STABLE": -1507,
+            "MIXED": -1570.25,
+            "TOXIC": -910.5,
+            "HIGH_VOLATILITY": -1176.9,
+            "TRENDING": -5477.55
+          },
+          "byMarket": {
+            "REFRESH_V1": -7561.38,
+            "PERSISTENT_V2": 795.3428571428572
+          }
+        },
+        "adaptive_v2_trend_0.25": {
+          "mean2": 14564.791666666666,
+          "median2": 14075.041666666666,
+          "interval95": [
+            13011.799374999999,
+            16350.823333333332
+          ],
+          "losingSeedFrequency": 0.0,
+          "losingRunFrequency": 0.4583333333333333,
+          "nonTrendingMean2": -1197.225,
+          "byRegime": {
+            "STABLE": -1260.4,
+            "MIXED": -4532,
+            "TOXIC": -678.9,
+            "HIGH_VOLATILITY": 1682.4,
+            "TRENDING": 46088.825
+          },
+          "byMarket": {
+            "REFRESH_V1": 1796.26,
+            "PERSISTENT_V2": 23685.17142857143
+          }
+        },
+        "adaptive_v2_trend_0.5": {
+          "mean2": 19510.058333333334,
+          "median2": 18757.625,
+          "interval95": [
+            17888.458333333332,
+            21346.795416666664
+          ],
+          "losingSeedFrequency": 0.0,
+          "losingRunFrequency": 0.45,
+          "nonTrendingMean2": -862.5,
+          "byRegime": {
+            "STABLE": -1111.05,
+            "MIXED": -5360.5,
+            "TOXIC": -897.9,
+            "HIGH_VOLATILITY": 3919.45,
+            "TRENDING": 60255.175
+          },
+          "byMarket": {
+            "REFRESH_V1": 4922.56,
+            "PERSISTENT_V2": 29929.7
+          }
+        },
+        "adaptive_side_aware": {
+          "mean2": 16365.9,
+          "median2": 15353.833333333332,
+          "interval95": [
+            13089.010416666666,
+            19619.359999999997
+          ],
+          "losingSeedFrequency": 0.0,
+          "losingRunFrequency": 0.39166666666666666,
+          "nonTrendingMean2": 1144.0625,
+          "byRegime": {
+            "STABLE": -105.55,
+            "MIXED": -4130.55,
+            "TOXIC": 407.15,
+            "HIGH_VOLATILITY": 8405.2,
+            "TRENDING": 46809.575
+          },
+          "byMarket": {
+            "REFRESH_V1": 19039.2,
+            "PERSISTENT_V2": 14456.4
+          }
+        },
+        "adaptive_side_aware_touch_off": {
+          "mean2": 16317.166666666666,
+          "median2": 14886.041666666666,
+          "interval95": [
+            13237.831875,
+            19396.642291666667
+          ],
+          "losingSeedFrequency": 0.0,
+          "losingRunFrequency": 0.35,
+          "nonTrendingMean2": 1180.6,
+          "byRegime": {
+            "STABLE": -200.95,
+            "MIXED": -3536.65,
+            "TOXIC": 280.45,
+            "HIGH_VOLATILITY": 8179.55,
+            "TRENDING": 46590.3
+          },
+          "byMarket": {
+            "REFRESH_V1": 18702.98,
+            "PERSISTENT_V2": 14613.014285714286
+          }
+        },
+        "adaptive_side_aware_refresh": {
+          "mean2": 16099.891666666666,
+          "median2": 15418.458333333332,
+          "interval95": [
+            12929.284375000001,
+            19110.721666666668
+          ],
+          "losingSeedFrequency": 0.0,
+          "losingRunFrequency": 0.4083333333333333,
+          "nonTrendingMean2": 1089.2125,
+          "byRegime": {
+            "STABLE": -265.9,
+            "MIXED": -4143.4,
+            "TOXIC": 226.55,
+            "HIGH_VOLATILITY": 8539.6,
+            "TRENDING": 46121.25
+          },
+          "byMarket": {
+            "REFRESH_V1": 19010.32,
+            "PERSISTENT_V2": 14021.014285714286
+          }
+        },
+        "adaptive_side_aware_empirical_off": {
+          "mean2": -19295.15,
+          "median2": -19355.291666666664,
+          "interval95": [
+            -21906.435208333336,
+            -16849.702083333337
+          ],
+          "losingSeedFrequency": 1.0,
+          "losingRunFrequency": 0.7916666666666666,
+          "nonTrendingMean2": -1142.5625,
+          "byRegime": {
+            "STABLE": -2320.85,
+            "MIXED": 2037.3,
+            "TOXIC": -2030.3,
+            "HIGH_VOLATILITY": -2256.4,
+            "TRENDING": -55600.325
+          },
+          "byMarket": {
+            "REFRESH_V1": -8254.44,
+            "PERSISTENT_V2": -27181.371428571427
+          }
+        },
+        "adaptive_side_aware_trend": {
+          "mean2": 17979.908333333333,
+          "median2": 17179.833333333336,
+          "interval95": [
+            14187.6075,
+            21965.12916666667
+          ],
+          "losingSeedFrequency": 0.0,
+          "losingRunFrequency": 0.375,
+          "nonTrendingMean2": 888.325,
+          "byRegime": {
+            "STABLE": -218.5,
+            "MIXED": -4274.85,
+            "TOXIC": 114.95,
+            "HIGH_VOLATILITY": 7931.7,
+            "TRENDING": 52163.075
+          },
+          "byMarket": {
+            "REFRESH_V1": 19442.88,
+            "PERSISTENT_V2": 16934.928571428572
+          }
+        }
+      },
+      "name": "ablations",
+      "distributions": {
+        "control": [
+          -370344.0,
+          -19821.75,
+          -1129.5,
+          17887.0,
+          62246.09999999999
+        ],
+        "adaptive_v2": [
+          -289613.2,
+          -21479.25,
+          -1250.5,
+          15117.25,
+          57363.24999999999
+        ],
+        "adaptive_v2_touch_off": [
+          -291253.9,
+          -21408.5,
+          -1296.0,
+          15779.0,
+          58675.0
+        ],
+        "adaptive_v2_refresh": [
+          -291686.0,
+          -20868.5,
+          -1444.0,
+          15498.5,
+          57787.35
+        ],
+        "adaptive_v2_defense_off": [
+          -343798.1,
+          -21787.25,
+          -1477.0,
+          16240.25,
+          28419.899999999998
+        ],
+        "adaptive_v2_trend_0.25": [
+          -275971.1,
+          -20054.75,
+          -1461.0,
+          13853.5,
+          70807.19999999998
+        ],
+        "adaptive_v2_trend_0.5": [
+          -260109.2,
+          -19373.75,
+          -1760.5,
+          13366.5,
+          88006.29999999999
+        ],
+        "adaptive_side_aware": [
+          -323097.9,
+          -17063.75,
+          -709.0,
+          14107.5,
+          150571.69999999998
+        ],
+        "adaptive_side_aware_touch_off": [
+          -313941.5,
+          -17860.5,
+          -1113.0,
+          14444.5,
+          152037.8
+        ],
+        "adaptive_side_aware_refresh": [
+          -326310.6,
+          -17466.0,
+          -804.0,
+          14569.5,
+          147640.94999999998
+        ],
+        "adaptive_side_aware_empirical_off": [
+          -446520.7,
+          -23950.75,
+          -1806.0,
+          7362.0,
+          25873.25
+        ],
+        "adaptive_side_aware_trend": [
+          -310381.85,
+          -17958.0,
+          -1502.0,
+          14434.25,
+          154629.19999999998
+        ]
+      }
+    }
+  ],
+  "decision": "{\"gates\": {\"adaptive_v2\": {\"invariants\": true, \"exactAttribution\": true, \"deterministicReplay\": true, \"positiveMean\": true, \"nonNegativeNonTrend\": true, \"publicExecutionFloor\": false, \"tailLoss\": true, \"drawdown\": true, \"activeInventory\": true, \"normalVolume\": true, \"persistentMarket\": true, \"stressInvariants\": true, \"finalReserved\": true}, \"adaptive_side_aware\": {\"invariants\": true, \"exactAttribution\": true, \"deterministicReplay\": true, \"positiveMean\": true, \"nonNegativeNonTrend\": true, \"publicExecutionFloor\": false, \"tailLoss\": true, \"drawdown\": true, \"activeInventory\": true, \"normalVolume\": true, \"persistentMarket\": true, \"stressInvariants\": true, \"finalReserved\": true}}, \"selected\": null, \"decision\": \"RETAIN_CONTROL\", \"finalAccessed\": false}",
+  "systems": {
+    "REFRESH_V1/MIXED/arrivals1": {
+      "runs": 5,
+      "stepsPerRun": 2000,
+      "medianSubmissions": 23653,
+      "medianOpposingArrivals": 2000,
+      "medianExecutions": 3193,
+      "medianStepsPerSecond": 33721.75000437961,
+      "medianP95Nanos": 55624,
+      "medianP99Nanos": 91462,
+      "medianRunNanos": 59308903,
+      "allocatedBytes": [
+        71695056,
+        63824768,
+        62289496,
+        62611552,
+        62691720
+      ]
+    },
+    "REFRESH_V1/MIXED/arrivals5": {
+      "runs": 5,
+      "stepsPerRun": 2000,
+      "medianSubmissions": 35142,
+      "medianOpposingArrivals": 10000,
+      "medianExecutions": 15395,
+      "medianStepsPerSecond": 30459.89831785364,
+      "medianP95Nanos": 50194,
+      "medianP99Nanos": 78948,
+      "medianRunNanos": 65660101,
+      "allocatedBytes": [
+        101357688,
+        101481888,
+        98458968,
+        96740880,
+        96319648
+      ]
+    },
+    "REFRESH_V1/MIXED/arrivals10": {
+      "runs": 5,
+      "stepsPerRun": 2000,
+      "medianSubmissions": 49530,
+      "medianOpposingArrivals": 20000,
+      "medianExecutions": 27142,
+      "medianStepsPerSecond": 29438.984510472226,
+      "medianP95Nanos": 47960,
+      "medianP99Nanos": 75381,
+      "medianRunNanos": 67937126,
+      "allocatedBytes": [
+        136234008,
+        136022464,
+        135919592,
+        135894544,
+        135932824
+      ]
+    },
+    "PERSISTENT_V2/MIXED/arrivals1": {
+      "runs": 5,
+      "stepsPerRun": 2000,
+      "medianSubmissions": 17143,
+      "medianOpposingArrivals": 2000,
+      "medianExecutions": 4095,
+      "medianStepsPerSecond": 31041.932715431245,
+      "medianP95Nanos": 46788,
+      "medianP99Nanos": 65403,
+      "medianRunNanos": 64428978,
+      "allocatedBytes": [
+        72929584,
+        72487784,
+        71707264,
+        72159248,
+        72350200
+      ]
+    },
+    "PERSISTENT_V2/MIXED/arrivals5": {
+      "runs": 5,
+      "stepsPerRun": 2000,
+      "medianSubmissions": 30236,
+      "medianOpposingArrivals": 10000,
+      "medianExecutions": 17359,
+      "medianStepsPerSecond": 30184.945880052208,
+      "medianP95Nanos": 48892,
+      "medianP99Nanos": 60634,
+      "medianRunNanos": 66258194,
+      "allocatedBytes": [
+        108368000,
+        107723672,
+        107751736,
+        107994136,
+        108177224
+      ]
+    },
+    "PERSISTENT_V2/MIXED/arrivals10": {
+      "runs": 5,
+      "stepsPerRun": 2000,
+      "medianSubmissions": 45741,
+      "medianOpposingArrivals": 20000,
+      "medianExecutions": 28686,
+      "medianStepsPerSecond": 23904.078954981556,
+      "medianP95Nanos": 72446,
+      "medianP99Nanos": 84299,
+      "medianRunNanos": 83667729,
+      "allocatedBytes": [
+        147755312,
+        147064424,
+        147828312,
+        147670472,
+        147513784
+      ]
+    },
+    "REFRESH_V1/MIXED/duration20000": {
+      "runs": 5,
+      "stepsPerRun": 20000,
+      "medianSubmissions": 238547,
+      "medianOpposingArrivals": 20000,
+      "medianExecutions": 34623,
+      "medianStepsPerSecond": 65737.07431628842,
+      "medianP95Nanos": 20478,
+      "medianP99Nanos": 30477,
+      "medianRunNanos": 304242320,
+      "allocatedBytes": [
+        604493824,
+        604244984,
+        604970800,
+        604150304,
+        604844504
+      ]
+    }
+  }
+}

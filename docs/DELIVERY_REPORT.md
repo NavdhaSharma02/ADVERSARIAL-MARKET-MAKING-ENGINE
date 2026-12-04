@@ -1,5 +1,7 @@
 # Delivery report
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 The verified local implementation is committed in AMME. This report is a companion to README, ASSESSMENT_REQUIREMENTS and FINAL_AUDIT; the final documentation commit SHA is supplied separately in the delivery message. The reviewed implementation checkpoint is15bf9fc590eeaf44b69b153f0ebffb3ae4c2ed67. No remote push or official submission is performed.
 
 ## Project and implementation

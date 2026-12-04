@@ -1,5 +1,7 @@
 # AMME research terminal
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 The dashboard is a Next.js App Router application in `dashboard/`. It uses React, TypeScript, Tailwind CSS and Recharts, with a charcoal and amber interface, responsive navigation, tabular numeric typography and green/red execution colors. All observations and comparison outcomes come from the Java API. There are no sample market series, synthetic summary metrics or fallback results.
 
 ## Run
@@ -78,3 +80,7 @@ Current API snapshot carries live depth/recent events; history is compacted and 
 ## Phase II foundation
 
 Phase II attribution is present in backend run summaries. Quantitative Phase II dashboard feature work is pending.
+
+## Phase II continuation
+
+The overview includes an exact doubled-cent attribution waterfall with public and offline exogenous reference choices. Live Market and Audit Replay display quote intentions and reference metadata. Adversarial Intelligence shows heuristic side risks, empirical estimates and economic censoring counts. Analytics reads saved screening and subsequent completed stages through `/api/phase2`. Both experimental candidates, market model and independent controls are selectable in Strategy Laboratory. Run `python3 scripts/publish_phase2.py` after completed stages to refresh the compact publication. Browser evidence and screenshots for this continuation are in `results/phase2/continuation`.

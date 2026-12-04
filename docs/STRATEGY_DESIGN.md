@@ -1,5 +1,7 @@
 # Strategy design and calibration
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 ## Why a quote is a decision about risk
 A market maker trades immediacy for spread, accepting inventory and information risk. Buying below a current midpoint is not automatically profitable: the next observable price may fall more than the spread earned. All five strategies receive the same public interface and independent risk gate. Their outcomes use the same seeded exogenous streams, although their actions can change realized tape and queue state.
 
@@ -19,3 +21,7 @@ The benchmark preserves frozen default strategy parameters so comparison is repr
 ## Phase II foundation
 
 Legacy ADAPTIVE can overwrite its inventory size reduction when toxicity sizing recomputes quantity from base size. Phase II deliberately retains this formula for the existing-policy diagnostic. See PHASE2_STRATEGY_COMPARISON.
+
+## Experimental candidates
+
+`AdaptiveV2Strategy` uses independently controlled directional spread and size responses to public signed aggressive flow. Inventory and toxicity sizing factors multiply, so one reduction cannot overwrite the other. `AdaptiveSideAwareStrategy` uses causally matured eligible fill outcomes to estimate side-specific adverse cost. Both return `QuoteIntent` and are experimental until promotion gates pass. The historical adaptive formula is retained as `ADAPTIVE_CONTROL` for paired comparisons. Parameter and seed manifests accompany the raw experiment outputs.

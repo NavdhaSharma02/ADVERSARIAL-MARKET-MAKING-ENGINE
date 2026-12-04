@@ -56,6 +56,7 @@ export interface Config {
   preserveQueue?: boolean;
   maximumRetainedQuoteAge?: number;
   adaptiveV2?: Record<string, number>;
+  adverseThresholds?: { halveTicks: number; oneUnitTicks: number };
 }
 export interface Level {
   price: number;

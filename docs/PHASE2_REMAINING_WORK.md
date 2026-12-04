@@ -1,7 +1,5 @@
-# Phase II remaining work
+# Phase II continuation status
 
-Resume with II-05. Implement independent feature toggles and validated per-side intentions before economic quote-outcome labels, persistent liquidity, queue-preserving refresh and the two approved candidate policies. Then implement split protection, run screening/training/validation, freeze an eligible winner and apply the promotion gates. Preserve the final split until its predecessor gates pass.
+The historical foundation is preserved in Git and in its original evidence. The continuation implements reference eligibility, causal markout labels, independent quote intentions, both experimental candidates, persistent liquidity, queue retention and protected experiment plans. Core regression and targeted fixtures passed at the corrected scheduler checkpoint. See the engineering log and task tracker for evidence and current status.
 
-Remaining correctness evidence includes an isolated simulator delayed-decision fixture and multi-fill pre-match reference integration fixture. Current markouts retain the original ten-step policy with exact references. Multi-horizon economic censoring and quote-outcome instrumentation are pending. Position notional is a buy admission limit, with no new configured book cancellation policy at this checkpoint.
-
-Arrival-intensity scaling, quantitative dashboard panels and candidate-level technical defense remain pending. Official Yubi tournament integration still requires externally supplied protocol and instrument rules. The within-model findings are evidence for the next review only.
+Corrected screening, training, validation and stress have completed against the corrected source checkpoint. Both candidates failed the public execution-contribution floor. The control is retained and the final seeds remain reserved. Systems measurements, integrated dashboard verification, full documentation renewal and refreshed archives remain in progress. The official tournament protocol and instrument rules remain external dependencies.

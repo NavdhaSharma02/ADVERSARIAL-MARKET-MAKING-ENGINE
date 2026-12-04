@@ -1,5 +1,7 @@
 # Known limitations and boundaries
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 ## External blockers
 - Official Yubi tournament protocol, asset constraints, fees, sequencing, recovery, evaluation data and sandbox access are absent. A local exchange adapter is implemented; tournament compatibility is **unverified**.
 - The PDF says Sunday17:00 IST without a calendar date. Confirm with the coordinator. Repository origin is under NavdhaSharma02; candidate ownership/reviewer access and the final frozen SHA require human confirmation. No push is performed.
@@ -28,3 +30,7 @@ Browser tests/axe and actual desktop/mobile screenshots are preserved; they do n
 ## Phase II foundation
 
 The Phase II foundation does not complete candidate selection, persistent liquidity, economic quote outcomes or new dashboard views. One-sided public marks carry their last observable value and are flagged invalid for new quoting.
+
+## Phase II continuation limitations
+
+The experimental candidates did not meet the public execution-contribution validation gate. The final evaluation split remains reserved, and there is no promoted candidate. Results use synthetic exogenous prices and model-specific liquidity rather than calibrated historical data. The dashboard exposes candidate parameters, reference and attribution summaries, but does not yet expose every market-model parameter, quote omission reason, per-order age or all requested estimator diagnostics. The existing API defaults fix some market parameters. Separate per-opponent latency controls are not exposed in the laboratory. Raw research records provide more detail than the visualizations. Identity and quote-outcome histories can grow with activity. Tests and repeated simulations give empirical evidence rather than formal verification.

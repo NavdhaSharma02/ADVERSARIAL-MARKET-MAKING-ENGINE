@@ -69,9 +69,9 @@ type Publication = {
 
 export function doubledCentMoney(figure: string) {
   const value = BigInt(figure);
-  const units = value < 0n ? -value : value;
-  const fractional = (units % 200n) * 5n;
-  return `${value < 0n ? "−" : ""}${(units / 200n).toLocaleString("en-US")}.${fractional.toString().padStart(3, "0")}`;
+  const units = value < BigInt(0) ? -value : value;
+  const fractional = (units % BigInt(200)) * BigInt(5);
+  return `${value < BigInt(0) ? "−" : ""}${(units / BigInt(200)).toLocaleString("en-US")}.${fractional.toString().padStart(3, "0")}`;
 }
 
 export function AttributionPanel({ data }: { data?: PhaseTwoDiagnostics }) {
@@ -84,7 +84,7 @@ export function AttributionPanel({ data }: { data?: PhaseTwoDiagnostics }) {
     { label: "Active inventory", value: BigInt(metric.activeInventoryCarry2) },
     { label: "Fees", value: -BigInt(metric.fees2) },
   ];
-  let running = 0n;
+  let running = BigInt(0);
   const bars = parts.map((part) => {
     const start = running;
     running += part.value;
@@ -114,7 +114,7 @@ export function AttributionPanel({ data }: { data?: PhaseTwoDiagnostics }) {
           <div className="attribution-row" key={bar.label}>
             <span>{bar.label}</span>
             <div className="attribution-track" aria-hidden="true">
-              <span className={bar.value < 0n ? "loss" : "gain"}
+              <span className={bar.value < BigInt(0) ? "loss" : "gain"}
                 style={{ left: `${100 * (Math.min(bar.start, bar.end) - floor) / width}%`,
                   width: `${100 * Math.abs(bar.end - bar.start) / width}%` }} />
             </div>

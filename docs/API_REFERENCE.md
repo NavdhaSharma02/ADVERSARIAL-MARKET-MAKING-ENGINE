@@ -1,5 +1,7 @@
 # API reference
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 Local synthetic simulation only. Default bind127.0.0.1:8080; Next proxies /api to BACKEND_URL. No authentication is implemented; deploy only on trusted local hosts. Engine money/prices are integer cents, inventory whole units, virtual time is a simulation step. Statistical values are doubles, toxicity0..1. The API does not expose opposing-agent identity or future prices.
 
 | Method / path | Request | Response |
@@ -26,3 +28,7 @@ Optional run/comparison fields: opponentWeights (enum-name weights; empty means 
 ## Phase II foundation
 
 Summary adds marketObservation, publicAttribution, exogenousAttribution, carriedReferenceFills and executionRecordsPerOrderAttempt. Money fields ending in 2 use doubled cents. fillRatio is a compatibility alias; fillRate remains filled units divided by admitted units.
+
+## Phase II additions
+
+`GET /api/phase2` returns the compact, locally generated experiment publication or 404 when absent. `POST /api/run` accepts optional market model, trend direction, independent feature settings and candidate parameters. Live diagnostics include the captured reference, per-side intention and both attribution channels. Exact attribution totals are decimal strings representing doubled cents, avoiding JavaScript integer precision loss. The original request fields remain supported.

@@ -1,5 +1,7 @@
 # Financial mathematics and accounting reference
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 This is a **reference model and proposed specification**, not a claim that the implementation follows these equations. The original AS model permits signed inventory and continuous prices. The teaching ledger below instead uses long-only whole units and integer cents. Any adaptation between them must be identified in code and experiments. See [research](RESEARCH.md) for primary evidence and [the worked tutorial](MARKET_MAKING_FROM_SCRATCH.md) for intuition.
 
 ## Units before formulas
@@ -197,3 +199,7 @@ For N independent held-out scenario outcomes, a sample mean and sample standard 
 ## Phase II foundation
 
 Phase II attribution uses doubled cents: edge equals signed quantity × (reference2 − twice execution cents), carry equals pre-change inventory × reference change, and fees equal twice settled fees. Net equals edge plus carry minus fees. Funded carry and active carry partition carry. The public equity bridge is inventory × (reference2 mod 2) at an exact half cent. Initial funded valuation is exactly 10,000 cents per unit, so the initial bridge is zero.
+
+## Exact-horizon economic labels
+
+A reference in doubled cents preserves half-cent prices. For an execution of quantity `q` at price `p` cents and valid reference `m2` doubled cents, the initial reference contribution uses `q × (m2 − 2p)` for a buy and the opposite sign for a sell. Fees are actual settled fees. The economic markout requires fresh valid reference observations both before the match and exactly at the specified horizon. A missing or terminal observation is censored, never filled from a later point. This learning eligibility is independent from the exact financial attribution identity, which can use a carried reference for valuation.

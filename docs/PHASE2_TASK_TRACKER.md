@@ -7,20 +7,22 @@
 | II-02 | Consistent market observations | PASS |
 | II-03 | Lifecycle and risk contract | PASS |
 | II-04 | Exact P&L attribution | PASS |
-| II-05 | Independent controls and quote intents | NOT_RUN |
-| II-06 | Economic toxicity and quote outcomes | NOT_RUN |
-| II-07 | Persistent liquidity | NOT_RUN |
-| II-08 | Queue preserving refresh | NOT_RUN |
-| II-09 | ADAPTIVE_V2 | NOT_RUN |
-| II-10 | ADAPTIVE_SIDE_AWARE | NOT_RUN |
-| II-11 | Experiment framework and seed protection | NOT_RUN |
-| II-12 | Screening and training | NOT_RUN |
-| II-13 | Validation and candidate freeze | NOT_RUN |
-| II-14 | Held-out final evaluation | NOT_RUN |
-| II-15 | Scalability and systems | PARTIAL |
-| II-16 | Quantitative dashboard | NOT_RUN |
+| II-05 | Independent controls and quote intents | PARTIAL |
+| II-06 | Economic toxicity and quote outcomes | PARTIAL |
+| II-07 | Persistent liquidity | PARTIAL |
+| II-08 | Queue preserving refresh | PARTIAL |
+| II-09 | ADAPTIVE_V2 | PARTIAL |
+| II-10 | ADAPTIVE_SIDE_AWARE | PARTIAL |
+| II-11 | Experiment framework and seed protection | PARTIAL |
+| II-12 | Screening and training | PASS |
+| II-13 | Validation and candidate freeze | PASS — control retained |
+| II-14 | Held-out final evaluation | NOT_RUN — validation gates not met |
+| II-15 | Scalability and systems | PARTIAL — intensity measured, profiling pending |
+| II-16 | Quantitative dashboard | IN_PROGRESS |
 | II-17 | Documentation renewal | PARTIAL |
 | II-18 | Final verification | PARTIAL |
-| II-19 | Review packages | PASS |
+| II-19 | Review packages | IN_PROGRESS |
 
 [Machine-readable evidence and limitations](../results/phase2/task-status.json).
+
+The II-04A continuation fixtures passed in `results/phase2/continuation/checkpoint-b-r2.log`. Statuses II-05 through II-11 remain partial pending final independent verification. Prior review packages remain preserved.

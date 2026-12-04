@@ -1,5 +1,7 @@
 # Deployment and reproducibility
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 Java21, Python3 (for system/report scripts), make, curl or wget (wrapper), and internet for initial Maven artifacts are required for core build. Maven3.9.11 is downloaded by the checked-in Apache wrapper and SHA256-verified. No system Maven or credentials are required. `scripts/env.sh` respects JAVA_HOME and discovers the tested local Temurin installation on this host; on another machine set JAVA_HOME to Java21.
 
 `make run` builds, executes tests, runs a2,000-step synthetic ADAPTIVE/MIXED sample twice, checks equality and saves results/sample.json. `make test` runs unit/property tests and checks submission format. `make benchmark`, `make jmh`, `make profile` produce separate financial/full-engine, JMH and JFR artifacts. Results always state input assumptions. `make server` starts the API; `make dashboard` installs locked frontend dependencies and starts development UI in another terminal. `make demo` invokes `docker compose up --build`. Stop via Ctrl+C and `docker compose down`.

@@ -1,5 +1,7 @@
 # Interview preparation
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 These answers describe AI-assisted code and executed evidence; they do not assert that you have personally reviewed it. Read the linked guides, calculate the examples yourself and run the modification exercises before claiming mastery. Evidence numbers are in BENCHMARKS.md/results rather than memorized marketing claims.
 
 ## Beginner: finance and the first state transition
@@ -84,3 +86,13 @@ These answers describe AI-assisted code and executed evidence; they do not asser
 ## Live modification exercises
 
 Beginner: change fixed spread through StrategyParameters, predict resulting quotes, run StrategiesTest. Intermediate: add a configurable tick5/lot10 exchange and show invalid amendments preserve old priority. Advanced: add a fill-weighted markout alongside quantity weighting, handle end censoring and derive expected values independently. Adversarial: make a cancellation race with an execution, design asynchronous accepted/pending/cancel-requested states and prove reservations remain safe through duplicate/out-of-order reports. Performance: replace an orders() scan only after profiling, retain oracle parity and report allocation/tail changes including regressions.
+
+## Phase II defense questions
+
+**Why distinguish carried marks from learning labels?** A carried mark permits a consistent financial valuation when a book is one-sided. It is not a fresh observation at the designated horizon, so using it as an empirical outcome would introduce stale labels. See `EconomicMarkoutTracker`.
+
+**Why can a candidate show better total P&L and still fail promotion?** In the synthetic validation matrix, both candidates improved mean paired exogenous P&L, but public-reference net execution contribution was below the predeclared floor. Inventory exposure and valuation channel therefore matter. See `results/phase2/continuation/validation/selection-decision.json`.
+
+**Why retain a quote?** An unchanged surviving order keeps its time priority. New quantity cannot inherit that priority. The trade-off is an older quote that can become stale, so age, validity, passivity and risk checks still apply.
+
+**What can be claimed about the final split?** It remains unused because validation did not authorize a freeze. The 30 validation seeds are not held-out final evidence.

@@ -972,6 +972,28 @@ export default function Terminal() {
                           <option value="-1">Negative</option>
                         </select>
                       </label>
+                      {config.strategy === "ADAPTIVE_V2" && ([
+                        ["betaW", "Weighted-touch coefficient", 0.5], ["betaU", "Trend coefficient", 0],
+                        ["inventoryCoefficient", "Inventory coefficient", 0.12], ["volatilityCoefficient", "Volatility coefficient", 1],
+                        ["latencyCoefficient", "Latency coefficient", 0.2], ["defenseCoefficient", "Defense coefficient", 8],
+                        ["minHalfSpread", "Minimum half-spread", 2], ["maxHalfSpread", "Maximum half-spread", 100],
+                        ["baseQuantity", "Candidate base quantity", 5],
+                      ] as const).map(([key, label, defaultValue]) => <label key={key}>{label}
+                        <input type="number" min={0} step="any" value={config.adaptiveV2?.[key] ?? defaultValue}
+                          onChange={(e) => setConfig({...config, adaptiveV2: {
+                            betaW: 0.5, betaU: 0, inventoryCoefficient: 0.12, volatilityCoefficient: 1,
+                            latencyCoefficient: 0.2, defenseCoefficient: 8, minHalfSpread: 2,
+                            maxHalfSpread: 100, baseQuantity: 5, ...config.adaptiveV2, [key]: Number(e.target.value)
+                          }})} />
+                      </label>)}
+                      {config.strategy === "ADAPTIVE_SIDE_AWARE" && ([
+                        ["halveTicks", "Halve size above adverse ticks", 2], ["oneUnitTicks", "One unit above adverse ticks", 4],
+                      ] as const).map(([key, label, defaultValue]) => <label key={key}>{label}
+                        <input type="number" min={0.01} step="any" value={config.adverseThresholds?.[key] ?? defaultValue}
+                          onChange={(e) => setConfig({...config, adverseThresholds: {
+                            halveTicks: 2, oneUnitTicks: 4, ...config.adverseThresholds, [key]: Number(e.target.value)
+                          }})} />
+                      </label>)}
                       <label>Maximum retained quote age
                         <input type="number" min={1} value={config.maximumRetainedQuoteAge ?? 15}
                           onChange={(e) => setConfig({...config, maximumRetainedQuoteAge: Number(e.target.value)})} />

@@ -1,5 +1,7 @@
 # Resume and portfolio
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 Recommended title: **Adversarial Market-Making Engine — Deterministic Java Trading Laboratory**.
 
 One line: Built a Java21 synthetic exchange and inventory-aware market maker with exact accounting, independent risk controls and a connected quantitative research terminal.
@@ -21,3 +23,10 @@ LinkedIn description: “Developed a reproducible Java market microstructure lab
 Skills demonstrated: Java21, collections/algorithms, checked numeric arithmetic, deterministic simulation, risk/accounting models, REST/SSE, React/TypeScript, property tests, JMH/JFR, containerization and technical documentation. Relevant roles: Java backend engineer, trading-systems graduate engineer, software engineer in test, financial-platform engineer and performance-oriented systems developer.
 
 Interview talking points: why opposite open orders cannot be netted for safety; how partial-fill fee rounding changes capital; why future markouts cannot guide past decisions; why LP refresh and competitor latency limit realism; how gzip can break a correct SSE endpoint; and why aggregate P&L does not establish alpha. Use the final measured tables from BENCHMARKS only if you can reproduce them. Do not claim production usage, real-market profitability, tournament rank, formal proof or your personal review of files you have not studied.
+
+## Phase II wording
+
+- Built a deterministic Java market simulator with FIFO matching, independent order-risk checks, exact P&L attribution and fixed-horizon adverse-selection labels.
+- Implemented and evaluated two experimental quoting policies across seeded synthetic regimes and retained the control after both failed a predeclared execution-quality gate.
+
+These statements describe simulated evaluation. They do not imply live trading, tournament placement or personal review beyond the work actually performed.

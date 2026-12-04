@@ -1,5 +1,7 @@
 # Tournament integration boundary
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 **Local simulator only; verified Yubi tournament compatibility is BLOCKED.** The complete assessment supplies no API, schema, instrument, event sequencing or matching rules. Its tournament bonus does not define an implementation protocol. Do not send any real-money orders.
 
 The adapter boundary must normalize public snapshots/events, order submission/cancellation, execution reports, sequence and virtual/exchange time, tick/lot constraints, error recovery and reconciliation. The local adapter delegates matching to the same finite FIFO book used in tests. Core strategies receive public observations and inventory, never opposing-agent identity or latent future price. An official adapter must preserve the independent risk gate and idempotent ledger even if messages duplicate or arrive late.

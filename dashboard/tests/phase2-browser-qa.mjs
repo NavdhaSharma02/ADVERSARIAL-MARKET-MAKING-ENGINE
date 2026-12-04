@@ -1,0 +1,206 @@
+import { chromium } from "playwright";
+import AxeBuilder from "@axe-core/playwright";
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+const out = "../results/phase2/continuation/screenshots";
+await fs.mkdir(out, { recursive: true });
+const browser = await chromium.launch({
+  headless: true,
+  executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
+});
+const context = await browser.newContext({
+  viewport: { width: 1440, height: 1000 },
+});
+const page = await context.newPage();
+const errors = [],
+  checks = [],
+  axe = [];
+page.on("pageerror", (e) => errors.push(e.message));
+const state = async () =>
+  await (await page.request.get("http://127.0.0.1:13000/api/state")).json();
+const waitStatus = async (status) => {
+  for (let i = 0; i < 400; i++) {
+    const s = await state();
+    if (s.status === status) return s;
+    await page.waitForTimeout(50);
+  }
+  throw Error("Timed out waiting for " + status);
+};
+const nav = async (name) => {
+  await page
+    .getByRole("button", { name: new RegExp(name) })
+    .first()
+    .click();
+  await page.getByRole("heading", { name, exact: true }).waitFor();
+};
+try {
+  await page.goto("http://127.0.0.1:13000");
+  await page.getByText("Engine connected", { exact: true }).waitFor();
+  checks.push("REST/SSE connected");
+  await page.getByRole("button", { name: /Reset/ }).click();
+  assert.equal((await state()).status, "IDLE");
+  await nav("Strategy Laboratory");
+  await page.getByLabel("Duration (steps)", { exact: true }).fill("5");
+  await page.waitForTimeout(250);
+  assert.equal(
+    await page.getByRole("button", { name: /Run experiment/ }).isDisabled(),
+    true,
+  );
+  checks.push("invalid configuration blocked");
+  await page.getByLabel("Duration (steps)", { exact: true }).fill("2000");
+  await page.getByLabel("Random seed", { exact: true }).fill("4242");
+  await page.getByLabel("Fee (basis points)", { exact: true }).fill("2");
+  await page.getByLabel("Opposing flow").selectOption("INFORMED");
+  await page.getByLabel("Risk aversion", { exact: true }).fill("0.1");
+  await page.getByRole("button", { name: /Run experiment/ }).click();
+  await waitStatus("RUNNING");
+  await page.getByRole("button", { name: /Pause/ }).click();
+  const paused = await waitStatus("PAUSED");
+  await page.waitForTimeout(120);
+  assert.equal((await state()).snapshot.step, paused.snapshot.step);
+  checks.push("pause holds virtual time");
+  assert.equal(paused.runOptions.riskAversion, 0.1);
+  assert.equal(paused.runOptions.opponentWeights.INFORMED, 1);
+  checks.push("opponent and strategy options reached core");
+  await page.getByRole("button", { name: /Resume/ }).click();
+  await waitStatus("RUNNING");
+  await page.getByRole("button", { name: /Stop/ }).click();
+  const stopped = await waitStatus("STOPPED");
+  assert.equal(stopped.snapshot.reservedCash, 0);
+  assert.equal(stopped.snapshot.reservedInventory, 0);
+  assert.equal(stopped.snapshot.activeOrders.length, 0);
+  checks.push("resume and stop");
+  await nav("Audit Replay");
+  await page.getByRole("button", { name: /Replay in engine/ }).click();
+  const done = await waitStatus("COMPLETED");
+  assert.equal(done.snapshot.step, 2000);
+  checks.push("deterministic engine replay completes");
+  await page.waitForTimeout(500);
+  for (const name of [
+    "Overview",
+    "Live Market",
+    "Strategy Laboratory",
+    "Adversarial Intelligence",
+    "Risk",
+    "Analytics",
+    "Audit Replay",
+  ]) {
+    await nav(name);
+    await page.waitForTimeout(200);
+    assert.equal(await page.locator("h1").innerText(), name);
+    await page.screenshot({
+      path: `${out}/${name.toLowerCase().replaceAll(" ", "-")}.png`,
+      fullPage: true,
+    });
+    const a = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .analyze();
+    axe.push({
+      view: name,
+      violations: a.violations.map((v) => ({
+        id: v.id,
+        impact: v.impact,
+        description: v.description,
+        nodes: v.nodes.length,
+      })),
+    });
+  }
+  checks.push("seven views and actual screenshots");
+  await nav("Overview");
+  const actual = await state();
+  const expected = ((actual.snapshot.equity - 1500000) / 100).toLocaleString(
+    "en-US",
+    { minimumFractionDigits: 2, maximumFractionDigits: 2 },
+  );
+  assert.ok((await page.locator("body").innerText()).includes(expected));
+  checks.push("displayed net P&L reconciles to equity");
+  await nav("Strategy Laboratory");
+  await page.getByLabel("Duration (steps)", { exact: true }).fill("100");
+  await page
+    .getByRole("button", { name: "Compare all five strategies" })
+    .click();
+  await page
+    .getByText("Actual engine summaries", { exact: false })
+    .first()
+    .waitFor()
+    .catch(() => {});
+  await page.waitForFunction(
+    () => document.body.innerText.includes("Final equity"),
+    { timeout: 30000 },
+  );
+  checks.push("five strategy comparison");
+  await nav("Audit Replay");
+  const slider = page.getByRole("slider");
+  await slider.fill("0");
+  checks.push("historical snapshot slider");
+  const search = page.getByPlaceholder(/Search|Filter/i);
+  if (await search.count()) {
+    await search.first().fill("REJECT");
+    checks.push("event search");
+    await search.first().fill("");
+  }
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Export JSON/ }).click();
+  const file = await download;
+  const location = await file.path();
+  const exported = JSON.parse(await fs.readFile(location, "utf8"));
+  assert.ok(exported.snapshot);
+  checks.push("actual JSON export");
+  for (const [width, height] of [
+    [375, 812],
+    [768, 1024],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await nav("Overview");
+    await page.screenshot({
+      path: `${out}/overview-${width}.png`,
+      fullPage: true,
+    });
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > innerWidth + 2,
+    );
+    assert.equal(overflow, false);
+    checks.push(`responsive ${width}px no document overflow`);
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.context().setOffline(true);
+  await page.reload().catch(() => {});
+  await page.context().setOffline(false);
+  await page.goto("http://127.0.0.1:13000");
+  await page.route("**/api/**", (r) => r.abort());
+  await page.reload();
+  await page
+    .getByText(/disconnected|Cannot load engine state|Connection lost/i)
+    .first()
+    .waitFor({ timeout: 15000 });
+  checks.push("disconnected/error state");
+  await page.screenshot({ path: `${out}/disconnected.png`, fullPage: true });
+  assert.deepEqual(errors, []);
+  const report = {
+    timestamp: new Date().toISOString(),
+    checks,
+    consoleErrors: errors,
+    accessibility: axe,
+    visualRegression:
+      "INCONCLUSIVE: first captured baseline; no previous baseline",
+    manualScreenReader: "not performed",
+    vitals: "not benchmarked",
+    verdict: axe.some((a) => a.violations.length) ? "SHIP WITH FIXES" : "SHIP",
+  };
+  await fs.writeFile(
+    "../results/phase2/continuation/browser-qa.json",
+    JSON.stringify(report, null, 2),
+  );
+  console.log(JSON.stringify(report, null, 2));
+} catch (e) {
+  await page
+    .screenshot({ path: `${out}/qa-failure.png`, fullPage: true })
+    .catch(() => {});
+  await fs.writeFile(
+    "../results/phase2/continuation/browser-qa-failure.json",
+    JSON.stringify({ checks, errors, error: String(e) }, null, 2),
+  );
+  throw e;
+} finally {
+  await browser.close();
+}

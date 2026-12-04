@@ -13,3 +13,13 @@ All 279 scenario rows and six scale rows reconcile at zero doubled cents on both
 The corrected ADAPTIVE policy remains below funded hold on average on the exogenous reference. The informed-label classifier recorded zero true positives and 9,123 false negatives on its 45 primary rows. The same counts occur in the Phase I primary adaptive rows. This says nothing about a future economic-outcome detector.
 
 The [attribution summary](../results/phase2/attribution-summary.json) has per-regime results, execution edge, funded carry, active carry, fees and excess. [Raw rows](../results/phase2/existing-strategy-benchmark.json) include latency, markouts, risk and each channel. Candidate confidence intervals, training, validation and final evaluation are NOT_RUN.
+
+## Corrected continuation validation
+
+At simulation source checkpoint `4ad0924`, the corrected validation matrix contains 540 runs for each policy across 30 validation seeds, nine regimes and two market models. Both attribution channels and exogenous path fingerprints passed the driver's checks. Average exogenous P&L was −50.67 currency units for `ADAPTIVE_CONTROL`, 2.11 for `ADAPTIVE_V2` and −10.14 for `ADAPTIVE_SIDE_AWARE`. Mean paired advantages were 52.78 and 40.53 units respectively. Their seed-block bootstrap 95% intervals were [48.84, 56.67] and [35.43, 45.83].
+
+The promotion gate also requires the public-reference net execution contribution to stay within 0.05 units of control. Its mean was 15.52 units for control, 8.36 for `ADAPTIVE_V2` and 8.76 for `ADAPTIVE_SIDE_AWARE`. Both candidates failed that predeclared floor. The recorded decision is `RETAIN_CONTROL`, and final seeds 30001–30100 were not accessed. These are synthetic validation results, not evidence of real-market profitability. Machine-readable rows and the exact gate decision are in `results/phase2/continuation/validation`.
+
+## Feature ablations
+
+The completed ablation matrix has 1,440 training-seed runs and includes positive and negative persistent-trend environments. With default candidate parameters, mean exogenous P&L for `ADAPTIVE_V2` was −164.81 units versus −228.09 when directional defense and toxicity sizing were disabled. `ADAPTIVE_SIDE_AWARE` averaged −132.83 versus −311.14 with its empirical estimator disabled. These are descriptive, within-model development comparisons across 120 runs per setting. The raw paired outcomes, scenario composition and parameter manifests must be examined before drawing broader conclusions.

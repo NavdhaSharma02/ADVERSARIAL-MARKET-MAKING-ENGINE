@@ -1,5 +1,7 @@
 # Benchmarks and empirical evidence
 
+> Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
+
 All outcomes are **synthetic**. No investment, tournament or production-performance claim follows. Raw configurations and results are preserved in results/.
 
 ## Method and environment
@@ -81,3 +83,11 @@ Reproduce with make benchmark, make jmh and make profile separately. make charts
 ## Phase II foundation
 
 The above benchmark is historical Phase I evidence. Phase II repeats its scenarios with corrected observations and exact attribution. TRENDING supplied 85.2% of the historical ADAPTIVE-minus-FIXED mean advantage. The original calibration candidate was not used as the default in the primary benchmark. See PHASE2_EXPERIMENT_RESULTS.
+
+## Phase II continuation
+
+Validation results and the predeclared retain-control decision are in `PHASE2_EXPERIMENT_RESULTS.md`. They are synthetic and use validation seeds, not the reserved final split. The ablation artifact contains 1,440 runs on training seeds with default candidate configurations. It isolates individual feature settings within the simulator and does not establish causal performance in a real market.
+
+The fixed-duration systems matrix used 2,000 steps, five seeds per cell and one worker. Median actual opposing arrivals increased from 2,000 to 10,000 and 20,000 at 1×, 5× and 10×. Median full-step throughput for refresh liquidity was 33,722, 30,460 and 29,439 steps/s. Persistent liquidity measured 31,042, 30,185 and 23,904 steps/s. These are observed end-to-end simulation step rates, not exchange order latency or JMH microbenchmarks. Raw per-run timings, p95/p99 samples, allocation observations and submission counts are in `results/phase2/continuation/systems`. Other local services were present and the machine was not dedicated, so figures are environment-specific.
+
+A versioned JMH run used three one-second warmups, five one-second measurements and two forks for each operation. Mean times were 1,525.10 µs per 100-step complete simulation, 0.455 µs per FIFO match and 0.0797 µs per ledger round trip. These are microbenchmark measurements under the recorded JMH setup, not end-to-end network latency. Full raw iterations and JVM metadata are in `results/phase2/continuation/jmh.json` and `jmh.log`.
