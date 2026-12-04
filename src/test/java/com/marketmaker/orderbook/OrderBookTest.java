@@ -169,4 +169,26 @@ class OrderBookTest {
     b.submit(Order.limit("b", "B", Side.SELL, 101, 1, 100), 10);
     b.verify();
   }
+
+  @Test
+  void expiredReplacementLeavesOriginalIntact() {
+    var book = new OrderBook();
+    book.submit(Order.limit("original", "M", Side.BUY, 100, 1, 20), 1);
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> book.amend("original", "M", Order.limit("replacement", "M", Side.BUY, 101, 1, 5), 5));
+    assertEquals(100, book.best(Side.BUY));
+    assertEquals("original", book.orders().getFirst().order().id());
+  }
+
+  @Test
+  void expiredOriginalCannotBeAmended() {
+    var book = new OrderBook();
+    book.submit(Order.limit("original", "M", Side.BUY, 100, 1, 5), 1);
+    assertThrows(
+        IllegalArgumentException.class,
+        () ->
+            book.amend("original", "M", Order.limit("replacement", "M", Side.BUY, 101, 1, 20), 5));
+    assertEquals(java.util.List.of("original"), book.expire(5));
+  }
 }

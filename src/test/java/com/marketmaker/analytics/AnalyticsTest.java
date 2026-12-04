@@ -49,4 +49,17 @@ class AnalyticsTest {
     assertTrue(e.signedFlow() > .9);
     assertTrue(e.score() >= 0 && e.score() <= 1);
   }
+
+  @Test
+  void markoutUsesRecordedPreMatchHalfCentReference() {
+    var tracker = new MarkoutTracker(10);
+    tracker.fillExact("first", 1, Side.BUY, 9999, 2, 1, 19999);
+    tracker.fillExact("second", 1, Side.BUY, 9998, 1, 1, 19999);
+    tracker.markExact(11, 19997);
+    assertEquals(2, tracker.recent().size());
+    assertEquals(-1.0, tracker.recent().getFirst().selection(), 0.0);
+    assertEquals(-1.0, tracker.recent().getLast().selection(), 0.0);
+    assertEquals(-1.0, tracker.recent().getFirst().net(), 0.0);
+    assertEquals(-0.5, tracker.recent().getLast().net(), 0.0);
+  }
 }

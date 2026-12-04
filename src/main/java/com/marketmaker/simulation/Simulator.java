@@ -6,6 +6,7 @@ import com.marketmaker.adversarial.OpponentConfig;
 import com.marketmaker.adversarial.OpponentModel;
 import com.marketmaker.analytics.MarkoutTracker;
 import com.marketmaker.analytics.OnlineStatistics;
+import com.marketmaker.analytics.PnlAttributionTracker;
 import com.marketmaker.analytics.ToxicityMonitor;
 import com.marketmaker.domain.*;
 import com.marketmaker.events.EventJournal;
@@ -30,6 +31,10 @@ public final class Simulator {
   private final SplittableRandom priceRandom, flowRandom, liquidityRandom;
   private final ExchangeAdapter book = new MatchingEngine();
   private final Ledger ledger = new Ledger(1_000_000, 50, START_PRICE);
+  private final PnlAttributionTracker publicAttribution =
+      new PnlAttributionTracker(ledger.cash(), ledger.inventory(), 2 * START_PRICE);
+  private final PnlAttributionTracker exogenousAttribution =
+      new PnlAttributionTracker(ledger.cash(), ledger.inventory(), 2 * START_PRICE);
   private final RiskManager risk;
   private final FillProcessor fillProcessor;
   private final MarketMakingStrategy strategy;
@@ -56,6 +61,11 @@ public final class Simulator {
   private int step;
   private long exchangeSubmissions, acceptedOrderQuantity;
   private long id, orders, rejections, fills, volume, totalSpread, quoteObservations;
+  private long observationSequence;
+  private long carriedReferenceFills;
+  private ReferencePrice publicReference =
+      new ReferencePrice(2 * START_PRICE, 0, 0, false, "FUNDED_INITIAL");
+  private MarketObservation observation;
   private long lastObservationMid = START_PRICE;
   private long mid = START_PRICE, previousEquity = 1_500_000;
   private double fair = START_PRICE, observedVol = 1, toxicity, imbalance, trend, maxDrawdown;
@@ -89,6 +99,7 @@ public final class Simulator {
     strategy = Strategies.create(config.strategy(), strategyOptions, parameters);
     replenish();
     audit("START", "Seed " + config.seed() + "; price/cash in cents; quantity in units");
+    measureBook();
     verify();
     current = buildSnapshot();
     history.add(current);
@@ -132,6 +143,7 @@ public final class Simulator {
       audit("SHOCK", "Exogenous price jump");
     }
     fair = Math.max(100, Math.min(1_000_000, fair + drift + normal() * sigma));
+    exogenousAttribution.onReferenceChange(Math.round(2 * fair));
   }
 
   private void replenish() {
@@ -146,19 +158,32 @@ public final class Simulator {
     for (int level = 0; level < 5; level++) {
       long qty = liquidity + liquidityRandom.nextInt(Math.max(1, liquidity));
       long offset = 2 + level * 3;
-      consume(
-          book.submit(
-              Order.limit(
-                  nextId("L"), EXTERNAL, Side.BUY, Math.max(1, center - offset), qty, step + 2L),
-              step));
-      consume(
-          book.submit(
-              Order.limit(nextId("L"), EXTERNAL, Side.SELL, center + offset, qty, step + 2L),
-              step));
+      submit(
+          Order.limit(
+              nextId("L"), EXTERNAL, Side.BUY, Math.max(1, center - offset), qty, step + 2L));
+      submit(Order.limit(nextId("L"), EXTERNAL, Side.SELL, center + offset, qty, step + 2L));
     }
   }
 
-  private void consume(OrderBook.Submission submission) {
+  private OrderBook.Submission submit(Order order) {
+    ReferencePrice reference = observeReference();
+    OrderBook.Submission submission = book.submit(order, step);
+    consume(submission, reference);
+    return submission;
+  }
+
+  private ReferencePrice observeReference() {
+    return observeReference(book.best(Side.BUY), book.best(Side.SELL));
+  }
+
+  private ReferencePrice observeReference(long bid, long ask) {
+    publicReference =
+        ReferencePrice.fromTouch(bid, ask, step, ++observationSequence, publicReference);
+    publicAttribution.onReferenceChange(publicReference.doubledCents());
+    return publicReference;
+  }
+
+  private void consume(OrderBook.Submission submission, ReferencePrice reference) {
     exchangeSubmissions++;
     for (Execution e : submission.executions()) {
       boolean maker = e.makerOwner().equals(OURS),
@@ -169,15 +194,15 @@ public final class Simulator {
             fillProcessor
                 .apply(e)
                 .orElseThrow(() -> new IllegalStateException("duplicate exchange execution"));
-        spreadCapture += (side == Side.BUY ? mid - e.price() : e.price() - mid) * e.quantity();
-        markouts.fill(
-            e.id(),
-            step,
-            side,
-            e.price(),
-            e.quantity(),
-            Money.fee(Money.notional(e.price(), e.quantity()), config.feeBps()),
-            mid);
+        long fee = Money.fee(Money.notional(e.price(), e.quantity()), config.feeBps());
+        publicAttribution.onFill(e.id(), side, e.price(), e.quantity(), fee);
+        exogenousAttribution.onFill(e.id(), side, e.price(), e.quantity(), fee);
+        if (!reference.valid()) carriedReferenceFills++;
+        double exactMid = reference.doubledCents() / 2.0;
+        spreadCapture +=
+            (side == Side.BUY ? exactMid - e.price() : e.price() - exactMid) * e.quantity();
+        markouts.fillExact(
+            e.id(), step, side, e.price(), e.quantity(), fee, reference.doubledCents());
         fills++;
         volume = Math.addExact(volume, e.quantity());
         audit("FILL", side + " " + e.quantity() + " @ " + e.price() + " (" + e.id() + ")");
@@ -220,9 +245,8 @@ public final class Simulator {
       return;
     }
     try {
-      var result = book.submit(order, step);
+      var result = submit(order);
       acceptedOrderQuantity = Math.addExact(acceptedOrderQuantity, qty);
-      consume(result);
       if (!result.status().equals("OPEN")) risk.release(order.id());
       audit("ORDER", order.id() + " " + side + " " + qty + " @ " + price);
     } catch (RuntimeException ex) {
@@ -247,31 +271,24 @@ public final class Simulator {
       long bestAsk = book.best(Side.SELL), bestBid = book.best(Side.BUY);
       if (bestAsk > 0) bid = Math.min(bid, bestAsk - 1);
       if (bestBid > 0) ask = Math.max(ask, bestBid + 1);
-      consume(
-          book.submit(
-              Order.limit(
-                  nextId("C"), "COMPETITOR", Side.BUY, Math.max(1, bid), f.quantity(), step + 12L),
-              step));
-      consume(
-          book.submit(
-              Order.limit(
-                  nextId("C"),
-                  "COMPETITOR",
-                  Side.SELL,
-                  Math.max(bid + 1, ask),
-                  f.quantity(),
-                  step + 12L),
-              step));
+      submit(
+          Order.limit(
+              nextId("C"), "COMPETITOR", Side.BUY, Math.max(1, bid), f.quantity(), step + 12L));
+      submit(
+          Order.limit(
+              nextId("C"),
+              "COMPETITOR",
+              Side.SELL,
+              Math.max(bid + 1, ask),
+              f.quantity(),
+              step + 12L));
       audit("COMPETITOR_QUOTE", "Two-sided competing maker updated public quotes");
       return;
     }
     if (f.spoof()) {
       long price = f.side() == Side.BUY ? Math.max(1, mid - 2) : mid + 2;
       String orderId = nextId("S");
-      consume(
-          book.submit(
-              Order.limit(orderId, "SPOOFER", f.side(), price, config.liquidity() * 8L, step + 1L),
-              step));
+      submit(Order.limit(orderId, "SPOOFER", f.side(), price, config.liquidity() * 8L, step + 1L));
       // Apparent displayed depth is publicly observed before cancellation; no fabricated execution.
       measureBook();
       book.cancel(orderId, "SPOOFER");
@@ -279,34 +296,46 @@ public final class Simulator {
     }
     int count = f.burst() ? 4 : 1;
     for (int i = 0; i < count; i++)
-      consume(book.submit(Order.market(nextId("X"), "FLOW", f.side(), f.quantity()), step));
+      submit(Order.market(nextId("X"), "FLOW", f.side(), f.quantity()));
   }
 
   private void measureBook() {
     long bid = book.best(Side.BUY), ask = book.best(Side.SELL);
-    if (bid > 0 && ask > 0) {
-      long next = bid + (ask - bid) / 2;
-      mid = next;
-    }
-    long buy = book.depth(Side.BUY, 5).stream().mapToLong(OrderBook.Level::quantity).sum(),
-        sell = book.depth(Side.SELL, 5).stream().mapToLong(OrderBook.Level::quantity).sum();
+    var bids = book.depth(Side.BUY, 5);
+    var asks = book.depth(Side.SELL, 5);
+    long buy = bids.stream().mapToLong(OrderBook.Level::quantity).sum();
+    long sell = asks.stream().mapToLong(OrderBook.Level::quantity).sum();
+    ReferencePrice reference = observeReference(bid, ask);
+    mid = reference.doubledCents() / 2;
     imbalance = buy + sell == 0 ? 0 : (buy - sell) / (double) (buy + sell);
+    observation =
+        new MarketObservation(
+            bid,
+            ask,
+            bids.isEmpty() ? 0 : bids.getFirst().quantity(),
+            asks.isEmpty() ? 0 : asks.getFirst().quantity(),
+            imbalance,
+            step,
+            observationSequence,
+            reference);
+  }
+
+  public MarketObservation marketObservation() {
+    return observation;
   }
 
   private PublicMarket observedMarket() {
-    var bid = book.depth(Side.BUY, 1);
-    var ask = book.depth(Side.SELL, 1);
     return new PublicMarket(
-        step,
+        observation.step(),
         mid,
-        book.best(Side.BUY),
-        book.best(Side.SELL),
+        observation.bestBid(),
+        observation.bestAsk(),
         observedVol,
         imbalance,
         toxicity,
         trend,
-        bid.isEmpty() ? 0 : bid.getFirst().quantity(),
-        ask.isEmpty() ? 0 : ask.getFirst().quantity(),
+        observation.bidQuantity(),
+        observation.askQuantity(),
         Money.fee(mid, config.feeBps()),
         config.latencySteps());
   }
@@ -328,13 +357,15 @@ public final class Simulator {
     } else {
       while (!pending.isEmpty() && pending.peekFirst().due() <= step)
         deliver(pending.removeFirst());
-      if (step == 1 || step % 5 == 0) {
+      measureBook();
+      if (observation.twoSided() && (step == 1 || step % 5 == 0)) {
         Quote q = strategy.quote(observedMarket(), ledger.inventory(), config.steps() - step);
         pending.addLast(new Pending(step + config.latencySteps(), step, q));
       }
       while (!pending.isEmpty() && pending.peekFirst().due() <= step)
         deliver(pending.removeFirst());
     }
+    measureBook();
     flow();
     measureBook();
     double delta = mid - lastObservationMid;
@@ -358,7 +389,7 @@ public final class Simulator {
       if (detected) falsePositives++;
       else trueNegatives++;
     }
-    markouts.mark(step, mid);
+    markouts.markExact(step, observation.reference().doubledCents());
     totalInventory += ledger.inventory();
     maxInventory = Math.max(maxInventory, ledger.inventory());
     if (ledger.inventory() >= 180) nearLimitSteps++;
@@ -382,6 +413,7 @@ public final class Simulator {
       audit("RECONCILE", "Final book, reservations and ledger reconciled");
       finalized = true;
     }
+    measureBook();
     verify();
     current = buildSnapshot();
     int stride = Math.max(1, (config.steps() + 1997) / 1998);
@@ -399,6 +431,7 @@ public final class Simulator {
     cancelOurOrders("emergency stop");
     pending.clear();
     audit("STOP", "Accepted orders canceled and intentions cleared");
+    measureBook();
     verify();
     finalized = true;
     current = buildSnapshot();
@@ -420,6 +453,8 @@ public final class Simulator {
   private void verify() {
     book.verify();
     ledger.verify(mid);
+    publicAttribution.verify(ledger.cash(), ledger.inventory());
+    exogenousAttribution.verify(ledger.cash(), ledger.inventory());
     risk.verify(ledger, book.orders(), OURS);
   }
 
@@ -517,6 +552,10 @@ public final class Simulator {
             "fixedHalfSpread",
             parameters.fixedHalfSpread()));
     s.put("markouts", markouts.summary());
+    s.put("marketObservation", observation);
+    s.put("publicAttribution", publicAttribution.snapshot());
+    s.put("exogenousAttribution", exogenousAttribution.snapshot());
+    s.put("carriedReferenceFills", carriedReferenceFills);
     Map<String, Object> detection = new LinkedHashMap<>();
     detection.put("threshold", .55);
     detection.put(
@@ -540,8 +579,9 @@ public final class Simulator {
     s.put("nearLimitFraction", step == 0 ? null : nearLimitSteps / (double) step);
     s.put(
         "fillRatioDefinition",
-        "execution records / admitted arrival attempts; may exceed one under partial fills");
-    s.put("fillRatio", orders == 0 ? null : fills / (double) orders);
+        "execution records / order attempts; may exceed one under partial fills");
+    s.put("executionRecordsPerOrderAttempt", orders == 0 ? null : fills / (double) orders);
+    s.put("fillRatio", s.get("executionRecordsPerOrderAttempt"));
     s.put("completedSteps", step);
     s.put("stoppedEarly", stopped);
     s.put("initialEquity", ledger.initialEquity());

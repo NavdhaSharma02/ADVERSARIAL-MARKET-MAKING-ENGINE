@@ -23,7 +23,7 @@ public final class MarkoutTracker {
       long price,
       long quantity,
       long fee,
-      long reference) {}
+      long reference2) {}
 
   private final int horizon;
   private final Deque<Pending> pending = new ArrayDeque<>();
@@ -38,17 +38,28 @@ public final class MarkoutTracker {
 
   public void fill(
       String id, long time, Side side, long price, long quantity, long fee, long reference) {
+    fillExact(id, time, side, price, quantity, fee, Math.multiplyExact(reference, 2));
+  }
+
+  public void fillExact(
+      String id, long time, Side side, long price, long quantity, long fee, long reference2) {
     pending.addLast(
-        new Pending(id, Math.addExact(time, horizon), time, side, price, quantity, fee, reference));
+        new Pending(
+            id, Math.addExact(time, horizon), time, side, price, quantity, fee, reference2));
   }
 
   public void mark(long time, long mid) {
+    markExact(time, Math.multiplyExact(mid, 2));
+  }
+
+  public void markExact(long time, long midpoint2) {
+    double mid = midpoint2 / 2.0;
     while (!pending.isEmpty() && pending.peekFirst().due() <= time) {
       var p = pending.removeFirst();
       double sign = p.side() == Side.BUY ? 1 : -1;
       double g = sign * (mid - p.price()),
           n = g - p.fee() / (double) p.quantity(),
-          sel = sign * (mid - p.reference());
+          sel = sign * (mid - p.reference2() / 2.0);
       gross += g * p.quantity();
       net += n * p.quantity();
       selection += sel * p.quantity();

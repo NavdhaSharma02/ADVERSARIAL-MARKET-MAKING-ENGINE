@@ -135,7 +135,9 @@ public final class OrderBook {
     Entry old = live.get(id);
     if (old == null || !old.order.owner().equals(owner))
       throw new IllegalArgumentException("unknown order");
-    if (!replacement.owner().equals(owner)
+    if (old.order.expiresAt() <= now
+        || replacement.expiresAt() <= now
+        || !replacement.owner().equals(owner)
         || replacement.side() != old.order.side()
         || used.contains(replacement.id())
         || now < lastTime

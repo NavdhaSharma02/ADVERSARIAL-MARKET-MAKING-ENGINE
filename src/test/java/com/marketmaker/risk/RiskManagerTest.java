@@ -112,4 +112,19 @@ class RiskManagerTest {
     org.junit.jupiter.api.Assertions.assertEquals(0, r.reservedInventory());
     org.junit.jupiter.api.Assertions.assertEquals(1, l.inventory());
   }
+
+  @Test
+  void markedNotionalCanBreachWithoutNewOrderAndBuyIsRejected() {
+    var ledger = new Ledger(10000, 10, 100);
+    var risk =
+        new RiskManager(
+            new RiskManager.Limits(200, 20, 8, 30, 20, 50, .15, .08, 10000, 1000),
+            0,
+            ledger.initialEquity());
+    assertEquals(1000, risk.worstCasePositionNotional(ledger, 100));
+    assertEquals(1100, risk.worstCasePositionNotional(ledger, 110));
+    assertFalse(risk.reserve(Order.limit("b", "MM", Side.BUY, 110, 1, 20), ledger, 110, 1, 1));
+    assertEquals("POSITION_NOTIONAL", risk.status());
+    assertTrue(risk.reserve(Order.limit("s", "MM", Side.SELL, 110, 1, 20), ledger, 110, 1, 1));
+  }
 }

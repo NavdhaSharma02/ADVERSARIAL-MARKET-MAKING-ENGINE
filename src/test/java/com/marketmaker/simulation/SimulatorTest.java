@@ -97,4 +97,50 @@ class SimulatorTest {
     immediate.stop();
     assertNull(immediate.run().summary().get("sharpe"));
   }
+
+  @Test
+  void coherentObservationsAndTwoAttributionChannelsReconcileThroughoutRun() {
+    var sim =
+        new Simulator(new SimulationConfig(44, 120, "FIXED", "LOW_LIQUIDITY", 4, 1, 5, 2, true));
+    long priorSequence = sim.marketObservation().eventSequence();
+    while (!sim.finished()) {
+      var snapshot = sim.step();
+      var observation = sim.marketObservation();
+      assertTrue(observation.eventSequence() > priorSequence);
+      priorSequence = observation.eventSequence();
+      assertEquals(snapshot.bestBid(), observation.bestBid());
+      assertEquals(snapshot.bestAsk(), observation.bestAsk());
+      if (observation.twoSided()) {
+        assertEquals(
+            observation.bestBid() + observation.bestAsk(), observation.reference().doubledCents());
+        assertEquals(0, observation.referenceAge());
+      }
+      for (String channel : java.util.List.of("publicAttribution", "exogenousAttribution")) {
+        var attribution =
+            (com.marketmaker.analytics.AttributionSnapshot) sim.metrics().get(channel);
+        assertEquals(0, attribution.residual2());
+        assertEquals(snapshot.cash(), attribution.cash());
+        assertEquals(snapshot.inventory(), attribution.inventory());
+        if (channel.equals("publicAttribution")) {
+          assertEquals(
+              attribution.markedEquity2(),
+              2 * snapshot.equity() + attribution.legacyEquityBridge2());
+        }
+      }
+    }
+  }
+
+  @Test
+  void oneSidedBookRetainsTheLastPublicHalfCentReference() {
+    var initial = new ReferencePrice(20000, 0, 0, false, "FUNDED_INITIAL");
+    var fresh = ReferencePrice.fromTouch(9999, 10000, 4, 12, initial);
+    assertEquals(19999, fresh.doubledCents());
+    assertTrue(fresh.valid());
+    var stale = ReferencePrice.fromTouch(0, 10001, 5, 13, fresh);
+    assertFalse(stale.valid());
+    assertEquals(19999, stale.doubledCents());
+    assertEquals(4, stale.observedStep());
+    assertEquals(12, stale.eventSequence());
+    assertEquals("CARRIED_FORWARD", stale.source());
+  }
 }
