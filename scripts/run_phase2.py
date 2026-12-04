@@ -102,7 +102,8 @@ def specs(revision, stage, policies, scenario_cells, seeds=None, steps=2000):
                                   defenseEnabled=True)
                 simulation.update(simulation_overrides)
                 market = dict(model=model, cancellationProbability=.10, externalTtl=30,
-                              repricingTicks=8, arrivalsPerStep=1, trendDirection=None)
+                              repricingTicks=8, arrivalsPerStep=1, trendDirection=None,
+                              competitorPlacementLatency=None, competitorCancellationLatency=None)
                 market.update(market_overrides)
                 yield dict(id=f"{label}/{cell}/{seed}", cell=cell, revision=revision,
                            simulation=simulation, opponents=dict(weights=weights, quantityMultiplier=1),
