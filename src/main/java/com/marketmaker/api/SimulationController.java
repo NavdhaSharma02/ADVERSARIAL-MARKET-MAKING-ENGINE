@@ -33,7 +33,8 @@ public final class SimulationController {
 
   @PostMapping("/run")
   public DashboardState run(@RequestBody RunRequest request) {
-    return service.start(request.config(), request.opponents(), request.parameters());
+    return service.start(
+        request.config(), request.opponents(), request.parameters(), request.options());
   }
 
   public record Control(String action) {}
@@ -95,11 +96,7 @@ public final class SimulationController {
                 "strategy",
                 strategy,
                 "summary",
-                new Simulator(
-                        candidate,
-                        opponents,
-                        StrategyOptions.defaults(c.defenseEnabled()),
-                        parameters)
+                new Simulator(candidate, opponents, request.options(), parameters)
                     .run()
                     .summary()));
       }

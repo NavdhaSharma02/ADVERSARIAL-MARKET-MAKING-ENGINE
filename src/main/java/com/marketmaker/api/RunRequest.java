@@ -21,7 +21,32 @@ public record RunRequest(
     Double riskAversion,
     Double arrivalDecay,
     Integer baseSize,
-    Double fixedHalfSpread) {
+    Double fixedHalfSpread,
+    Boolean weightedTouch,
+    Boolean trendAdjustment,
+    Boolean inventorySkew,
+    Boolean volatilitySpread,
+    Boolean directionalDefense,
+    Boolean toxicitySizing,
+    Boolean empiricalAdverseSelection,
+    Boolean preserveQueue) {
+  public StrategyOptions options() {
+    return new StrategyOptions(
+        defaultTo(inventorySkew, true),
+        defaultTo(volatilitySpread, true),
+        defenseEnabled,
+        defaultTo(trendAdjustment, defenseEnabled),
+        defaultTo(weightedTouch, defenseEnabled),
+        defaultTo(directionalDefense, defenseEnabled),
+        defaultTo(toxicitySizing, defenseEnabled),
+        defaultTo(empiricalAdverseSelection, false),
+        defaultTo(preserveQueue, false));
+  }
+
+  private static boolean defaultTo(Boolean value, boolean fallback) {
+    return value == null ? fallback : value;
+  }
+
   public SimulationConfig config() {
     return new SimulationConfig(
         seed, steps, strategy, regime, latencySteps, feeBps, volatility, liquidity, defenseEnabled);

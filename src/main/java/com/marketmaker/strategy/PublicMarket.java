@@ -16,7 +16,51 @@ public record PublicMarket(
     long bestBidQuantity,
     long bestAskQuantity,
     double feePerUnit,
-    int latencySteps) {
+    int latencySteps,
+    long referenceMid2,
+    boolean referenceValid,
+    long referenceAgeSteps,
+    long referenceSequence,
+    double signedAggressiveFlow,
+    double buyAdverseCents,
+    double sellAdverseCents) {
+  public PublicMarket(
+      long time,
+      long mid,
+      long bestBid,
+      long bestAsk,
+      double volatility,
+      double imbalance,
+      double toxicity,
+      double trend,
+      long bestBidQuantity,
+      long bestAskQuantity,
+      double feePerUnit,
+      int latencySteps) {
+    this(
+        time,
+        mid,
+        bestBid,
+        bestAsk,
+        volatility,
+        imbalance,
+        toxicity,
+        trend,
+        bestBidQuantity,
+        bestAskQuantity,
+        feePerUnit,
+        latencySteps,
+        bestBid > 0 && bestAsk > bestBid
+            ? Math.addExact(bestBid, bestAsk)
+            : Math.multiplyExact(2, mid),
+        bestBid > 0 && bestAsk > bestBid,
+        0,
+        0,
+        0,
+        0,
+        0);
+  }
+
   public PublicMarket(
       long time,
       long mid,

@@ -3,8 +3,41 @@ package com.marketmaker.strategy;
 import java.util.Set;
 
 public final class Strategies {
-  public static final Set<String> NAMES =
+  public static final Set<String> LEGACY =
       Set.of("FIXED", "INVENTORY", "VOLATILITY", "AVELLANEDA", "ADAPTIVE");
+  public static final Set<String> NAMES =
+      Set.of(
+          "FIXED",
+          "INVENTORY",
+          "VOLATILITY",
+          "AVELLANEDA",
+          "ADAPTIVE",
+          "ADAPTIVE_CONTROL",
+          "ADAPTIVE_V2",
+          "ADAPTIVE_SIDE_AWARE");
+
+  public static boolean candidate(String name) {
+    return "ADAPTIVE_V2".equals(name) || "ADAPTIVE_SIDE_AWARE".equals(name);
+  }
+
+  public static QuoteIntentStrategy intentStrategy(
+      String name,
+      StrategyOptions options,
+      StrategyParameters parameters,
+      AdaptiveV2Parameters candidateA,
+      AdaptiveSideAwareStrategy.Thresholds candidateB,
+      int feeBps) {
+    return switch (name) {
+      case "ADAPTIVE_V2" -> new AdaptiveV2Strategy(candidateA, options, feeBps, 1, 1);
+      case "ADAPTIVE_SIDE_AWARE" ->
+          new AdaptiveSideAwareStrategy(parameters, options, feeBps, 1, 1, candidateB);
+      default -> {
+        var legacy = create(name, options, parameters);
+        yield (market, inventory, remaining) ->
+            QuoteIntent.from(legacy.quote(market, inventory, remaining));
+      }
+    };
+  }
 
   private Strategies() {}
 
@@ -21,13 +54,15 @@ public final class Strategies {
       String name, StrategyOptions options, StrategyParameters parameters) {
     java.util.Objects.requireNonNull(options);
     java.util.Objects.requireNonNull(parameters);
-    if (!NAMES.contains(name)) throw new IllegalArgumentException("unknown strategy: " + name);
+    if (!LEGACY.contains(name) && !"ADAPTIVE_CONTROL".equals(name))
+      throw new IllegalArgumentException("unknown strategy: " + name);
+    String policy = "ADAPTIVE_CONTROL".equals(name) ? "ADAPTIVE" : name;
     return (m, inventory, remaining) -> {
       double sigma = Math.max(0.5, m.volatility()),
           center = m.mid(),
           half = parameters.fixedHalfSpread();
       long qty = parameters.baseSize();
-      switch (name) {
+      switch (policy) {
         case "INVENTORY" -> {
           if (options.inventorySkew()) center -= (inventory - 50) * 0.12;
         }
@@ -47,18 +82,19 @@ public final class Strategies {
                       + 2
                           / parameters.riskAversion()
                           * Math.log1p(parameters.riskAversion() / parameters.arrivalDecay()));
-          if (name.equals("ADAPTIVE")) {
+          if (policy.equals("ADAPTIVE")) {
             // Known fee and configured communication delay are legitimate public venue constraints.
             half += m.feePerUnit() + .2 * sigma * Math.sqrt(m.latencySteps());
             double touchDepth = Math.max(1, Math.min(m.bestBidQuantity(), m.bestAskQuantity()));
             half += Math.min(5, 10 / touchDepth);
             if (options.inventorySkew() && Math.abs(inventory - 50) > 100)
               qty = Math.max(1, qty / 2);
-            if (options.toxicityDefense()) center += m.microprice() - m.mid();
-            if (options.toxicityDefense()) {
+            if (options.weightedTouch()) center += m.microprice() - m.mid();
+            if (options.directionalDefense()) {
               half += m.toxicity() * 12 + Math.abs(m.imbalance()) * 3;
-              qty = Math.max(1, Math.round(parameters.baseSize() * (1 - .8 * m.toxicity())));
             }
+            if (options.toxicitySizing())
+              qty = Math.max(1, Math.round(parameters.baseSize() * (1 - .8 * m.toxicity())));
             if (options.trendAdjustment()) center += Math.max(-8, Math.min(8, m.trend())) * .4;
           }
         }

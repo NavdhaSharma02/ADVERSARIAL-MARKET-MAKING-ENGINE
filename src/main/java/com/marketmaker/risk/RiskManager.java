@@ -120,6 +120,22 @@ public final class RiskManager {
     return Money.notional(mid, Math.addExact(l.inventory(), reservedBuys()));
   }
 
+  public boolean freshIntention(long observed, long now) {
+    return observed >= 0 && now >= observed && now - observed <= limits.maxAge();
+  }
+
+  /** Retaining an existing reservation does not use a rate-limit slot or reserve again. */
+  public boolean canRetain(Order order, Ledger ledger, long mid, long observed, long now) {
+    update(ledger, mid);
+    return !halted
+        && freshIntention(observed, now)
+        && order.expiresAt() > now
+        && open.containsKey(order.id())
+        && Math.abs(order.price() / (double) mid - 1) <= limits.maxPriceDeviation()
+        && (order.side() == Side.SELL
+            || worstCasePositionNotional(ledger, mid) <= limits.maxPositionNotional());
+  }
+
   public boolean reserve(Order o, Ledger ledger, long mid, long observationTime, long now) {
     while (!submissions.isEmpty() && now - submissions.peekFirst() >= limits.window())
       submissions.removeFirst();
@@ -127,8 +143,7 @@ public final class RiskManager {
     String reason = null;
     if (halted) reason = "CIRCUIT_BREAKER";
     else if (o.market() || o.expiresAt() <= now) reason = "ORDER_TYPE_OR_EXPIRY";
-    else if (now < observationTime || now - observationTime > limits.maxAge())
-      reason = "STALE_DATA";
+    else if (!freshIntention(observationTime, now)) reason = "STALE_DATA";
     else if (mid <= 0 || Math.abs(o.price() / (double) mid - 1) > limits.maxPriceDeviation())
       reason = "PRICE_COLLAR";
     else if (open.containsKey(o.id())) reason = "DUPLICATE";

@@ -4,9 +4,14 @@ import com.marketmaker.accounting.Ledger;
 import com.marketmaker.adapter.ExchangeAdapter;
 import com.marketmaker.adversarial.OpponentConfig;
 import com.marketmaker.adversarial.OpponentModel;
+import com.marketmaker.analytics.AdverseSelectionEstimator;
+import com.marketmaker.analytics.DirectionalDefenseMetrics;
+import com.marketmaker.analytics.EconomicMarkoutTracker;
 import com.marketmaker.analytics.MarkoutTracker;
 import com.marketmaker.analytics.OnlineStatistics;
 import com.marketmaker.analytics.PnlAttributionTracker;
+import com.marketmaker.analytics.QuoteOutcome;
+import com.marketmaker.analytics.QuoteOutcomeTracker;
 import com.marketmaker.analytics.ToxicityMonitor;
 import com.marketmaker.domain.*;
 import com.marketmaker.events.EventJournal;
@@ -22,9 +27,22 @@ public final class Simulator {
   private static final String OURS = "MM", EXTERNAL = "LP";
   private static final long START_PRICE = 10000;
 
-  private record Pending(int due, long observed, Quote quote) {}
+  private record Competitor(int due, long bid, long ask, long quantity) {}
+
+  record Pending(int due, long observed, QuoteIntent quote) {}
 
   private final SimulationConfig config;
+  private final MarketModelOptions marketModel;
+  private final AdaptiveV2Parameters candidateA;
+  private final AdaptiveSideAwareStrategy.Thresholds candidateB;
+  private final AdverseSelectionEstimator adverseEstimator = new AdverseSelectionEstimator();
+  private final DirectionalDefenseMetrics directionalMetrics = new DirectionalDefenseMetrics();
+  private final int trendDirection;
+  private final SplittableRandom scheduleRandom;
+  private final Deque<Competitor> competitorOrders = new ArrayDeque<>();
+  private final Set<String> displayedPerturbations = new LinkedHashSet<>();
+  private final java.security.MessageDigest pathDigest = newPathDigest();
+  private final java.nio.ByteBuffer pathBuffer = java.nio.ByteBuffer.allocate(16);
   private final OpponentConfig opponents;
   private final StrategyOptions strategyOptions;
   private final StrategyParameters parameters;
@@ -37,21 +55,28 @@ public final class Simulator {
       new PnlAttributionTracker(ledger.cash(), ledger.inventory(), 2 * START_PRICE);
   private final RiskManager risk;
   private final FillProcessor fillProcessor;
-  private final MarketMakingStrategy strategy;
+  private final QuoteIntentStrategy strategy;
   private final Deque<Pending> pending = new ArrayDeque<>();
   private final Deque<TradeView> trades = new ArrayDeque<>();
   private final EventJournal events = new EventJournal(100);
   private final List<Snapshot> history = new ArrayList<>();
   private final OnlineStatistics returns = new OnlineStatistics();
   private final MarkoutTracker markouts = new MarkoutTracker(10);
+  private final QuoteOutcomeTracker quoteOutcomes = new QuoteOutcomeTracker();
+  private final EconomicMarkoutTracker economicMarkouts =
+      new EconomicMarkoutTracker(quoteOutcomes::censor, 1, 5, 10, 25);
   private final ToxicityMonitor toxicityMonitor = new ToxicityMonitor();
   private OpponentModel.Behavior lastBehavior;
   private long truePositives, falsePositives, trueNegatives, falseNegatives, nearLimitSteps;
-  private double totalInventory, spreadCapture;
+  private double totalInventory, totalAbsoluteActiveInventory, spreadCapture;
   private long maxInventory;
 
   public List<MarkoutTracker.Markout> markouts() {
     return markouts.recent();
+  }
+
+  List<EconomicMarkoutTracker.Fill> recentEconomicFills() {
+    return economicMarkouts.recentFills();
   }
 
   public ToxicityMonitor.Evidence toxicityEvidence() {
@@ -59,7 +84,7 @@ public final class Simulator {
   }
 
   private int step;
-  private long exchangeSubmissions, acceptedOrderQuantity;
+  private long exchangeSubmissions, acceptedOrderQuantity, retainedQuotes, cancelledQuotes;
   private long id, orders, rejections, fills, volume, totalSpread, quoteObservations;
   private long observationSequence;
   private long carriedReferenceFills;
@@ -73,7 +98,10 @@ public final class Simulator {
   private boolean finalized, stopped;
 
   public Simulator(SimulationConfig config) {
-    this(config, OpponentConfig.defaults(), StrategyOptions.defaults(config.defenseEnabled()));
+    this(
+        config,
+        OpponentConfig.defaults(),
+        StrategyOptions.defaultsFor(config.strategy(), config.defenseEnabled()));
   }
 
   public Simulator(
@@ -86,17 +114,103 @@ public final class Simulator {
       OpponentConfig opponents,
       StrategyOptions strategyOptions,
       StrategyParameters parameters) {
+    this(
+        config,
+        opponents,
+        strategyOptions,
+        parameters,
+        MarketModelOptions.defaults(MarketModel.REFRESH_V1));
+  }
+
+  public Simulator(
+      SimulationConfig config,
+      OpponentConfig opponents,
+      StrategyOptions strategyOptions,
+      StrategyParameters parameters,
+      MarketModelOptions marketModel) {
+    this(
+        config,
+        opponents,
+        strategyOptions,
+        parameters,
+        marketModel,
+        AdaptiveV2Parameters.defaults(),
+        AdaptiveSideAwareStrategy.Thresholds.defaults());
+  }
+
+  public Simulator(
+      SimulationConfig config,
+      OpponentConfig opponents,
+      StrategyOptions strategyOptions,
+      StrategyParameters parameters,
+      MarketModelOptions marketModel,
+      AdaptiveV2Parameters candidateA,
+      AdaptiveSideAwareStrategy.Thresholds candidateB) {
+    this(
+        config,
+        opponents,
+        strategyOptions,
+        parameters,
+        marketModel,
+        candidateA,
+        candidateB,
+        Strategies.intentStrategy(
+            config.strategy(),
+            strategyOptions,
+            parameters,
+            candidateA,
+            candidateB,
+            config.feeBps()));
+  }
+
+  Simulator(
+      SimulationConfig config,
+      OpponentConfig opponents,
+      StrategyOptions strategyOptions,
+      StrategyParameters parameters,
+      MarketMakingStrategy strategy) {
+    this(
+        config,
+        opponents,
+        strategyOptions,
+        parameters,
+        MarketModelOptions.defaults(MarketModel.REFRESH_V1),
+        AdaptiveV2Parameters.defaults(),
+        AdaptiveSideAwareStrategy.Thresholds.defaults(),
+        (market, inventory, remaining) ->
+            QuoteIntent.from(strategy.quote(market, inventory, remaining)));
+  }
+
+  private Simulator(
+      SimulationConfig config,
+      OpponentConfig opponents,
+      StrategyOptions strategyOptions,
+      StrategyParameters parameters,
+      MarketModelOptions marketModel,
+      AdaptiveV2Parameters candidateA,
+      AdaptiveSideAwareStrategy.Thresholds candidateB,
+      QuoteIntentStrategy strategy) {
     this.config = Objects.requireNonNull(config);
     this.opponents = Objects.requireNonNull(opponents);
     this.strategyOptions = Objects.requireNonNull(strategyOptions);
     this.parameters = Objects.requireNonNull(parameters);
+    this.marketModel = Objects.requireNonNull(marketModel);
+    this.candidateA = Objects.requireNonNull(candidateA);
+    this.candidateB = Objects.requireNonNull(candidateB);
     SplittableRandom root = new SplittableRandom(config.seed());
     priceRandom = root.split();
     flowRandom = root.split();
     liquidityRandom = root.split();
+    scheduleRandom = root.split();
+    var trendRandom = root.split();
+    trendDirection =
+        marketModel.trendDirection() != null
+            ? marketModel.trendDirection()
+            : !marketModel.persistent() || trendRandom.nextBoolean() ? 1 : -1;
     risk = new RiskManager(RiskManager.Limits.defaults(), config.feeBps(), ledger.initialEquity());
     fillProcessor = new FillProcessor(OURS, ledger, risk, config.feeBps());
-    strategy = Strategies.create(config.strategy(), strategyOptions, parameters);
+    this.strategy = Objects.requireNonNull(strategy);
+    fingerprintPrice();
     replenish();
     audit("START", "Seed " + config.seed() + "; price/cash in cents; quantity in units");
     measureBook();
@@ -137,16 +251,45 @@ public final class Simulator {
     String r = regime();
     double sigma = config.volatility() * (r.equals("HIGH_VOLATILITY") ? 3 : 1);
     double drift =
-        r.equals("TRENDING") ? .8 : r.equals("MEAN_REVERTING") ? (START_PRICE - fair) * .025 : 0;
+        r.equals("TRENDING")
+            ? .8 * trendDirection
+            : r.equals("MEAN_REVERTING") ? (START_PRICE - fair) * .025 : 0;
     if (r.equals("SHOCK") && step % Math.max(10, config.steps() / 10) == 0) {
       fair += priceRandom.nextBoolean() ? 150 : -150;
       audit("SHOCK", "Exogenous price jump");
     }
     fair = Math.max(100, Math.min(1_000_000, fair + drift + normal() * sigma));
     exogenousAttribution.onReferenceChange(Math.round(2 * fair));
+    fingerprintPrice();
+  }
+
+  private static java.security.MessageDigest newPathDigest() {
+    try {
+      return java.security.MessageDigest.getInstance("SHA-256");
+    } catch (java.security.NoSuchAlgorithmException e) {
+      throw new IllegalStateException(e);
+    }
+  }
+
+  private void fingerprintPrice() {
+    pathBuffer.clear();
+    pathBuffer.putLong(step).putLong(Double.doubleToLongBits(fair));
+    pathDigest.update(pathBuffer.array());
+  }
+
+  private String exogenousPathFingerprint() {
+    try {
+      return HexFormat.of().formatHex(((java.security.MessageDigest) pathDigest.clone()).digest());
+    } catch (CloneNotSupportedException e) {
+      throw new IllegalStateException("SHA-256 provider must support digest snapshots", e);
+    }
   }
 
   private void replenish() {
+    if (marketModel.persistent()) {
+      replenishPersistent();
+      return;
+    }
     // External quotes are finite and expire/replenish; our accepted quotes persist, preserving
     // latency
     // exposure.
@@ -165,15 +308,60 @@ public final class Simulator {
     }
   }
 
-  private OrderBook.Submission submit(Order order) {
-    ReferencePrice reference = observeReference();
-    OrderBook.Submission submission = book.submit(order, step);
-    consume(submission, reference);
-    return submission;
+  private void replenishPersistent() {
+    long center = Math.round(fair);
+    for (var entry : book.orders()) {
+      Order order = entry.order();
+      if (order.owner().equals(EXTERNAL)
+          && PersistentLiquidityPolicy.cancel(
+              marketModel, config.seed(), step, order.id(), order.price(), order.side(), center)) {
+        book.cancel(order.id(), EXTERNAL);
+      }
+    }
+    int liquidity =
+        regime().equals("LOW_LIQUIDITY") ? Math.max(1, config.liquidity() / 4) : config.liquidity();
+    Map<Side, Map<Long, Long>> bySide = new EnumMap<>(Side.class);
+    for (Side side : Side.values()) bySide.put(side, new HashMap<>());
+    for (var order : book.orders()) {
+      if (order.order().owner().equals(EXTERNAL))
+        bySide
+            .get(order.order().side())
+            .merge(order.order().price(), order.remaining(), Math::addExact);
+    }
+    for (int level = 0; level < 5; level++) {
+      long target = liquidity + liquidityRandom.nextInt(liquidity);
+      for (Side side : Side.values()) {
+        long price = PersistentLiquidityPolicy.targetPrice(center, side, level);
+        long existing = bySide.get(side).getOrDefault(price, 0L);
+        if (existing < target) {
+          String name = "P" + (step * 10L + level * 2 + side.ordinal());
+          submit(
+              Order.limit(
+                  name,
+                  EXTERNAL,
+                  side,
+                  price,
+                  target - existing,
+                  step + (long) marketModel.externalTtl()));
+        }
+      }
+    }
   }
 
-  private ReferencePrice observeReference() {
-    return observeReference(book.best(Side.BUY), book.best(Side.SELL));
+  OrderBook.Submission submit(Order order) {
+    long opposite = book.best(order.side().opposite());
+    boolean couldExecute =
+        opposite > 0
+            && (order.market()
+                || (order.side() == Side.BUY
+                    ? order.price() >= opposite
+                    : order.price() <= opposite));
+    MarketObservation preMatch = couldExecute ? captureBook() : null;
+    if (!couldExecute) observeReference(book.best(Side.BUY), book.best(Side.SELL));
+    OrderBook.Submission submission = book.submit(order, step);
+    exchangeSubmissions++;
+    if (!submission.executions().isEmpty()) consume(submission, Objects.requireNonNull(preMatch));
+    return submission;
   }
 
   private ReferencePrice observeReference(long bid, long ask) {
@@ -183,8 +371,8 @@ public final class Simulator {
     return publicReference;
   }
 
-  private void consume(OrderBook.Submission submission, ReferencePrice reference) {
-    exchangeSubmissions++;
+  private void consume(OrderBook.Submission submission, MarketObservation preMatch) {
+    ReferencePrice reference = preMatch.reference();
     for (Execution e : submission.executions()) {
       boolean maker = e.makerOwner().equals(OURS),
           taker = e.takerOwner().equals(OURS),
@@ -203,6 +391,20 @@ public final class Simulator {
             (side == Side.BUY ? exactMid - e.price() : e.price() - exactMid) * e.quantity();
         markouts.fillExact(
             e.id(), step, side, e.price(), e.quantity(), fee, reference.doubledCents());
+        var fill =
+            new EconomicMarkoutTracker.Fill(
+                e.id(),
+                step,
+                side,
+                e.price(),
+                e.quantity(),
+                fee,
+                reference,
+                preMatch.imbalance(),
+                toxicity,
+                adverseEstimator.predictCents(side, preMatch.imbalance()));
+        quoteOutcomes.fill(maker ? e.makerOrderId() : e.takerOrderId(), fill);
+        economicMarkouts.fill(fill);
         fills++;
         volume = Math.addExact(volume, e.quantity());
         audit("FILL", side + " " + e.quantity() + " @ " + e.price() + " (" + e.id() + ")");
@@ -217,21 +419,64 @@ public final class Simulator {
   private void cancelOurOrders(String reason) {
     for (var e : book.orders())
       if (e.order().owner().equals(OURS)) {
-        book.cancel(e.order().id(), OURS);
-        risk.release(e.order().id());
-        audit("CANCEL", e.order().id() + " " + reason);
+        cancelOwned(e.order(), reason);
       }
   }
 
-  private void deliver(Pending p) {
-    if (risk.halted()) return;
-    cancelOurOrders("quote replacement arrived");
-    admit(Side.BUY, p.quote().bid(), p.quote().quantity(), p.observed());
-    admit(Side.SELL, p.quote().ask(), p.quote().quantity(), p.observed());
+  private void cancelOwned(Order order, String reason) {
+    if (!book.cancel(order.id(), OURS)) throw new IllegalStateException("owned order disappeared");
+    risk.release(order.id());
+    quoteOutcomes.cancel(order.id(), step);
+    cancelledQuotes++;
+    audit("CANCEL", order.id() + " " + reason);
   }
 
-  private void admit(Side side, long price, long qty, long observed) {
+  void deliver(Pending p) {
+    if (risk.halted()) return;
+    if (!strategyOptions.preserveQueue()) cancelOurOrders("quote replacement arrived");
+    var intent = p.quote();
+    refreshSide(Side.BUY, intent.bidPrice(), intent.bidQuantity(), p.observed());
+    refreshSide(Side.SELL, intent.askPrice(), intent.askQuantity(), p.observed());
+  }
+
+  private void refreshSide(Side side, Long price, long quantity, long observed) {
+    if (strategyOptions.preserveQueue()) {
+      measureBook();
+      boolean retained = false;
+      var live =
+          book.orders().stream()
+              .filter(entry -> entry.order().owner().equals(OURS) && entry.order().side() == side)
+              .toList();
+      for (var entry : live) {
+        Order order = entry.order();
+        // Owned orders use a fixed 40-step expiry measured from acknowledgement.
+        long age = step - (order.expiresAt() - 40);
+        if (!retained
+            && price != null
+            && observation.twoSided()
+            && price == order.price()
+            && entry.remaining() <= quantity
+            && age < strategyOptions.maximumRetainedQuoteAge()
+            && risk.canRetain(order, ledger, mid, observed, step)) {
+          retainedQuotes++;
+          retained = true;
+        } else {
+          cancelOwned(order, "side refresh");
+        }
+      }
+      if (retained) return;
+    }
+    if (price != null) admit(side, price, quantity, observed);
+  }
+
+  void admit(Side side, long price, long qty, long observed) {
     orders++;
+    measureBook();
+    if (!observation.twoSided()) {
+      rejections++;
+      audit("REJECT", "INVALID_ARRIVAL_REFERENCE " + side);
+      return;
+    }
     Order order = Order.limit(nextId("M"), OURS, side, price, qty, step + 40L);
     long opposite = book.best(side.opposite());
     if (opposite > 0 && (side == Side.BUY ? price >= opposite : price <= opposite)) {
@@ -244,6 +489,20 @@ public final class Simulator {
       audit("REJECT", risk.status() + " " + order.id());
       return;
     }
+    long queueAhead =
+        book.orders().stream()
+            .filter(entry -> entry.order().side() == side && entry.order().price() == price)
+            .mapToLong(OrderBook.Resting::remaining)
+            .sum();
+    quoteOutcomes.admit(
+        order,
+        observed,
+        step,
+        queueAhead,
+        observation.reference(),
+        toxicityMonitor.evidence().signedFlow(),
+        observation.imbalance(),
+        toxicity);
     try {
       var result = submit(order);
       acceptedOrderQuantity = Math.addExact(acceptedOrderQuantity, qty);
@@ -262,62 +521,95 @@ public final class Simulator {
             flowRandom, opponents, opposingRegime, step, config.liquidity(), fair, mid, trend);
     lastBehavior = f.behavior();
     if (f.behavior() == OpponentModel.Behavior.COMPETING_MARKET_MAKER) {
-      // A competing two-sided maker shares identical price/FIFO rules and finite resting depth.
-      for (var order : book.orders())
-        if (order.order().owner().equals("COMPETITOR"))
-          book.cancel(order.order().id(), "COMPETITOR");
       long center = Math.max(10, Math.round(mid + Math.max(-3, Math.min(3, trend)) * .5));
-      long bid = Math.max(1, center - 3), ask = center + 3;
-      long bestAsk = book.best(Side.SELL), bestBid = book.best(Side.BUY);
-      if (bestAsk > 0) bid = Math.min(bid, bestAsk - 1);
-      if (bestBid > 0) ask = Math.max(ask, bestBid + 1);
-      submit(
-          Order.limit(
-              nextId("C"), "COMPETITOR", Side.BUY, Math.max(1, bid), f.quantity(), step + 12L));
-      submit(
-          Order.limit(
-              nextId("C"),
-              "COMPETITOR",
-              Side.SELL,
-              Math.max(bid + 1, ask),
-              f.quantity(),
-              step + 12L));
-      audit("COMPETITOR_QUOTE", "Two-sided competing maker updated public quotes");
+      competitorOrders.addLast(
+          new Competitor(
+              step + (marketModel.persistent() ? config.latencySteps() : 0),
+              Math.max(1, center - 3),
+              center + 3,
+              f.quantity()));
+      deliverCompetitors();
       return;
     }
     if (f.spoof()) {
       long price = f.side() == Side.BUY ? Math.max(1, mid - 2) : mid + 2;
       String orderId = nextId("S");
-      submit(Order.limit(orderId, "SPOOFER", f.side(), price, config.liquidity() * 8L, step + 1L));
+      submit(
+          Order.limit(
+              orderId,
+              "SPOOFER",
+              f.side(),
+              price,
+              config.liquidity() * 8L,
+              step + (marketModel.persistent() ? 7L : 1L)));
       // Apparent displayed depth is publicly observed before cancellation; no fabricated execution.
       measureBook();
-      book.cancel(orderId, "SPOOFER");
-      audit("SPOOF_CANCEL", "Displayed liquidity withdrawn");
+      if (marketModel.persistent()) displayedPerturbations.add(orderId);
+      else withdrawDisplayed(orderId);
     }
     int count = f.burst() ? 4 : 1;
     for (int i = 0; i < count; i++)
       submit(Order.market(nextId("X"), "FLOW", f.side(), f.quantity()));
   }
 
+  private void withdrawDisplayed(String id) {
+    if (book.cancel(id, "SPOOFER")) audit("SPOOF_CANCEL", "Displayed liquidity withdrawn " + id);
+  }
+
+  private void deliverCompetitors() {
+    while (!competitorOrders.isEmpty() && competitorOrders.getFirst().due() <= step) {
+      Competitor intended = competitorOrders.removeFirst();
+      for (var order : book.orders())
+        if (order.order().owner().equals("COMPETITOR"))
+          book.cancel(order.order().id(), "COMPETITOR");
+      long askTouch = book.best(Side.SELL), bidTouch = book.best(Side.BUY);
+      long bid = askTouch > 0 ? Math.min(intended.bid(), askTouch - 1) : intended.bid();
+      long ask = Math.max(intended.ask(), bidTouch + 1);
+      if (bid > 0)
+        submit(
+            Order.limit(nextId("C"), "COMPETITOR", Side.BUY, bid, intended.quantity(), step + 12L));
+      submit(
+          Order.limit(
+              nextId("C"),
+              "COMPETITOR",
+              Side.SELL,
+              Math.max(bid + 1, ask),
+              intended.quantity(),
+              step + 12L));
+      audit("COMPETITOR_QUOTE", "Two-sided competing maker updated public quotes");
+    }
+  }
+
+  private void processFlow() {
+    for (int i = 0; i < marketModel.arrivalsPerStep(); i++) {
+      measureBook();
+      flow();
+    }
+  }
+
   private void measureBook() {
+    observation = captureBook();
+    mid = observation.reference().doubledCents() / 2;
+    imbalance = observation.imbalance();
+  }
+
+  private MarketObservation captureBook() {
     long bid = book.best(Side.BUY), ask = book.best(Side.SELL);
     var bids = book.depth(Side.BUY, 5);
     var asks = book.depth(Side.SELL, 5);
     long buy = bids.stream().mapToLong(OrderBook.Level::quantity).sum();
     long sell = asks.stream().mapToLong(OrderBook.Level::quantity).sum();
     ReferencePrice reference = observeReference(bid, ask);
-    mid = reference.doubledCents() / 2;
-    imbalance = buy + sell == 0 ? 0 : (buy - sell) / (double) (buy + sell);
-    observation =
-        new MarketObservation(
-            bid,
-            ask,
-            bids.isEmpty() ? 0 : bids.getFirst().quantity(),
-            asks.isEmpty() ? 0 : asks.getFirst().quantity(),
-            imbalance,
-            step,
-            observationSequence,
-            reference);
+    double depthImbalance = buy + sell == 0 ? 0 : (buy - sell) / (double) (buy + sell);
+    return new MarketObservation(
+        bid,
+        ask,
+        bids.isEmpty() ? 0 : bids.getFirst().quantity(),
+        asks.isEmpty() ? 0 : asks.getFirst().quantity(),
+        depthImbalance,
+        step,
+        observationSequence,
+        reference);
   }
 
   public MarketObservation marketObservation() {
@@ -337,18 +629,34 @@ public final class Simulator {
         observation.bidQuantity(),
         observation.askQuantity(),
         Money.fee(mid, config.feeBps()),
-        config.latencySteps());
+        config.latencySteps(),
+        observation.reference().doubledCents(),
+        observation.reference().valid(),
+        observation.referenceAge(),
+        observation.reference().eventSequence(),
+        toxicityMonitor.evidence().signedFlow(),
+        adverseEstimator.predictCents(Side.BUY, observation.imbalance()),
+        adverseEstimator.predictCents(Side.SELL, observation.imbalance()));
   }
 
   public Snapshot step() {
-    if (finished()) return current;
+    if (!finished()) advance(true);
+    return current;
+  }
+
+  private void advance(boolean snapshotHistory) {
     step++;
     for (String expired : book.expire(step)) {
       risk.release(expired);
+      quoteOutcomes.expire(expired, step);
+      displayedPerturbations.remove(expired);
       audit("EXPIRE", expired);
     }
     evolve();
     replenish();
+    deliverCompetitors();
+    boolean flowFirst = marketModel.persistent() && scheduleRandom.nextBoolean();
+    if (flowFirst) processFlow();
     measureBook();
     risk.update(ledger, mid);
     if (risk.halted()) {
@@ -359,14 +667,15 @@ public final class Simulator {
         deliver(pending.removeFirst());
       measureBook();
       if (observation.twoSided() && (step == 1 || step % 5 == 0)) {
-        Quote q = strategy.quote(observedMarket(), ledger.inventory(), config.steps() - step);
+        QuoteIntent q = strategy.quote(observedMarket(), ledger.inventory(), config.steps() - step);
         pending.addLast(new Pending(step + config.latencySteps(), step, q));
+        displayedPerturbations.forEach(this::withdrawDisplayed);
+        displayedPerturbations.clear();
       }
       while (!pending.isEmpty() && pending.peekFirst().due() <= step)
         deliver(pending.removeFirst());
     }
-    measureBook();
-    flow();
+    if (!flowFirst) processFlow();
     measureBook();
     double delta = mid - lastObservationMid;
     trend = .85 * trend + .15 * delta;
@@ -390,7 +699,16 @@ public final class Simulator {
       else trueNegatives++;
     }
     markouts.markExact(step, observation.reference().doubledCents());
+    economicMarkouts.completeStep(
+        step,
+        observation.reference(),
+        outcome -> {
+          quoteOutcomes.mature(outcome);
+          directionalMetrics.observe(outcome);
+          adverseEstimator.observe(outcome);
+        });
     totalInventory += ledger.inventory();
+    totalAbsoluteActiveInventory += Math.abs(ledger.inventory() - 50);
     maxInventory = Math.max(maxInventory, ledger.inventory());
     if (ledger.inventory() >= 180) nearLimitSteps++;
     risk.update(ledger, mid);
@@ -411,14 +729,16 @@ public final class Simulator {
       cancelOurOrders("simulation end");
       pending.clear();
       audit("RECONCILE", "Final book, reservations and ledger reconciled");
+      economicMarkouts.finish();
       finalized = true;
     }
     measureBook();
     verify();
-    current = buildSnapshot();
-    int stride = Math.max(1, (config.steps() + 1997) / 1998);
-    if (step % stride == 0 || finished()) history.add(current);
-    return current;
+    if (snapshotHistory || finished()) {
+      current = buildSnapshot();
+      int stride = Math.max(1, (config.steps() + 1997) / 1998);
+      if (step % stride == 0 || finished()) history.add(current);
+    }
   }
 
   public boolean finished() {
@@ -428,6 +748,7 @@ public final class Simulator {
   public Snapshot stop() {
     if (finished()) return current;
     stopped = true;
+    economicMarkouts.finish();
     cancelOurOrders("emergency stop");
     pending.clear();
     audit("STOP", "Accepted orders canceled and intentions cleared");
@@ -439,8 +760,19 @@ public final class Simulator {
     return current;
   }
 
+  public List<QuoteOutcome> quoteOutcomes(String runId, String configurationId) {
+    return quoteOutcomes.outcomes(runId, configurationId);
+  }
+
   public Snapshot snapshot() {
     return current;
+  }
+
+  /** Evaluate the same transitions while omitting intermediate UI snapshots. */
+  public Map<String, Object> runMetrics() {
+    while (!finished()) advance(false);
+    verify();
+    return metrics();
   }
 
   public SimulationResult run() {
@@ -529,17 +861,7 @@ public final class Simulator {
     Map<String, Object> s = new LinkedHashMap<>();
     s.put("opponentWeights", opponents.weights().isEmpty() ? "REGIME_DRIVEN" : opponents.weights());
     s.put("opponentQuantityMultiplier", opponents.quantityMultiplier());
-    s.put(
-        "strategyOptions",
-        Map.of(
-            "inventorySkew",
-            strategyOptions.inventorySkew(),
-            "volatilitySpread",
-            strategyOptions.volatilitySpread(),
-            "toxicityDefense",
-            strategyOptions.toxicityDefense(),
-            "trendAdjustment",
-            strategyOptions.trendAdjustment()));
+    s.put("strategyOptions", strategyOptions);
     s.put(
         "strategyParameters",
         Map.of(
@@ -552,6 +874,19 @@ public final class Simulator {
             "fixedHalfSpread",
             parameters.fixedHalfSpread()));
     s.put("markouts", markouts.summary());
+    s.put("marketModel", marketModel);
+    s.put("trendDirection", trendDirection);
+    s.put(
+        "scheduler",
+        marketModel.persistent() ? "SEEDED_FLOW_DECISION_ORDER" : "DECISION_BEFORE_FLOW");
+    s.put("exogenousPathSha256", exogenousPathFingerprint());
+    s.put("arrivalPolicy", "CURRENT_TWO_SIDED_REFERENCE_AND_ORIGIN_AGE");
+    s.put("economicMarkouts", economicMarkouts.summary());
+    s.put("quoteOutcomes", quoteOutcomes.summary());
+    s.put("empiricalEstimator", adverseEstimator.summary());
+    if (finalized) s.put("directionalMarkoutDiagnostics", directionalMetrics.summary());
+    if ("ADAPTIVE_V2".equals(config.strategy())) s.put("candidateParameters", candidateA);
+    if ("ADAPTIVE_SIDE_AWARE".equals(config.strategy())) s.put("candidateParameters", candidateB);
     s.put("marketObservation", observation);
     s.put("publicAttribution", publicAttribution.snapshot());
     s.put("exogenousAttribution", exogenousAttribution.snapshot());
@@ -575,6 +910,7 @@ public final class Simulator {
             ? null
             : truePositives / (double) (truePositives + falseNegatives));
     s.put("detection", Collections.unmodifiableMap(detection));
+    s.put("meanAbsoluteActiveInventory", step == 0 ? null : totalAbsoluteActiveInventory / step);
     s.put("averageInventory", step == 0 ? null : totalInventory / step);
     s.put("nearLimitFraction", step == 0 ? null : nearLimitSteps / (double) step);
     s.put(
@@ -606,6 +942,8 @@ public final class Simulator {
         "fillRateDefinition",
         "filled units / all admitted order units, including subsequently canceled remainder");
     s.put("orders", orders);
+    s.put("cancellations", cancelledQuotes);
+    s.put("retainedQuotes", retainedQuotes);
     s.put("exchangeSubmissions", exchangeSubmissions);
     s.put("rejections", rejections);
     s.put("inventory", ledger.inventory());

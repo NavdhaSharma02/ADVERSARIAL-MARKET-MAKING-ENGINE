@@ -27,11 +27,11 @@ public final class SimulationService {
   private SimulationConfig config = SimulationConfig.defaults();
   private String status = "IDLE";
   private OpponentConfig opponents = OpponentConfig.defaults();
+  private StrategyOptions options = StrategyOptions.defaults(config.defenseEnabled());
   private StrategyParameters parameters = StrategyParameters.defaults();
 
   private Simulator create() {
-    return new Simulator(
-        config, opponents, StrategyOptions.defaults(config.defenseEnabled()), parameters);
+    return new Simulator(config, opponents, options, parameters);
   }
 
   private long nextPublish, lastHistoryEvent, lastHistoryTime = -1;
@@ -50,6 +50,18 @@ public final class SimulationService {
 
   public DashboardState start(
       SimulationConfig requested, OpponentConfig newOpponents, StrategyParameters newParameters) {
+    return start(
+        requested,
+        newOpponents,
+        newParameters,
+        StrategyOptions.defaults(requested.defenseEnabled()));
+  }
+
+  public DashboardState start(
+      SimulationConfig requested,
+      OpponentConfig newOpponents,
+      StrategyParameters newParameters,
+      StrategyOptions newOptions) {
     Objects.requireNonNull(requested, "Configuration is required");
     if (requested.steps() > 20_000)
       throw new IllegalArgumentException(
@@ -59,6 +71,7 @@ public final class SimulationService {
           config = requested;
           opponents = newOpponents;
           parameters = newParameters;
+          options = newOptions;
           simulator = create();
           history.clear();
           lastHistoryEvent = 0;
