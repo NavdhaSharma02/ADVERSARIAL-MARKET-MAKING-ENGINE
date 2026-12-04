@@ -11,7 +11,7 @@ R3 baseline: `c51cb9e0e3d35ea368f568b53d35ea368f568b53a88559a9b7c79ae` (canonica
 | Production frontend build | PASS | Next production build passed with backend URL supplied at build time |
 | Analytics browser check | PASS | Validation stage metrics and failed gate displayed; no page errors; screenshot at `results/phase3/analytics-closure.png` |
 | Docker rebuild | BLOCKED | Container could not resolve Spring Boot parent from Maven Central |
-| Full seven-view browser regression | NOT_RUN | Only the changed Analytics workflow was exercised |
+| Seven-view Playwright navigation | PASS | All seven views opened; zero page errors; screenshots in `results/phase3/views/`; interaction workflows and axe checks not included |
 | Clean-checkout full release acceptance | PARTIAL | Run/test and hash-preservation portion passed; full API/stream/Docker/browser set not completed |
 | Submission format | PASS | 591 words, eight required sections |
 

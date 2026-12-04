@@ -66,6 +66,12 @@
       "status": "PASS",
       "exitCode": 0,
       "result": "591 words; all eight required sections"
+    },
+    {
+      "command": "Playwright read-only navigation across seven views",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "Overview, Live Market, Strategy Laboratory, Adversarial Intelligence, Risk, Analytics, Audit Replay; zero page errors; screenshots under results/phase3/views/"
     }
   ],
   "historicalEvidence": "results/phase2/completion/verification.json",

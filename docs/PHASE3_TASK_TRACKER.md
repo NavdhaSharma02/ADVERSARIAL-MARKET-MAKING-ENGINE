@@ -9,7 +9,7 @@ Baseline: R3 source `c51cb9e0e3d35ea368f568b53a88559a9b7c79ae`; selected strateg
 | III-03 AI disclosure renewal | PARTIAL | Existing `docs/AI_ASSISTANCE_LOG.md`, `docs/ENGINEERING_LOG.md`, `SUBMISSION.md` | Phase III agent actions not yet appended |
 | III-04 Non-destructive defaults | PARTIAL | Makefile defaults now write sample/benchmark/JMH/JFR into ignored `runs/`; README and deployment/benchmark docs updated | Clean detached worktree `make run`/`make test` passed; generic CLI default was changed to `runs/`; historical hashes unchanged |
 | III-05 Reviewer evidence | PARTIAL | Phase II raw evidence retained locally and packaged in R3 | Large validation evidence remains in local archive; compact evidence/provenance publication remains incomplete |
-| III-06 Dashboard closure | PARTIAL | Updated execution contribution per unit and gate text; [focused browser screenshot](../results/phase3/analytics-closure.png) | Focused validation-stage check passed; remaining dashboard states, responsive/accessibility review and full seven-view QA not completed |
+| III-06 Dashboard closure | PARTIAL | Updated execution contribution per unit and gate text; [focused browser screenshot](../results/phase3/analytics-closure.png) | Focused validation-stage check passed; all seven views navigated with Playwright and screenshots captured; action flows, responsive and accessibility review remain |
 | III-07 ADAPTIVE_FIXED | NOT_RUN | No new strategy code | Regression and implementation deferred |
 | III-08 Balanced trend directions | NOT_RUN | No experiment change | Both directions and models not run |
 | III-09 Frozen Phase III protocol | NOT_RUN | No Phase III validation | Deadline and compute window not confirmed; new seeds not touched |
