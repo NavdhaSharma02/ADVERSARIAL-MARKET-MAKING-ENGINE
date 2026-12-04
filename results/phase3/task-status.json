@@ -1,0 +1,95 @@
+{
+  "baseline": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae",
+  "tasks": [
+    {
+      "id": "III-01 Preserve R3",
+      "status": "PASS",
+      "evidence": "`results/phase3/baseline-manifest.json` records HEAD, status, tracked-file hashes, validation config hashes, tests and selected strategy",
+      "limitation": "Raw historical result files remain untracked as received; preserved"
+    },
+    {
+      "id": "III-02 Tracker/evidence navigation",
+      "status": "PARTIAL",
+      "evidence": "This tracker and baseline manifest",
+      "limitation": "Historical `results/phase2/task-status.json` and all Phase II tracker inconsistencies need full synchronization"
+    },
+    {
+      "id": "III-03 AI disclosure renewal",
+      "status": "PARTIAL",
+      "evidence": "Existing `docs/AI_ASSISTANCE_LOG.md`, `docs/ENGINEERING_LOG.md`, `SUBMISSION.md`",
+      "limitation": "Phase III agent actions not yet appended"
+    },
+    {
+      "id": "III-04 Non-destructive defaults",
+      "status": "PARTIAL",
+      "evidence": "Makefile defaults now write sample/benchmark/JMH/JFR into ignored `runs/`; README and deployment/benchmark docs updated",
+      "limitation": "Clean checkout acceptance hashes and command verification not yet run; CLI generic default still `results/<mode>.json`"
+    },
+    {
+      "id": "III-05 Reviewer evidence",
+      "status": "PARTIAL",
+      "evidence": "Phase II raw evidence retained locally and packaged in R3",
+      "limitation": "Compact tracked lossless validation evidence and new provenance index not completed"
+    },
+    {
+      "id": "III-06 Dashboard closure",
+      "status": "NOT_RUN",
+      "evidence": "Existing dashboard remains intact",
+      "limitation": "Targeted public/exogenous metric presentation, loading/error states and fresh QA not done"
+    },
+    {
+      "id": "III-07 ADAPTIVE_FIXED",
+      "status": "NOT_RUN",
+      "evidence": "No new strategy code",
+      "limitation": "Regression and implementation deferred"
+    },
+    {
+      "id": "III-08 Balanced trend directions",
+      "status": "NOT_RUN",
+      "evidence": "No experiment change",
+      "limitation": "Both directions and models not run"
+    },
+    {
+      "id": "III-09 Frozen Phase III protocol",
+      "status": "NOT_RUN",
+      "evidence": "No Phase III validation",
+      "limitation": "Deadline and compute window not confirmed; new seeds not touched"
+    },
+    {
+      "id": "III-10 Held-out evaluation",
+      "status": "CONDITIONALLY_WITHHELD",
+      "evidence": "Phase II decision remains RETAIN_CONTROL",
+      "limitation": "Requires passing fresh Phase III validation; final seeds remain reserved"
+    },
+    {
+      "id": "III-11 Release verification",
+      "status": "PARTIAL",
+      "evidence": "Existing R3 evidence: 75 Java, 3 frontend tests; 78.03s cold/22.84s warm",
+      "limitation": "Phase III source changes not independently verified; current closure edits not tested"
+    },
+    {
+      "id": "III-12 Assessment compliance",
+      "status": "PARTIAL",
+      "evidence": "Original assessment and Phase II compliance docs retained",
+      "limitation": "Final reassessment not run"
+    },
+    {
+      "id": "III-13 Documentation sync",
+      "status": "PARTIAL",
+      "evidence": "README, deployment, benchmark references adjusted for local `runs/` output",
+      "limitation": "Full Markdown review/synchronization incomplete"
+    },
+    {
+      "id": "III-14 Release checkpoint",
+      "status": "NOT_RUN",
+      "evidence": "No final commit created",
+      "limitation": "Await closure completion"
+    },
+    {
+      "id": "III-15 Final archives",
+      "status": "NOT_RUN",
+      "evidence": "R3 archives preserved",
+      "limitation": "Final distinct complete/review archives not created"
+    }
+  ]
+}

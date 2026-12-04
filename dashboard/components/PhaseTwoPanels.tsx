@@ -43,6 +43,8 @@ type Group = {
   meanExogenousPnl2: number;
   meanPublicPnl2: number;
   meanNetExecution2: number;
+  meanPublicNetExecution2?: number;
+  filledVolume?: number;
   runs: number;
 };
 type Pair = {
@@ -241,10 +243,13 @@ export function ExperimentPanel() {
         </label>
         <div className="table-wrap" tabIndex={0} role="region" aria-label="Saved strategy comparisons">
           <table>
-            <thead><tr><th>Policy</th><th>Runs</th><th>Public P&amp;L</th><th>Exogenous P&amp;L</th><th>Net execution</th><th>Paired 95% CI</th></tr></thead>
+            <thead><tr><th>Policy</th><th>Runs</th><th>Public P&amp;L</th><th>Exogenous P&amp;L</th><th>Public net execution / unit</th><th>Exogenous net execution / unit</th><th>Filled quantity</th><th>Paired 95% CI</th></tr></thead>
             <tbody>{Object.entries(stage.policies).map(([name, row]) => <tr key={name}>
               <td>{name}</td><td>{row.runs}</td><td>{currency(row.meanPublicPnl2)}</td>
-              <td>{currency(row.meanExogenousPnl2)}</td><td>{currency(row.meanNetExecution2)}</td>
+              <td>{currency(row.meanExogenousPnl2)}</td>
+              <td>{row.filledVolume && row.runs ? ((row.meanPublicNetExecution2 ?? 0) * row.runs / row.filledVolume).toFixed(4) : "Unavailable"}</td>
+              <td>{row.filledVolume && row.runs ? (row.meanNetExecution2 * row.runs / row.filledVolume).toFixed(4) : "Unavailable"}</td>
+              <td>{row.filledVolume ?? "Unavailable"}</td>
               <td>{stage.paired?.[name]?.interval95.map(currency).join(" to ") ?? "Unavailable"}</td>
             </tr>)}</tbody>
           </table>
@@ -259,6 +264,7 @@ export function ExperimentPanel() {
           </details>
         ))}
       </>}
+      {data && <aside className="notice"><strong>Phase II decision: RETAIN_CONTROL.</strong> Both candidates improved paired portfolio P&amp;L, but failed the predeclared absolute public execution-contribution floor. Portfolio gains therefore did not establish the required execution quality. Final seeds were not accessed.</aside>}
       {data?.systems && <div className="table-wrap" tabIndex={0} role="region" aria-label="Duration and arrival scaling">
         <table><thead><tr><th>Systems scenario</th><th>Steps</th><th>Opposing arrivals</th><th>Submissions</th><th>Steps/s</th><th>p99 μs</th></tr></thead>
           <tbody>{Object.entries(data.systems).map(([name, value]) => <tr key={name}>

@@ -1,0 +1,33 @@
+{
+  "sourceBaseline": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae",
+  "status": "PARTIAL",
+  "checks": [
+    {
+      "command": "make run",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "runs/sample.json; 2,000 synthetic steps; invariantsVerified=true; deterministicReplay=true"
+    },
+    {
+      "command": "make test",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "Maven/JUnit/jqwik suite passed; submission checker passed 591/800 words"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "command": "frontend/production build/docker/browser after Phase III edits",
+      "status": "NOT_RUN"
+    },
+    {
+      "command": "clean-checkout historical hash acceptance",
+      "status": "NOT_RUN"
+    }
+  ],
+  "historicalEvidence": "results/phase2/completion/verification.json",
+  "phase3FinalSeedsAccessed": false
+}

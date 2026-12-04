@@ -17,3 +17,7 @@ Simulation source checkpoint `4ad092446c52366d32926389a7c2441a603e77c5` produced
 ## Final completion handoff
 
 The source checkpoint `4860e3e2998ae2b8137c8277e4327508a44b342e` adds p99.9 reporting for sufficiently large systems samples. The financial simulation source was replayed at `a2289ec0d4e0f731fcb22ace8eee972428d9ab8f`. The final documentation and package commit is identified outside `SUBMISSION.md` to avoid a self-referential hash. `results/phase2/completion/verification.json` summarizes the completed checks, while raw rows, logs, screenshots and recordings are in the complete archive. Both candidate validation gates remain failed and final seeds remain unused.
+
+## Current closure navigation (Phase III)
+
+Latest source remains R3 `c51cb9e0e3d35ea368f568b53a88559a9b7c79ae`. Phase III closure edits are in the working tree and are not part of that commit yet. Start at `PHASE3_TASK_TRACKER.md`, `PHASE3_VERIFICATION.md`, and `results/phase3/baseline-manifest.json`. Current validation decision is `results/phase2/continuation/validation/selection-decision.json`; it is still RETAIN_CONTROL. R3 detailed verification is `results/phase2/completion/verification.json`. The old root-level verification is a historical checkpoint and should not be used for current test counts. Phase III validation and final evaluation have not run; final seeds remain unused.

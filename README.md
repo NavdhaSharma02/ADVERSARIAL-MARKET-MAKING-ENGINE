@@ -16,7 +16,7 @@ make run
 
 Prerequisites: **Java 21**, make, curl or wget, unzip, and internet for initial Maven dependencies. Set `JAVA_HOME` on a new machine; the helper also discovers the installed Temurin path on this Linux host. The checked-in Maven Wrapper pins Maven 3.9.11 and verifies its distribution SHA-256. No system Maven is needed.
 
-The command compiles production classes, evaluates 2,000 synthetic steps with ADAPTIVE/MIXED seed 42, checks every-step invariants and identical replay, prints results, saves `results/sample.json`, then exits. The final measured run took **78.03 s** with empty Maven distribution and artifact caches and **22.84 s** warm, with Java 21 and build tools preinstalled. Docker/frontend downloads are separate; OS and network caches were uncontrolled. See [cold timing evidence](results/phase2/completion/make-run-r8-cold.json) and [warm timing evidence](results/phase2/completion/make-run-r8-warm.json). Run `make test` for the full automated suite.
+The command compiles production classes, evaluates 2,000 synthetic steps with ADAPTIVE/MIXED seed 42, checks every-step invariants and identical replay, prints results, saves the ignored local file `runs/sample.json`, then exits. The final measured run took **78.03 s** with empty Maven distribution and artifact caches and **22.84 s** warm, with Java 21 and build tools preinstalled. Docker/frontend downloads are separate; OS and network caches were uncontrolled. See [cold timing evidence](results/phase2/completion/make-run-r8-cold.json) and [warm timing evidence](results/phase2/completion/make-run-r8-warm.json). Run `make test` for the full automated suite.
 
 An actual financial extract from the generated sample (prices and money are integer cents):
 

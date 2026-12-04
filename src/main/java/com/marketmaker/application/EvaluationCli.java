@@ -31,7 +31,7 @@ public final class EvaluationCli {
 
   public static void main(String[] args) throws Exception {
     String mode = args.length > 0 ? args[0] : "sample";
-    Path output = Path.of(args.length > 1 ? args[1] : "results/" + mode + ".json");
+    Path output = Path.of(args.length > 1 ? args[1] : "runs/" + mode + ".json");
     Object report =
         switch (mode) {
           case "sample" -> sample();

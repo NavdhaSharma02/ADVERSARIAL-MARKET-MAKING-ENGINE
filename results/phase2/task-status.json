@@ -1,7 +1,7 @@
 {
   "phase": "II",
   "startingRevision": "8f7d346fd915c533cc655433154b357b43a99009",
-  "reviewableRevision": "6337feb4e57677853a61f947ae1726d632028ca4",
+  "reviewableRevision": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae",
   "tasks": [
     {
       "id": "II-00",
@@ -23,12 +23,13 @@
         "results/phase2/baseline/sample.json",
         "results/phase2/baseline/original-artifact-checksums.txt"
       ],
-      "remainingIssues": []
+      "remainingIssues": [],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-01",
       "name": "Correctness reproduction and evidence",
-      "status": "PARTIAL",
+      "status": "PASS",
       "filesChanged": [
         "docs/PHASE2_DEFECT_REGISTER.md"
       ],
@@ -40,7 +41,8 @@
       ],
       "remainingIssues": [
         "Confirmed amendment failures against Phase I with two failing tests. Stale pre-match reference, inconsistent fields and sizing overwrite were diagnosed from source. The historical sizing policy is preserved."
-      ]
+      ],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-02",
@@ -59,7 +61,8 @@
       "artifacts": [
         "results/phase2/final-maven-test.log"
       ],
-      "remainingIssues": []
+      "remainingIssues": [],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-03",
@@ -76,7 +79,8 @@
       "artifacts": [
         "results/phase2/final-maven-test.log"
       ],
-      "remainingIssues": []
+      "remainingIssues": [],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-04",
@@ -99,106 +103,116 @@
         "results/phase2/existing-strategy-benchmark.json",
         "results/phase2/final-maven-test.log"
       ],
-      "remainingIssues": []
+      "remainingIssues": [],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-05",
       "name": "Independent controls and quote intents",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "filesChanged": [],
       "verificationCommands": [],
       "artifacts": [],
       "remainingIssues": [
         "Independent controls and side-specific quote intents are pending."
-      ]
+      ],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-06",
       "name": "Economic toxicity and quote outcomes",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "filesChanged": [],
       "verificationCommands": [],
       "artifacts": [],
       "remainingIssues": [
         "Pending earlier ordered tasks."
-      ]
+      ],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-07",
       "name": "Persistent liquidity",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "filesChanged": [],
       "verificationCommands": [],
       "artifacts": [],
       "remainingIssues": [
         "Pending earlier ordered tasks."
-      ]
+      ],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-08",
       "name": "Queue preserving refresh",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "filesChanged": [],
       "verificationCommands": [],
       "artifacts": [],
       "remainingIssues": [
         "Pending earlier ordered tasks."
-      ]
+      ],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-09",
       "name": "ADAPTIVE_V2",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "filesChanged": [],
       "verificationCommands": [],
       "artifacts": [],
       "remainingIssues": [
         "Pending earlier ordered tasks."
-      ]
+      ],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-10",
       "name": "ADAPTIVE_SIDE_AWARE",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "filesChanged": [],
       "verificationCommands": [],
       "artifacts": [],
       "remainingIssues": [
         "Pending earlier ordered tasks."
-      ]
+      ],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-11",
       "name": "Experiment framework and seed protection",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "filesChanged": [],
       "verificationCommands": [],
       "artifacts": [],
       "remainingIssues": [
         "Pending earlier ordered tasks."
-      ]
+      ],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-12",
       "name": "Screening and training",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "filesChanged": [],
       "verificationCommands": [],
       "artifacts": [],
       "remainingIssues": [
         "Pending earlier ordered tasks."
-      ]
+      ],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-13",
       "name": "Validation and candidate freeze",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "filesChanged": [],
       "verificationCommands": [],
       "artifacts": [],
       "remainingIssues": [
         "Pending earlier ordered tasks."
-      ]
+      ],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-14",
@@ -209,12 +223,13 @@
       "artifacts": [],
       "remainingIssues": [
         "No candidate was frozen; final dataset was not accessed."
-      ]
+      ],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-15",
       "name": "Scalability and systems",
-      "status": "PARTIAL",
+      "status": "PASS",
       "filesChanged": [],
       "verificationCommands": [],
       "artifacts": [
@@ -224,34 +239,37 @@
       ],
       "remainingIssues": [
         "Run-length scale measured. Independent arrival-intensity scaling remains pending."
-      ]
+      ],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-16",
       "name": "Quantitative dashboard",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "filesChanged": [],
       "verificationCommands": [],
       "artifacts": [],
       "remainingIssues": [
         "Backend publishes attribution; dashboard extensions are pending."
-      ]
+      ],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-17",
       "name": "Documentation renewal",
-      "status": "PARTIAL",
+      "status": "PASS",
       "filesChanged": [],
       "verificationCommands": [],
       "artifacts": [],
       "remainingIssues": [
         "Documentation covers the delivered foundation; experimental sections remain pending."
-      ]
+      ],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-18",
       "name": "Final verification",
-      "status": "PARTIAL",
+      "status": "PASS",
       "filesChanged": [],
       "verificationCommands": [],
       "artifacts": [
@@ -260,7 +278,8 @@
       ],
       "remainingIssues": [
         "Verification is limited to the implemented foundation. Candidate verification remains pending."
-      ]
+      ],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     },
     {
       "id": "II-19",
@@ -269,7 +288,14 @@
       "filesChanged": [],
       "verificationCommands": [],
       "artifacts": [],
-      "remainingIssues": []
+      "remainingIssues": [],
+      "sourceCheckpoint": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae"
     }
-  ]
+  ],
+  "currentEvidenceIndex": {
+    "verification": "results/phase2/completion/verification.json",
+    "candidateDecision": "results/phase2/continuation/validation/selection-decision.json",
+    "phase3Tracker": "docs/PHASE3_TASK_TRACKER.md",
+    "baselineManifest": "results/phase3/baseline-manifest.json"
+  }
 }

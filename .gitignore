@@ -8,3 +8,6 @@ dashboard/.next/
 !.env.example
 .jqwik-database
 *.tsbuildinfo
+
+# Local, ordinary command output
+runs/
