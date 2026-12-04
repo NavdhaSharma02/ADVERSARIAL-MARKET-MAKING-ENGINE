@@ -1,4 +1,5 @@
 "use client";
+import { AttributionPanel, DirectionalPanel, ExperimentPanel, QuoteReferencePanel } from "../components/PhaseTwoPanels";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   CartesianGrid,
@@ -759,6 +760,7 @@ export default function Terminal() {
           </div>
           {view === "Overview" && (
             <>
+              <AttributionPanel data={state?.diagnostics?.phase2} />
               <div className="stats-grid">
                 <Stat
                   label="Portfolio equity"
@@ -824,6 +826,7 @@ export default function Terminal() {
           )}
           {view === "Live Market" && (
             <>
+              <QuoteReferencePanel data={state?.diagnostics?.phase2} />
               <div className="stats-grid">
                 <Stat label="Best bid" value={money(s?.bestBid)} tone="green" />
                 <Stat label="Best ask" value={money(s?.bestAsk)} tone="red" />
@@ -947,13 +950,43 @@ export default function Terminal() {
                             setConfig({ ...config, strategy: e.target.value })
                           }
                         >
-                          {strategies.map((v) => (
+                          {[...strategies, "ADAPTIVE_CONTROL", "ADAPTIVE_V2", "ADAPTIVE_SIDE_AWARE"].map((v) => (
                             <option key={v} value={v}>
-                              {title(v)}
+                              {title(v)}{["ADAPTIVE_V2", "ADAPTIVE_SIDE_AWARE"].includes(v) ? " (experimental)" : ""}
                             </option>
                           ))}
                         </select>
                       </label>
+                      <label>Liquidity model
+                        <select value={config.marketModel ?? "REFRESH_V1"} onChange={(e) =>
+                          setConfig({...config, marketModel: e.target.value as Config["marketModel"]})}>
+                          <option value="REFRESH_V1">Refresh V1</option>
+                          <option value="PERSISTENT_V2">Persistent V2</option>
+                        </select>
+                      </label>
+                      <label>Trend direction
+                        <select value={config.trendDirection ?? ""} onChange={(e) =>
+                          setConfig({...config, trendDirection: e.target.value === "" ? undefined : Number(e.target.value) as -1 | 1})}>
+                          <option value="">Model default</option>
+                          <option value="1">Positive</option>
+                          <option value="-1">Negative</option>
+                        </select>
+                      </label>
+                      <label>Maximum retained quote age
+                        <input type="number" min={1} value={config.maximumRetainedQuoteAge ?? 15}
+                          onChange={(e) => setConfig({...config, maximumRetainedQuoteAge: Number(e.target.value)})} />
+                      </label>
+                      {([
+                        ["weightedTouch", "Weighted touch"], ["trendAdjustment", "Trend adjustment"],
+                        ["inventorySkew", "Inventory skew"], ["volatilitySpread", "Volatility spread"],
+                        ["directionalDefense", "Directional spread defense"], ["toxicitySizing", "Adverse sizing"],
+                        ["empiricalAdverseSelection", "Empirical adverse selection"], ["preserveQueue", "Queue preservation"],
+                      ] as const).map(([key, label]) => <label key={key}>{label}
+                        <select value={config[key] === undefined ? "" : String(config[key])}
+                          onChange={(e) => setConfig({...config, [key]: e.target.value === "" ? undefined : e.target.value === "true"})}>
+                          <option value="">Strategy default</option><option value="true">Enabled</option><option value="false">Disabled</option>
+                        </select>
+                      </label>)}
                       <label>
                         Market regime
                         <select
@@ -1243,6 +1276,7 @@ export default function Terminal() {
           )}
           {view === "Adversarial Intelligence" && (
             <>
+              <DirectionalPanel data={state?.diagnostics?.phase2} summary={state?.summary} />
               <div className="stats-grid">
                 <Stat
                   label="Flow toxicity"
@@ -1434,6 +1468,7 @@ export default function Terminal() {
           )}
           {view === "Analytics" && (
             <>
+              <><AttributionPanel data={state?.diagnostics?.phase2} /><ExperimentPanel /></>
               <Panel
                 heading="Measured system benchmarks"
                 detail="SAVED ARTIFACT · NOT LIVE LATENCY"
@@ -1555,6 +1590,7 @@ export default function Terminal() {
           )}
           {view === "Audit Replay" && (
             <>
+              <QuoteReferencePanel data={state?.diagnostics?.phase2} />
               <Panel heading="Replay timeline" detail="RECORDED SNAPSHOTS">
                 <div className="replay-controls">
                   <label htmlFor="replay-step">

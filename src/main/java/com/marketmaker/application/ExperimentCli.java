@@ -50,7 +50,9 @@ public final class ExperimentCli {
         var futures = new ArrayList<Future<ExperimentResult>>();
         for (int i = first; i < Math.min(first + workers * 2, specs.size()); i++) {
           var spec = specs.get(i);
-          futures.add(pool.submit(() -> ExperimentRunner.run(spec, json)));
+          futures.add(
+              pool.submit(
+                  () -> ExperimentRunner.run(spec, json, stage == ExperimentSpec.Stage.SYSTEMS)));
         }
         for (var future : futures) {
           writer.write(json.writeValueAsString(future.get()));

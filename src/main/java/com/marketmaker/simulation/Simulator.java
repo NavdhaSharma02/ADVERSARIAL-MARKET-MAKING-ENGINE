@@ -84,7 +84,8 @@ public final class Simulator {
   }
 
   private int step;
-  private long exchangeSubmissions, acceptedOrderQuantity, retainedQuotes, cancelledQuotes;
+  private long exchangeSubmissions, exchangeExecutions, opposingArrivals;
+  private long acceptedOrderQuantity, retainedQuotes, cancelledQuotes;
   private long id, orders, rejections, fills, volume, totalSpread, quoteObservations;
   private long observationSequence;
   private long carriedReferenceFills;
@@ -95,6 +96,8 @@ public final class Simulator {
   private long mid = START_PRICE, previousEquity = 1_500_000;
   private double fair = START_PRICE, observedVol = 1, toxicity, imbalance, trend, maxDrawdown;
   private Snapshot current;
+  private QuoteIntent lastIntent = QuoteIntent.EMPTY;
+  private long lastIntentStep;
   private boolean finalized, stopped;
 
   public Simulator(SimulationConfig config) {
@@ -373,6 +376,7 @@ public final class Simulator {
 
   private void consume(OrderBook.Submission submission, MarketObservation preMatch) {
     ReferencePrice reference = preMatch.reference();
+    exchangeExecutions += submission.executions().size();
     for (Execution e : submission.executions()) {
       boolean maker = e.makerOwner().equals(OURS),
           taker = e.takerOwner().equals(OURS),
@@ -584,6 +588,7 @@ public final class Simulator {
     for (int i = 0; i < marketModel.arrivalsPerStep(); i++) {
       measureBook();
       flow();
+      opposingArrivals++;
     }
   }
 
@@ -656,7 +661,6 @@ public final class Simulator {
     replenish();
     deliverCompetitors();
     boolean flowFirst = marketModel.persistent() && scheduleRandom.nextBoolean();
-    if (flowFirst) processFlow();
     measureBook();
     risk.update(ledger, mid);
     if (risk.halted()) {
@@ -665,9 +669,18 @@ public final class Simulator {
     } else {
       while (!pending.isEmpty() && pending.peekFirst().due() <= step)
         deliver(pending.removeFirst());
-      measureBook();
+    }
+    if (flowFirst) processFlow();
+    measureBook();
+    risk.update(ledger, mid);
+    if (risk.halted()) {
+      cancelOurOrders("circuit breaker");
+      pending.clear();
+    } else {
       if (observation.twoSided() && (step == 1 || step % 5 == 0)) {
         QuoteIntent q = strategy.quote(observedMarket(), ledger.inventory(), config.steps() - step);
+        lastIntent = q;
+        lastIntentStep = step;
         pending.addLast(new Pending(step + config.latencySteps(), step, q));
         displayedPerturbations.forEach(this::withdrawDisplayed);
         displayedPerturbations.clear();
@@ -760,6 +773,66 @@ public final class Simulator {
     return current;
   }
 
+  /** Bounded publication of exact financial strings for browser clients. */
+  public Map<String, Object> browserMetrics() {
+    var summary = summary();
+    var diagnostics = researchDiagnostics();
+    summary.put("publicAttribution", diagnostics.get("publicAttribution"));
+    summary.put("exogenousAttribution", diagnostics.get("exogenousAttribution"));
+    return Collections.unmodifiableMap(summary);
+  }
+
+  public Map<String, Object> researchDiagnostics() {
+    var reference = observation.reference();
+    var flow = toxicityMonitor.evidence().signedFlow();
+    long censored =
+        economicMarkouts.summary().stream()
+            .flatMap(count -> count.censored().values().stream())
+            .mapToLong(Long::longValue)
+            .sum();
+    return Map.ofEntries(
+        Map.entry("version", "AMME_PHASE_II_V1"),
+        Map.entry(
+            "publicAttribution",
+            attributionDto(publicAttribution.snapshot(), "PUBLIC_TOUCH", censored)),
+        Map.entry(
+            "exogenousAttribution",
+            attributionDto(exogenousAttribution.snapshot(), "OFFLINE_EXOGENOUS", censored)),
+        Map.entry("quoteIntent", lastIntent),
+        Map.entry("quoteIntentStep", lastIntentStep),
+        Map.entry("reference", reference),
+        Map.entry("observationSequence", observation.eventSequence()),
+        Map.entry("retainedQuotes", retainedQuotes),
+        Map.entry("bidHeuristicRisk", toxicity * Math.max(0, -flow)),
+        Map.entry("askHeuristicRisk", toxicity * Math.max(0, flow)),
+        Map.entry(
+            "bidEstimatedAdverseCents",
+            adverseEstimator.predictCents(Side.BUY, observation.imbalance())),
+        Map.entry(
+            "askEstimatedAdverseCents",
+            adverseEstimator.predictCents(Side.SELL, observation.imbalance())));
+  }
+
+  private Map<String, Object> attributionDto(
+      com.marketmaker.analytics.AttributionSnapshot metric, String policy, long censored) {
+    return Map.ofEntries(
+        Map.entry("referencePolicy", policy),
+        Map.entry("initialEquity2", Long.toString(metric.initialMarkedEquity2())),
+        Map.entry("finalEquity2", Long.toString(metric.markedEquity2())),
+        Map.entry("executionEdge2", Long.toString(metric.executionEdge2())),
+        Map.entry("inventoryRevaluation2", Long.toString(metric.inventoryRevaluation2())),
+        Map.entry("fundedInventoryCarry2", Long.toString(metric.fundedInventoryCarry2())),
+        Map.entry("activeInventoryCarry2", Long.toString(metric.activeInventoryCarry2())),
+        Map.entry("fees2", Long.toString(metric.fees2())),
+        Map.entry("netPnl2", Long.toString(metric.netPnl2())),
+        Map.entry("reconciliationResidual2", Long.toString(metric.residual2())),
+        Map.entry(
+            "referenceAgeSteps", "PUBLIC_TOUCH".equals(policy) ? observation.referenceAge() : 0),
+        Map.entry(
+            "missingReferenceCount", "PUBLIC_TOUCH".equals(policy) ? carriedReferenceFills : 0),
+        Map.entry("censoredMarkoutCount", censored));
+  }
+
   public List<QuoteOutcome> quoteOutcomes(String runId, String configurationId) {
     return quoteOutcomes.outcomes(runId, configurationId);
   }
@@ -770,7 +843,18 @@ public final class Simulator {
 
   /** Evaluate the same transitions while omitting intermediate UI snapshots. */
   public Map<String, Object> runMetrics() {
-    while (!finished()) advance(false);
+    return runMetrics(null);
+  }
+
+  public Map<String, Object> runMetrics(java.util.function.LongConsumer stepTiming) {
+    while (!finished()) {
+      if (stepTiming == null) advance(false);
+      else {
+        long start = System.nanoTime();
+        advance(false);
+        stepTiming.accept(System.nanoTime() - start);
+      }
+    }
     verify();
     return metrics();
   }
@@ -945,6 +1029,8 @@ public final class Simulator {
     s.put("cancellations", cancelledQuotes);
     s.put("retainedQuotes", retainedQuotes);
     s.put("exchangeSubmissions", exchangeSubmissions);
+    s.put("exchangeExecutions", exchangeExecutions);
+    s.put("opposingArrivals", opposingArrivals);
     s.put("rejections", rejections);
     s.put("inventory", ledger.inventory());
     s.put("meanSpread", quoteObservations == 0 ? null : totalSpread / (double) quoteObservations);

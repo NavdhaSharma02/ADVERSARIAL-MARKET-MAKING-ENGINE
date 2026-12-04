@@ -1,0 +1,236 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+type Attribution = {
+  referencePolicy: string;
+  initialEquity2: string;
+  finalEquity2: string;
+  executionEdge2: string;
+  fundedInventoryCarry2: string;
+  activeInventoryCarry2: string;
+  fees2: string;
+  netPnl2: string;
+  reconciliationResidual2: string;
+  referenceAgeSteps: number;
+  missingReferenceCount: number;
+  censoredMarkoutCount: number;
+};
+
+export type PhaseTwoDiagnostics = {
+  version: string;
+  publicAttribution: Attribution;
+  exogenousAttribution: Attribution;
+  reference: { valid: boolean; source: string; observedStep: number };
+  observationSequence: number;
+  quoteIntent: {
+    bidPrice: number | null;
+    bidQuantity: number;
+    askPrice: number | null;
+    askQuantity: number;
+  };
+  quoteIntentStep: number;
+  retainedQuotes: number;
+  bidHeuristicRisk: number;
+  askHeuristicRisk: number;
+  bidEstimatedAdverseCents: number;
+  askEstimatedAdverseCents: number;
+};
+
+type Group = {
+  meanExogenousPnl2: number;
+  meanPublicPnl2: number;
+  meanNetExecution2: number;
+  runs: number;
+};
+type Pair = {
+  mean2: number;
+  interval95: number[];
+  byRegime: Record<string, number>;
+  byMarket: Record<string, number>;
+};
+type Stage = {
+  name: string;
+  policies: Record<string, Group>;
+  paired?: Record<string, Pair>;
+  distributions?: Record<string, number[]>;
+};
+type Publication = {
+  stages: Stage[];
+  decision: string;
+  systems?: Record<string, {
+    stepsPerRun: number;
+    medianStepsPerSecond: number;
+    medianSubmissions: number;
+    medianOpposingArrivals?: number;
+    medianP99Nanos?: number;
+  }>;
+};
+
+export function doubledCentMoney(figure: string) {
+  const value = BigInt(figure);
+  const units = value < 0n ? -value : value;
+  const fractional = (units % 200n) * 5n;
+  return `${value < 0n ? "−" : ""}${(units / 200n).toLocaleString("en-US")}.${fractional.toString().padStart(3, "0")}`;
+}
+
+export function AttributionPanel({ data }: { data?: PhaseTwoDiagnostics }) {
+  const [channel, setChannel] = useState<"public" | "exogenous">("public");
+  if (!data) return <p className="insight">Attribution becomes available when a simulation starts.</p>;
+  const metric = channel === "public" ? data.publicAttribution : data.exogenousAttribution;
+  const parts = [
+    { label: "Execution edge", value: BigInt(metric.executionEdge2) },
+    { label: "Funded inventory", value: BigInt(metric.fundedInventoryCarry2) },
+    { label: "Active inventory", value: BigInt(metric.activeInventoryCarry2) },
+    { label: "Fees", value: -BigInt(metric.fees2) },
+  ];
+  let running = 0n;
+  const bars = parts.map((part) => {
+    const start = running;
+    running += part.value;
+    return { ...part, start: Number(start), end: Number(running) };
+  });
+  const floor = Math.min(0, ...bars.flatMap((bar) => [bar.start, bar.end]));
+  const ceiling = Math.max(0, ...bars.flatMap((bar) => [bar.start, bar.end]));
+  const width = ceiling - floor || 1;
+  return (
+    <section className="panel phase-two">
+      <h2>Exact P&amp;L attribution</h2>
+      <label>
+        Valuation reference
+        <select value={channel} onChange={(event) => setChannel(event.target.value as typeof channel)}>
+          <option value="public">Observable public midpoint</option>
+          <option value="exogenous">Offline exogenous reference</option>
+        </select>
+      </label>
+      <dl>
+        <div><dt>Initial equity</dt><dd>{doubledCentMoney(metric.initialEquity2)}</dd></div>
+        <div><dt>Marked equity</dt><dd>{doubledCentMoney(metric.finalEquity2)}</dd></div>
+        <div><dt>Net P&amp;L</dt><dd>{doubledCentMoney(metric.netPnl2)}</dd></div>
+        <div><dt>Reconciliation residual</dt><dd>{doubledCentMoney(metric.reconciliationResidual2)}</dd></div>
+      </dl>
+      <div aria-label="Attribution waterfall">
+        {bars.map((bar) => (
+          <div className="attribution-row" key={bar.label}>
+            <span>{bar.label}</span>
+            <div className="attribution-track" aria-hidden="true">
+              <span className={bar.value < 0n ? "loss" : "gain"}
+                style={{ left: `${100 * (Math.min(bar.start, bar.end) - floor) / width}%`,
+                  width: `${100 * Math.abs(bar.end - bar.start) / width}%` }} />
+            </div>
+            <strong>{doubledCentMoney(bar.value.toString())}</strong>
+          </div>
+        ))}
+      </div>
+      <p>Public mark {data.reference.valid ? "fresh" : "carried forward"} at step {data.reference.observedStep}.
+        {" "}Age {data.publicAttribution.referenceAgeSteps} steps.
+        {" "}Censored economic labels {metric.censoredMarkoutCount}.</p>
+    </section>
+  );
+}
+
+export function QuoteReferencePanel({ data }: { data?: PhaseTwoDiagnostics }) {
+  if (!data) return null;
+  return (
+    <section className="panel phase-two">
+      <h2>Quote decision and reference</h2>
+      <dl>
+        <div><dt>Bid intention</dt><dd>{data.quoteIntent.bidPrice ?? "Omitted"} · {data.quoteIntent.bidQuantity} units</dd></div>
+        <div><dt>Ask intention</dt><dd>{data.quoteIntent.askPrice ?? "Omitted"} · {data.quoteIntent.askQuantity} units</dd></div>
+        <div><dt>Intent step</dt><dd>{data.quoteIntentStep}</dd></div>
+        <div><dt>Observation sequence</dt><dd>{data.observationSequence}</dd></div>
+        <div><dt>Reference age</dt><dd>{data.publicAttribution.referenceAgeSteps} steps</dd></div>
+        <div><dt>Reference source</dt><dd>{data.reference.source}</dd></div>
+        <div><dt>Queue retentions</dt><dd>{data.retainedQuotes}</dd></div>
+      </dl>
+    </section>
+  );
+}
+
+export function DirectionalPanel({ data, summary }: {
+  data?: PhaseTwoDiagnostics;
+  summary?: Record<string, unknown> | null;
+}) {
+  if (!data) return null;
+  const counts = summary?.economicMarkouts as { side: string; horizon: number; matured: number;
+    censored: Record<string, number> }[] | undefined;
+  const estimator = summary?.empiricalEstimator as { side: string; sideCount: number }[] | undefined;
+  return (
+    <section className="panel phase-two">
+      <h2>Directional defense and markout eligibility</h2>
+      <dl>
+        <div><dt>Bid / ask heuristic scores</dt><dd>{data.bidHeuristicRisk.toFixed(3)} / {data.askHeuristicRisk.toFixed(3)}</dd></div>
+        <div><dt>Buy / sell expected adverse cost</dt><dd>{data.bidEstimatedAdverseCents.toFixed(3)} / {data.askEstimatedAdverseCents.toFixed(3)} cents</dd></div>
+        {["BUY", "SELL"].map((side) => {
+          const count = estimator?.find((entry) => entry.side === side)?.sideCount;
+          return <div key={side}><dt>{side} estimator</dt><dd>{count === undefined ? "Unavailable" : count < 20 ? `Warm-up · ${count}/20` : `Active · ${count} observations`}</dd></div>;
+        })}
+      </dl>
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Markout censoring table">
+        <table><thead><tr><th>Side</th><th>Horizon</th><th>Eligible</th><th>Censoring</th></tr></thead>
+          <tbody>{counts?.map((row) => <tr key={`${row.side}${row.horizon}`}>
+            <td>{row.side}</td><td>{row.horizon}</td><td>{row.matured}</td>
+            <td>{Object.entries(row.censored).map(([name, count]) => `${name}: ${count}`).join(", ") || "None"}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+const currency = (value: number) => (value / 200).toFixed(2);
+
+export function ExperimentPanel() {
+  const [data, setData] = useState<Publication | null>(null);
+  const [selected, setSelected] = useState("screening");
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/phase2", { signal: controller.signal })
+      .then((response) => response.ok ? response.json() : null)
+      .then(setData)
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+  const stage = data?.stages.find((item) => item.name === selected) ?? data?.stages[0];
+  return (
+    <section className="panel phase-two">
+      <h2>Saved Phase II experiments</h2>
+      <p>{data?.decision ?? "No saved Phase II evaluation is available."}</p>
+      {stage && <>
+        <label>Experiment stage
+          <select value={stage.name} onChange={(event) => setSelected(event.target.value)}>
+            {data?.stages.map((item) => <option key={item.name}>{item.name}</option>)}
+          </select>
+        </label>
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Saved strategy comparisons">
+          <table>
+            <thead><tr><th>Policy</th><th>Runs</th><th>Public P&amp;L</th><th>Exogenous P&amp;L</th><th>Net execution</th><th>Paired 95% CI</th></tr></thead>
+            <tbody>{Object.entries(stage.policies).map(([name, row]) => <tr key={name}>
+              <td>{name}</td><td>{row.runs}</td><td>{currency(row.meanPublicPnl2)}</td>
+              <td>{currency(row.meanExogenousPnl2)}</td><td>{currency(row.meanNetExecution2)}</td>
+              <td>{stage.paired?.[name]?.interval95.map(currency).join(" to ") ?? "Unavailable"}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+        {Object.entries(stage.paired ?? {}).map(([policy, pair]) => (
+          <details key={policy}><summary>{policy} paired evidence</summary>
+            <p>Mean P&amp;L difference {currency(pair.mean2)}. Regimes and models are shown in currency units.</p>
+            <dl>{[...Object.entries(pair.byRegime), ...Object.entries(pair.byMarket)].map(([name, value]) =>
+              <div key={name}><dt>{name}</dt><dd>{currency(value)}</dd></div>)}</dl>
+            {stage.distributions?.[policy] && <p>5th / 25th / median / 75th / 95th P&amp;L percentiles:
+              {" "}{stage.distributions[policy].map(currency).join(" / ")}</p>}
+          </details>
+        ))}
+      </>}
+      {data?.systems && <div className="table-wrap" tabIndex={0} role="region" aria-label="Duration and arrival scaling">
+        <table><thead><tr><th>Systems scenario</th><th>Steps</th><th>Opposing arrivals</th><th>Submissions</th><th>Steps/s</th><th>p99 μs</th></tr></thead>
+          <tbody>{Object.entries(data.systems).map(([name, value]) => <tr key={name}>
+            <td>{name}</td><td>{value.stepsPerRun}</td><td>{value.medianOpposingArrivals ?? "—"}</td>
+            <td>{value.medianSubmissions}</td><td>{value.medianStepsPerSecond.toFixed(0)}</td>
+            <td>{value.medianP99Nanos === undefined ? "—" : (value.medianP99Nanos / 1000).toFixed(2)}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>}
+    </section>
+  );
+}

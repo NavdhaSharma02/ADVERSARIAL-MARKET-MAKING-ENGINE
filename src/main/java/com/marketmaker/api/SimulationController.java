@@ -33,8 +33,7 @@ public final class SimulationController {
 
   @PostMapping("/run")
   public DashboardState run(@RequestBody RunRequest request) {
-    return service.start(
-        request.config(), request.opponents(), request.parameters(), request.options());
+    return service.start(request);
   }
 
   public record Control(String action) {}
@@ -58,6 +57,19 @@ public final class SimulationController {
           new com.fasterxml.jackson.databind.ObjectMapper().readTree(path.toFile()));
     } catch (java.io.IOException e) {
       return ResponseEntity.status(503).body(Map.of("error", "Saved benchmark cannot be read"));
+    }
+  }
+
+  @GetMapping("/phase2")
+  public ResponseEntity<?> phaseTwo() {
+    var path = java.nio.file.Path.of("results/phase2/continuation/publication.json");
+    try {
+      if (!java.nio.file.Files.isRegularFile(path)) return ResponseEntity.notFound().build();
+      if (java.nio.file.Files.size(path) > 1_000_000) return ResponseEntity.status(503).build();
+      return ResponseEntity.ok(
+          new com.fasterxml.jackson.databind.ObjectMapper().readTree(path.toFile()));
+    } catch (java.io.IOException e) {
+      return ResponseEntity.status(503).build();
     }
   }
 
@@ -96,14 +108,30 @@ public final class SimulationController {
                 "strategy",
                 strategy,
                 "summary",
-                new Simulator(candidate, opponents, request.options(), parameters)
-                    .run()
-                    .summary()));
+                compareOne(candidate, opponents, parameters, request)));
       }
       return Map.of("results", results);
     } finally {
       comparison.release();
     }
+  }
+
+  private static Map<String, Object> compareOne(
+      SimulationConfig config,
+      com.marketmaker.adversarial.OpponentConfig opponents,
+      StrategyParameters parameters,
+      RunRequest request) {
+    var simulator =
+        new Simulator(
+            config,
+            opponents,
+            request.options(),
+            parameters,
+            request.marketOptions(),
+            request.candidateA(),
+            request.candidateB());
+    simulator.runMetrics();
+    return simulator.browserMetrics();
   }
 
   @GetMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)

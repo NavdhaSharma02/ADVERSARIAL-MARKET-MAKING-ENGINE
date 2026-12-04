@@ -27,11 +27,15 @@ public final class SimulationService {
   private SimulationConfig config = SimulationConfig.defaults();
   private String status = "IDLE";
   private OpponentConfig opponents = OpponentConfig.defaults();
+  private MarketModelOptions market = MarketModelOptions.defaults(MarketModel.REFRESH_V1);
+  private AdaptiveV2Parameters candidateA = AdaptiveV2Parameters.defaults();
+  private AdaptiveSideAwareStrategy.Thresholds candidateB =
+      AdaptiveSideAwareStrategy.Thresholds.defaults();
   private StrategyOptions options = StrategyOptions.defaults(config.defenseEnabled());
   private StrategyParameters parameters = StrategyParameters.defaults();
 
   private Simulator create() {
-    return new Simulator(config, opponents, options, parameters);
+    return new Simulator(config, opponents, options, parameters, market, candidateA, candidateB);
   }
 
   private long nextPublish, lastHistoryEvent, lastHistoryTime = -1;
@@ -54,14 +58,31 @@ public final class SimulationService {
         requested,
         newOpponents,
         newParameters,
-        StrategyOptions.defaults(requested.defenseEnabled()));
+        StrategyOptions.defaultsFor(requested.strategy(), requested.defenseEnabled()),
+        MarketModelOptions.defaults(MarketModel.REFRESH_V1),
+        AdaptiveV2Parameters.defaults(),
+        AdaptiveSideAwareStrategy.Thresholds.defaults());
   }
 
-  public DashboardState start(
+  public DashboardState start(RunRequest request) {
+    return start(
+        request.config(),
+        request.opponents(),
+        request.parameters(),
+        request.options(),
+        request.marketOptions(),
+        request.candidateA(),
+        request.candidateB());
+  }
+
+  private DashboardState start(
       SimulationConfig requested,
       OpponentConfig newOpponents,
       StrategyParameters newParameters,
-      StrategyOptions newOptions) {
+      StrategyOptions newOptions,
+      MarketModelOptions newMarket,
+      AdaptiveV2Parameters newA,
+      AdaptiveSideAwareStrategy.Thresholds newB) {
     Objects.requireNonNull(requested, "Configuration is required");
     if (requested.steps() > 20_000)
       throw new IllegalArgumentException(
@@ -72,6 +93,9 @@ public final class SimulationService {
           opponents = newOpponents;
           parameters = newParameters;
           options = newOptions;
+          market = newMarket;
+          candidateA = newA;
+          candidateB = newB;
           simulator = create();
           history.clear();
           lastHistoryEvent = 0;
@@ -201,7 +225,7 @@ public final class SimulationService {
   private void publish(String error) {
     Snapshot snapshot = simulator == null ? null : simulator.snapshot();
     Map<String, Object> summary =
-        simulator == null || "ERROR".equals(status) ? Map.of() : simulator.metrics();
+        simulator == null || "ERROR".equals(status) ? Map.of() : simulator.browserMetrics();
     publication.set(
         new DashboardState(
             status,
@@ -222,14 +246,24 @@ public final class SimulationService {
                 "baseSize",
                 parameters.baseSize(),
                 "fixedHalfSpread",
-                parameters.fixedHalfSpread()),
+                parameters.fixedHalfSpread(),
+                "marketModel",
+                market,
+                "features",
+                options,
+                "candidateA",
+                candidateA,
+                "candidateB",
+                candidateB),
             simulator == null
                 ? Map.of()
                 : Map.of(
                     "toxicityEvidence",
                     simulator.toxicityEvidence(),
                     "markouts",
-                    simulator.markouts())));
+                    simulator.markouts(),
+                    "phase2",
+                    simulator.researchDiagnostics())));
   }
 
   @PreDestroy

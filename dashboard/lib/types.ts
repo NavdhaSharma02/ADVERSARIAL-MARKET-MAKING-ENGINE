@@ -1,3 +1,4 @@
+import type { PhaseTwoDiagnostics } from "../components/PhaseTwoPanels";
 export const strategies = [
   "FIXED",
   "INVENTORY",
@@ -43,6 +44,18 @@ export interface Config {
   arrivalDecay?: number;
   baseSize?: number;
   fixedHalfSpread?: number;
+  marketModel?: "REFRESH_V1" | "PERSISTENT_V2";
+  trendDirection?: -1 | 1;
+  weightedTouch?: boolean;
+  trendAdjustment?: boolean;
+  inventorySkew?: boolean;
+  volatilitySpread?: boolean;
+  directionalDefense?: boolean;
+  toxicitySizing?: boolean;
+  empiricalAdverseSelection?: boolean;
+  preserveQueue?: boolean;
+  maximumRetainedQuoteAge?: number;
+  adaptiveV2?: Record<string, number>;
 }
 export interface Level {
   price: number;
@@ -105,6 +118,7 @@ export interface State {
   error: string | null;
   runOptions?: Record<string, unknown>;
   diagnostics?: {
+    phase2?: PhaseTwoDiagnostics;
     toxicityEvidence?: Record<string, number>;
     markouts?: {
       executionId: string;

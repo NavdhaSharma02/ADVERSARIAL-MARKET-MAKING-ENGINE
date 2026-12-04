@@ -10,7 +10,8 @@ import java.util.HexFormat;
 public final class ExperimentRunner {
   private ExperimentRunner() {}
 
-  public static ExperimentResult run(ExperimentSpec spec, ObjectMapper json) throws Exception {
+  public static ExperimentResult run(ExperimentSpec spec, ObjectMapper json, boolean measureSteps)
+      throws Exception {
     long before = allocated();
     long started = System.nanoTime();
     var simulator =
@@ -22,7 +23,10 @@ public final class ExperimentRunner {
             spec.market(),
             spec.adaptiveV2(),
             spec.adverseThresholds());
-    var summary = simulator.runMetrics();
+    long[] samples = measureSteps ? new long[spec.simulation().steps()] : null;
+    int[] offset = {0};
+    var summary =
+        simulator.runMetrics(samples == null ? null : value -> samples[offset[0]++] = value);
     long elapsed = System.nanoTime() - started;
     long after = allocated();
     return new ExperimentResult(
@@ -30,7 +34,20 @@ public final class ExperimentRunner {
         sha256(json.writeValueAsBytes(spec)),
         elapsed,
         before < 0 || after < before ? null : after - before,
+        stepPercentiles(samples),
         summary);
+  }
+
+  private static java.util.Map<String, Long> stepPercentiles(long[] samples) {
+    if (samples == null) return java.util.Map.of();
+    java.util.Arrays.sort(samples);
+    return java.util.Map.of(
+        "p50",
+        samples[(samples.length - 1) / 2],
+        "p95",
+        samples[(int) Math.ceil(.95 * samples.length) - 1],
+        "p99",
+        samples[(int) Math.ceil(.99 * samples.length) - 1]);
   }
 
   static String sha256(byte[] data) {

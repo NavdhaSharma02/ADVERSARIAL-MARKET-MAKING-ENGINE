@@ -29,18 +29,40 @@ public record RunRequest(
     Boolean directionalDefense,
     Boolean toxicitySizing,
     Boolean empiricalAdverseSelection,
-    Boolean preserveQueue) {
+    Boolean preserveQueue,
+    Integer maximumRetainedQuoteAge,
+    MarketModel marketModel,
+    Integer trendDirection,
+    AdaptiveV2Parameters adaptiveV2,
+    AdaptiveSideAwareStrategy.Thresholds adverseThresholds) {
+  public MarketModelOptions marketOptions() {
+    return new MarketModelOptions(
+        marketModel == null ? MarketModel.REFRESH_V1 : marketModel, .10, 30, 8, 1, trendDirection);
+  }
+
+  public AdaptiveV2Parameters candidateA() {
+    return adaptiveV2 == null ? AdaptiveV2Parameters.defaults() : adaptiveV2;
+  }
+
+  public AdaptiveSideAwareStrategy.Thresholds candidateB() {
+    return adverseThresholds == null
+        ? AdaptiveSideAwareStrategy.Thresholds.defaults()
+        : adverseThresholds;
+  }
+
   public StrategyOptions options() {
+    var defaults = StrategyOptions.defaultsFor(strategy, defenseEnabled);
     return new StrategyOptions(
         defaultTo(inventorySkew, true),
         defaultTo(volatilitySpread, true),
         defenseEnabled,
-        defaultTo(trendAdjustment, defenseEnabled),
-        defaultTo(weightedTouch, defenseEnabled),
+        defaultTo(trendAdjustment, defaults.trendAdjustment()),
+        defaultTo(weightedTouch, defaults.weightedTouch()),
         defaultTo(directionalDefense, defenseEnabled),
         defaultTo(toxicitySizing, defenseEnabled),
-        defaultTo(empiricalAdverseSelection, false),
-        defaultTo(preserveQueue, false));
+        defaultTo(empiricalAdverseSelection, defaults.empiricalAdverseSelection()),
+        defaultTo(preserveQueue, defaults.preserveQueue()),
+        maximumRetainedQuoteAge == null ? 15 : maximumRetainedQuoteAge);
   }
 
   private static boolean defaultTo(Boolean value, boolean fallback) {

@@ -1094,3 +1094,15 @@ footer > span:last-child {
     transition: none !important;
   }
 }
+
+.phase-two { padding: 1rem; margin-block: 1rem; }
+.phase-two label { display: inline-grid; gap: .4rem; margin: .5rem 0; }
+.phase-two dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: .6rem; }
+.phase-two dt { color: var(--muted); }
+.phase-two dd { margin: .25rem 0; font-variant-numeric: tabular-nums; }
+.phase-two details { margin-top: .6rem; }
+.attribution-row { display: grid; grid-template-columns: minmax(80px, 1fr) minmax(30px, 2fr) auto; gap: .6rem; align-items: center; padding: .2rem 0; }
+.attribution-track { position: relative; background: #292f38; height: .8rem; border-radius: .2rem; }
+.attribution-track span { position: absolute; height: 100%; border-radius: .2rem; }
+.attribution-track .gain { background: #66c2a5; }
+.attribution-track .loss { background: #e78b8b; }

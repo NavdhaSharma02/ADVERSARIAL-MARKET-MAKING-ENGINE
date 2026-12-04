@@ -169,6 +169,8 @@ def execute(args, tag, stage, plan):
                    "com.marketmaker.application.ExperimentCli", stage.upper(),
                    str(config), str(raw), str(args.workers)]
         start = time.monotonic()
+        if stage == "final":
+            command.append(str(args.output / "frozen-candidate-manifest.json"))
         result = subprocess.run(command, cwd=ROOT, check=False)
         manifest.update(command=command, elapsedSeconds=time.monotonic() - start, exitCode=result.returncode)
         if raw.exists():
@@ -354,7 +356,7 @@ def validate(args, chosen, comparison):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=("pilot", "screening", "train-validate", "systems"))
+    parser.add_argument("stage", choices=("pilot", "screening", "train-validate", "systems", "ablations", "final"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--revision", default=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip())
@@ -390,18 +392,105 @@ def main():
         (args.output / "training").mkdir(exist_ok=True)
         chosen = train(args, decision["retained"], comparison)
         print(canonical(validate(args, chosen, comparison)))
+    elif args.stage == "ablations":
+        variants = {"control": tuning(LEGACY)}
+        for name in CANDIDATES:
+            label = name.lower()
+            candidate = tuning(name)
+            variants[label] = candidate
+            variants[label + "_touch_off"] = variant(candidate, features__weightedTouch=False)
+            variants[label + "_refresh"] = variant(candidate, features__preserveQueue=False)
+            if name == CANDIDATES[0]:
+                variants[label + "_defense_off"] = variant(candidate, features__directionalDefense=False,
+                                                           features__toxicitySizing=False)
+                for beta in (.25, .5):
+                    variants[f"{label}_trend_{beta}"] = variant(candidate, features__trendAdjustment=True,
+                                                               adaptiveV2__betaU=beta)
+            else:
+                variants[label + "_empirical_off"] = variant(candidate, features__empiricalAdverseSelection=False)
+                variants[label + "_trend"] = variant(candidate, features__trendAdjustment=True)
+        members = cells(PROTOCOL["screeningRegimes"])
+        for direction in (-1, 1):
+            members.append((f"PERSISTENT_V2/TRENDING/{direction}", "PERSISTENT_V2", "TRENDING", {},
+                            {"trendDirection": direction}, {}))
+        rows = execute(args, "ablations", "training", list(specs(args.revision, "training", variants,
+                       members, seeds=range(10001, 10011))))
+        aggregate(rows, args.output / "ablations", True)
+    elif args.stage == "final":
+        freeze_path = args.output / "frozen-candidate-manifest.json"
+        if not freeze_path.exists():
+            raise SystemExit("Final remains reserved: no qualified candidate freeze")
+        freeze = json.loads(freeze_path.read_text())
+        if not freeze.get("eligible") or freeze["revision"] != args.revision:
+            raise SystemExit("Final freeze source does not match")
+        plan = read_rows(args.output / "frozen-final-plan.jsonl")
+        rows = execute(args, "final", "final", plan)
+        path = args.output / "final"
+        a = aggregate(rows, path, True)
+        label = freeze["selected"]
+        c, b = a["policies"][label], a["policies"]["control"]
+        paired_result = a["paired"][label]
+        tail = max(0, -c["worstDecilePnl2"])
+        base_tail = max(0, -b["worstDecilePnl2"])
+        gates = dict(freeze=all(freeze["validationGates"].values()),
+                     positiveMean=paired_result["mean2"] > 0,
+                     nonTrending=paired_result["nonTrendingMean2"] >= 0,
+                     persistent=paired_result["byMarket"]["PERSISTENT_V2"] >= 0,
+                     execution=c["meanPublicNetExecution2"] >= b["meanPublicNetExecution2"] - 10,
+                     tail=tail <= 1.1 * base_tail,
+                     drawdown=c["p95Drawdown"] <= b["p95Drawdown"] + .0025,
+                     inventory=c["meanActiveInventory"] <= 1.15 * b["meanActiveInventory"]
+                         or (paired_result["mean2"] > 0 and c["meanNetExecution2"] > b["meanNetExecution2"]),
+                     volume=c["filledVolume"] >= .25 * b["filledVolume"],
+                     positiveInterval=paired_result["interval95"][0] > 0)
+        passed = all(gates.values())
+        inconclusive = paired_result["mean2"] > 0 and all(v for k, v in gates.items() if k != "positiveInterval")
+        concentration = (max(paired_result["byRegime"].values()) /
+                         sum(paired_result["byRegime"].values())) if paired_result["mean2"] > 0 else None
+        write(path / "decision.json", dict(selected=label,
+            decision="PROMOTE" if passed else "INCONCLUSIVE" if inconclusive else "REJECT",
+            gates=gates, regimeConcentration=concentration, finalAccessed=True))
+        write(path / "confidence-intervals.json", a["paired"])
+        with (path / "regime-summary.csv").open("w", newline="") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(["regime", "pairedDifference2"])
+            writer.writerows(paired_result["byRegime"].items())
+        for filename, fields in [("attribution-summary.csv", ("netPnl2", "netExecution2", "fundedInventoryCarry2", "activeInventoryCarry2")),
+                                 ("markout-summary.csv", ())]:
+            with (path / filename).open("w", newline="") as handle:
+                writer = csv.writer(handle)
+                if fields:
+                    writer.writerow(["strategy", "channel", *fields])
+                    for strategy, group in grouped(rows).items():
+                        for channel in OUTCOMES:
+                            writer.writerow([strategy, channel, *(stats.mean(metric(r, f, channel) for r in group) for f in fields)])
+                else:
+                    writer.writerow(["strategy", "tenStepMatured", "tenStepCensored"])
+                    for strategy, group in grouped(rows).items():
+                        labels = [m for r in group for m in r["summary"]["economicMarkouts"] if m["horizon"] == 10]
+                        writer.writerow([strategy, sum(m["matured"] for m in labels),
+                                         sum(sum(m["censored"].values()) for m in labels)])
     else:
         system_cells = [(f"{model}/MIXED/arrivals{x}", model, "MIXED", {}, {"arrivalsPerStep": x}, {})
                         for model, x in itertools.product(PROTOCOL["marketModels"], (1, 5, 10))]
         plan = list(specs(args.revision, "systems", {"control": tuning(LEGACY)}, system_cells,
                          seeds=range(50001, 50006)))
+        duration_cells = [("REFRESH_V1/MIXED/duration20000", "REFRESH_V1", "MIXED", {}, {}, {})]
+        plan.extend(specs(args.revision, "systems", {"control": tuning(LEGACY)}, duration_cells,
+                          seeds=range(50001, 50006), steps=20000))
         rows = execute(args, "systems", "systems", plan)
+        system_cells += duration_cells
         results = {}
         for cell, *_ in system_cells:
             subset = [row for row in rows if row["spec"]["cell"] == cell]
-            results[cell] = dict(runs=len(subset), stepsPerRun=2000,
+            steps = subset[0]["spec"]["simulation"]["steps"]
+            results[cell] = dict(runs=len(subset), stepsPerRun=steps,
                                  medianSubmissions=stats.median(r["summary"]["exchangeSubmissions"] for r in subset),
-                                 medianStepsPerSecond=stats.median(2e12 / r["elapsedNanos"] for r in subset),
+                                 medianOpposingArrivals=stats.median(r["summary"]["opposingArrivals"] for r in subset),
+                                 medianExecutions=stats.median(r["summary"]["exchangeExecutions"] for r in subset),
+                                 medianStepsPerSecond=stats.median(steps * 1e9 / r["elapsedNanos"] for r in subset),
+                                 medianP95Nanos=stats.median(r["stepLatencyNanos"]["p95"] for r in subset),
+                                 medianP99Nanos=stats.median(r["stepLatencyNanos"]["p99"] for r in subset),
                                  medianRunNanos=stats.median(r["elapsedNanos"] for r in subset),
                                  allocatedBytes=[r["allocatedBytes"] for r in subset])
         write(args.output / "systems" / "aggregate.json", results)
