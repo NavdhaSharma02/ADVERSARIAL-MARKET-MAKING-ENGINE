@@ -1,0 +1,186 @@
+{
+  "protocol": "AMME_PHASE3_HELD_OUT_FINAL_V1",
+  "sourceRevision": "9539696f8dd461fad97a09260ab99dcfa3e715d9",
+  "selectedStrategy": "ADAPTIVE_V2",
+  "decision": "PROMOTE",
+  "finalSeedsAccessed": true,
+  "runCount": 14000,
+  "scenarioPathGroups": 2000,
+  "strategyStatistics": {
+    "control": {
+      "runs": 2000,
+      "meanAbsoluteExogenousNetPnlCents": -14017.9165,
+      "absoluteExogenousNetPnl95PercentCI_Cents": [
+        -15108.501250000001,
+        -12922.0876375
+      ],
+      "meanPublicNetPnlCents": -13997.989,
+      "publicNetExecutionContributionCentsPerFilledUnit": 2.1243972671683844,
+      "exogenousNetExecutionContributionCentsPerFilledUnit": -1.8194978444045287,
+      "actualFilledQuantity": 1355078,
+      "normalScenarioFilledQuantity": 411445,
+      "meanAbsoluteActiveInventory": 13.89904725,
+      "p95MaxDrawdown": 0.10131006666666666,
+      "worstDecileDownsideLossCents2": 312296.17,
+      "fundedHoldExogenousPnlMeanCents": 252.875,
+      "allCashPnlCents": 0
+    },
+    "adaptive_fixed": {
+      "runs": 2000,
+      "meanAbsoluteExogenousNetPnlCents": -14018.25,
+      "absoluteExogenousNetPnl95PercentCI_Cents": [
+        -15108.61070625,
+        -12921.58010625
+      ],
+      "meanPublicNetPnlCents": -13998.234,
+      "publicNetExecutionContributionCentsPerFilledUnit": 2.124576061644973,
+      "exogenousNetExecutionContributionCentsPerFilledUnit": -1.819800273830041,
+      "actualFilledQuantity": 1354855,
+      "normalScenarioFilledQuantity": 411222,
+      "meanAbsoluteActiveInventory": 13.89911475,
+      "p95MaxDrawdown": 0.10131006666666666,
+      "worstDecileDownsideLossCents2": 312302.84,
+      "fundedHoldExogenousPnlMeanCents": 252.875,
+      "allCashPnlCents": 0
+    },
+    "adaptive_v2": {
+      "runs": 2000,
+      "meanAbsoluteExogenousNetPnlCents": -4870.72375,
+      "absoluteExogenousNetPnl95PercentCI_Cents": [
+        -5934.9558875,
+        -3813.74381875
+      ],
+      "meanPublicNetPnlCents": -4867.83225,
+      "publicNetExecutionContributionCentsPerFilledUnit": 2.515834440430658,
+      "exogenousNetExecutionContributionCentsPerFilledUnit": -1.845326708977621,
+      "actualFilledQuantity": 621746,
+      "normalScenarioFilledQuantity": 201775,
+      "meanAbsoluteActiveInventory": 5.6191525,
+      "p95MaxDrawdown": 0.06874899449175378,
+      "worstDecileDownsideLossCents2": 206591.06,
+      "fundedHoldExogenousPnlMeanCents": 252.875,
+      "allCashPnlCents": 0
+    },
+    "fixed": {
+      "runs": 2000,
+      "meanAbsoluteExogenousNetPnlCents": -24834.0515,
+      "absoluteExogenousNetPnl95PercentCI_Cents": [
+        -25979.6616875,
+        -23703.03339375
+      ],
+      "meanPublicNetPnlCents": -24816.38075,
+      "publicNetExecutionContributionCentsPerFilledUnit": 0.9451757643818094,
+      "exogenousNetExecutionContributionCentsPerFilledUnit": -1.6968545968661795,
+      "actualFilledQuantity": 2780057,
+      "normalScenarioFilledQuantity": 900766,
+      "meanAbsoluteActiveInventory": 37.28875525,
+      "p95MaxDrawdown": 0.153788330103441,
+      "worstDecileDownsideLossCents2": 461636.31,
+      "fundedHoldExogenousPnlMeanCents": 252.875,
+      "allCashPnlCents": 0
+    },
+    "inventory": {
+      "runs": 2000,
+      "meanAbsoluteExogenousNetPnlCents": -20570.24025,
+      "absoluteExogenousNetPnl95PercentCI_Cents": [
+        -21753.3326625,
+        -19416.512625000003
+      ],
+      "meanPublicNetPnlCents": -20553.0445,
+      "publicNetExecutionContributionCentsPerFilledUnit": 1.0686189473590366,
+      "exogenousNetExecutionContributionCentsPerFilledUnit": -1.7572938892620042,
+      "actualFilledQuantity": 2692048,
+      "normalScenarioFilledQuantity": 926574,
+      "meanAbsoluteActiveInventory": 21.34891975,
+      "p95MaxDrawdown": 0.13035891192408636,
+      "worstDecileDownsideLossCents2": 391957.855,
+      "fundedHoldExogenousPnlMeanCents": 252.875,
+      "allCashPnlCents": 0
+    },
+    "volatility": {
+      "runs": 2000,
+      "meanAbsoluteExogenousNetPnlCents": -24509.74825,
+      "absoluteExogenousNetPnl95PercentCI_Cents": [
+        -25707.3148,
+        -23342.81608125
+      ],
+      "meanPublicNetPnlCents": -24492.50225,
+      "publicNetExecutionContributionCentsPerFilledUnit": 1.4120211595505472,
+      "exogenousNetExecutionContributionCentsPerFilledUnit": -1.540518288281749,
+      "actualFilledQuantity": 2452226,
+      "normalScenarioFilledQuantity": 837810,
+      "meanAbsoluteActiveInventory": 38.1940955,
+      "p95MaxDrawdown": 0.15395137659855784,
+      "worstDecileDownsideLossCents2": 461858.905,
+      "fundedHoldExogenousPnlMeanCents": 252.875,
+      "allCashPnlCents": 0
+    },
+    "avellaneda": {
+      "runs": 2000,
+      "meanAbsoluteExogenousNetPnlCents": -21274.184,
+      "absoluteExogenousNetPnl95PercentCI_Cents": [
+        -22347.19240625,
+        -20202.206931250003
+      ],
+      "meanPublicNetPnlCents": -21254.81275,
+      "publicNetExecutionContributionCentsPerFilledUnit": 0.9409082685518432,
+      "exogenousNetExecutionContributionCentsPerFilledUnit": -1.7820281331989911,
+      "actualFilledQuantity": 2796838,
+      "normalScenarioFilledQuantity": 1019609,
+      "meanAbsoluteActiveInventory": 21.460492,
+      "p95MaxDrawdown": 0.13391092632467805,
+      "worstDecileDownsideLossCents2": 402600.04,
+      "fundedHoldExogenousPnlMeanCents": 252.875,
+      "allCashPnlCents": 0
+    }
+  },
+  "pairedStatistics": {
+    "meanPairedNetPnlImprovementCents": 9147.19275,
+    "pairedNetPnlImprovement95PercentCI_Cents": [
+      9034.00388125,
+      9263.05808125
+    ],
+    "nonTrendingMeanImprovementCents": 559.4746875,
+    "meanImprovementByMarketCents": {
+      "REFRESH_V1": 6451.7205,
+      "PERSISTENT_V2": 11842.665
+    },
+    "meanImprovementByRegimeCents": {
+      "STABLE": 611.2025,
+      "TRENDING": 43498.065,
+      "MEAN_REVERTING": 371.9175,
+      "HIGH_VOLATILITY": 2596.9275,
+      "LOW_LIQUIDITY": -957.5725,
+      "SHOCK": 3955.475,
+      "TOXIC": 265.16,
+      "AGGRESSIVE": -942.6175,
+      "MIXED": -1424.695
+    }
+  },
+  "eligibilityGates": {
+    "invariantsAndAttribution": true,
+    "deterministicReplay": true,
+    "positiveMeanPairedImprovement": true,
+    "paired95PercentCILowerAboveZero": true,
+    "nonTrendingNonnegative": true,
+    "eachMarketModelNonnegative": true,
+    "publicExecutionPerUnitAtLeast95PercentControl": true,
+    "exogenousExecutionPerUnitWithin0_1CentControl": true,
+    "normalFilledQuantityAtLeast25PercentControl": true,
+    "worstDecileLossWithin10Percent": true,
+    "p95DrawdownWithin0_25PercentagePoints": true,
+    "activeInventoryWithin15Percent": true,
+    "runtimeInformationBoundary": true,
+    "finalSeedsUsedOnlyForThisFrozenEvaluation": true
+  },
+  "absoluteProfitabilityEstablished": false,
+  "regimeConcentrationRestrictsGeneralization": true,
+  "broadGeneralizationClaimAllowed": false,
+  "baselines": [
+    "FIXED",
+    "INVENTORY",
+    "VOLATILITY",
+    "AVELLANEDA"
+  ],
+  "fundedHoldAndAllCashIncluded": true
+}

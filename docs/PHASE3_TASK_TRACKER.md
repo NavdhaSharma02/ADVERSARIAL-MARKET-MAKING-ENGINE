@@ -1,33 +1,33 @@
 # Phase III task tracker
 
-R3 reviewed baseline: `c51cb9e0e3d35ea368f568b53a88559a9b7c79ae`. This continuation began on `main` at `0233dff66f63478c89be4efbd8699a7552a352ef`. `results/phase3/baseline-manifest.json` records the baseline hashes, candidate configuration hashes, prior archive checksums and the untracked evidence present at the start. The owner has since confirmed that timing is flexible and authorized the bounded Phase III experiment. Part A is being checkpointed first; no Phase III or final seeds have been accessed yet.
+R3 baseline: `c51cb9e0e3d35ea368f568b53a88559a9b7c79ae`. Work began at `0233dff66f63478c89be4efbd8699a7552a352ef`; historical Phase II evidence is preserved. Source changes and experiment results are in Git history and versioned `results/phase3/`. Status names follow the required vocabulary.
 
-| Task | Status | Implementation/evidence | Source checkpoint | Limitations |
+| Task | Status | Implementation / evidence | Source checkpoint | Remaining limitation |
 |---|---|---|---|---|
-| III-01 Preserve R3 | PASS | `results/phase3/baseline-manifest.json` preserves R3 plus initial branch/tree/hash/config/test metadata and historical archive checksums | `c51cb9e` baseline / `0233dff` closure checkpoint | The initial working tree included legitimate untracked Phase II raw evidence; those files were preserved and included in the complete local archive |
-| III-02 Tracker consistency | PASS | `docs/PHASE2_TASK_TRACKER.md`, `docs/PHASE2_STRATEGY_COMPARISON.md`, `docs/PHASE2_HANDOFF.md`, `docs/PHASE2_REMAINING_WORK.md`, and `results/phase2/task-status.json` synchronized | `c51cb9e` baseline / `0233dff` closure checkpoint | Older checkpoint docs remain in Git history and are labelled historical |
-| III-03 AI assistance disclosure | PASS | `docs/AI_ASSISTANCE_LOG.md`, `docs/ENGINEERING_LOG.md`, `SUBMISSION.md` | `c51cb9e` baseline / `0233dff` closure checkpoint | Current runtime model identifier was not exposed; no owner review is claimed |
-| III-04 Non-destructive commands | PASS | Clean detached R3 checkout ran `make run`, `make test`, and `make benchmark`; five historical result hashes matched the baseline manifest and Git remained clean | `c51cb9e` baseline / `0233dff` closure checkpoint | Build/test caches were warm; separate R3 evidence records cold sample duration |
-| III-05 Reviewer evidence | PASS | Lossless compact R3 validation rows and config/manifests copied to `results/phase3/evidence/`; gzip round-trip and SHA-256 verified | `c51cb9e` baseline / `0233dff` closure checkpoint | Phase II evidence remains historical, not Phase III validation |
-| III-06 Dashboard closure | PASS | Docker Compose browser QA checks REST/SSE, config rejection, run/pause/resume/stop, replay, comparison, export, responsiveness, errors and all seven views; `results/phase3/compose-browser-qa.json` and screenshots | `c51cb9e` baseline / `0233dff` closure checkpoint | Axe automated checks reported zero violations; manual screen-reader testing and visual-diff baseline remain unperformed |
-| III-07 ADAPTIVE_FIXED | NOT_RUN | No Phase III strategy code was added | `c51cb9e` baseline / `0233dff` closure checkpoint | Starts after the mandatory Part A checkpoint; historical ADAPTIVE_CONTROL remains unchanged |
-| III-08 Balanced trend directions | NOT_RUN | No Phase III market-model changes | `c51cb9e` baseline / `0233dff` closure checkpoint | Starts after Part A; historical market mechanics remain unchanged |
-| III-09 Frozen Phase III validation | NOT_RUN | No Phase III validation protocol was run or frozen | `c51cb9e` baseline / `0233dff` closure checkpoint | Seeds 50001–50050 were not accessed; R3 candidate settings and historical criteria remain immutable |
-| III-10 Held-out evaluation | CONDITIONALLY_WITHHELD | Historical Phase II outcome remains RETAIN_CONTROL | `c51cb9e` baseline / `0233dff` closure checkpoint | No Phase III candidate qualified; final seeds 30001–30100 remain unused |
-| III-11 Release verification | PASS | Clean source checkout passed 75 Java tests; dashboard image build ran production TypeScript/build; three frontend tests passed; Compose engine/dashboard started healthy; full browser QA and 4.15 s sample run passed | `c51cb9e` baseline / `0233dff` closure checkpoint | Exact commands/revisions and environment are recorded in `results/phase3/verification.json`; build networking used host mode because isolated Docker DNS could not resolve Maven Central |
-| III-12 Assessment compliance | PARTIAL | Original four-page assessment reread; `docs/ASSESSMENT_REQUIREMENTS.md`, submission checker and all eight required sections present | `c51cb9e` baseline / `0233dff` closure checkpoint | Official deadline, reviewer repository access, tournament API and external submission remain unverified |
-| III-13 Documentation synchronization | PARTIAL | Current-state Phase II/III status, comparison, handoff, evidence, engineering and AI records updated | `c51cb9e` baseline / `0233dff` closure checkpoint | Full learning-guide/ADR wording audit remains outstanding; historical documents retain their checkpoint-specific claims |
-| III-14 Final local checkpoint | NOT_RUN | Changes are prepared for a local final commit | `c51cb9e` baseline / `0233dff` closure checkpoint | Commit must follow final status/docs/archive regeneration; no push is authorized |
-| III-15 Final review packages | NOT_RUN | R3 archives preserved; final package generator available | `c51cb9e` baseline / `0233dff` closure checkpoint | Generate distinct verified archives after the final local commit |
+| III-01 Preserve R3 | PASS | `results/phase3/baseline-manifest.json` | R3 `c51cb9e`; closure record appended after final source | Initial hashes and historical archive checksums remain immutable evidence. |
+| III-02 Tracker consistency | PASS | `PHASE2_TASK_TRACKER.md`, `PHASE2_STRATEGY_COMPARISON.md`, `PHASE2_HANDOFF.md`, `PHASE2_REMAINING_WORK.md`, machine task JSON | R3 + closure source | Phase II remains RETAIN_CONTROL; its final range was unused *in Phase II*. Phase III later used that range under separate authorization/protocol. |
+| III-03 AI disclosure | PASS | `AI_ASSISTANCE_LOG.md`, `ENGINEERING_LOG.md`, eight-section `SUBMISSION.md` | Current closure source | Model IDs are stated only when available; no owner verification is claimed. |
+| III-04 Non-destructive commands | PASS | `Makefile`, ignored `runs/`, baseline hashes, clean post-commit check in `results/phase3/verification.json` | Final release commit | Local output files are ignored and historical research outputs are preserved. |
+| III-05 Reviewer evidence | PASS | `PHASE3_EVIDENCE_INDEX.md`, compact Phase II evidence, raw Phase III validation/final JSONL and frozen plans | Validation `6489405…`; final `9539696…` | Full raw sets are included in Complete archive; compact Review archive points to aggregates and provenance. No public download link. |
+| III-06 Dashboard closure | PASS | `PhaseThreePanel`, `/api/phase3`, browser script/report/screenshots | Final dashboard source and Compose image | Automated axe passed; no visual baseline/manual screen reader audit. |
+| III-07 ADAPTIVE_FIXED | PASS | `AdaptiveFixedStrategy`, `CandidateStrategyTest` (5→2 example) | Experiment source `1346d3e…` | ADAPTIVE_CONTROL retains its historical sizing behavior as comparator. |
+| III-08 Balanced trend | PASS | Trend option `+1/-1`; frozen plans contain UP/DOWN cells for both models | Validation source `6489405…` | Synthetic trend dynamics remain a model assumption, not real-market calibration. |
+| III-09 Validation | PASS | Frozen protocol/plan, `selection-decision.json`, aggregate, paired rows and replay | Plan committed before validation; source `6489405…` | TRENDING explains >70% of positive aggregate improvement; broad generalization is restricted. |
+| III-10 Held-out final | PASS | Frozen final protocol/plan, `decision.json`, 14k raw records, one-shot marker | Plan commit `4f76261…`, run source `9539696…` | Relative PROMOTE only; absolute profitability not established; no retuning or second final run. |
+| III-11 Release verification | PASS | `PHASE3_VERIFICATION.md`, machine verification JSON, logs, screenshots | Final release source | Exact tests, Docker/browser, sample timing and archival status are evidence-labelled. Manual accessibility and visual regression remain out of scope. |
+| III-12 Yubi compliance | PARTIAL | `ASSESSMENT_REQUIREMENTS.md`, `SUBMISSION.md`, checker | Final release source | Official API/rules, deadline/timezone, remote access and submission are not verified. |
+| III-13 Documentation sync | PASS | Current-state docs, learning/defense docs and historical phase labels reviewed | Final release commit | Any unchanged historical report retains its original checkpoint context. |
+| III-14 Local release commit | PASS | Actual final commit SHA in `PHASE3_HANDOFF.md` and archive verification JSON | Final local commit | Not pushed; not the official submitted revision. |
+| III-15 Review packages | PASS | `AMME-Final-Complete.zip`, `AMME-Final-Review.zip`, verification JSON | Final local commit | Archives are local artifacts only. |
 
 ## Current evidence navigation
 
-- [Final evidence index](PHASE3_EVIDENCE_INDEX.md)
-- [Phase III verification](PHASE3_VERIFICATION.md) and [`results/phase3/verification.json`](../results/phase3/verification.json)
-- [`results/phase3/task-status.json`](../results/phase3/task-status.json)
-- [R3 baseline manifest](../results/phase3/baseline-manifest.json)
-- [Phase II completion verification](../results/phase2/completion/verification.json)
-- [Phase II candidate decision](../results/phase2/continuation/validation/selection-decision.json)
-- [Phase II validation comparison](PHASE2_STRATEGY_COMPARISON.md)
+- Decision and gates: [`results/phase3/final/decision.json`](../results/phase3/final/decision.json)
+- Validation selection: [`results/phase3/validation/selection-decision.json`](../results/phase3/validation/selection-decision.json)
+- Full validation/final result data: `results/phase3/validation/runs.jsonl`, `results/phase3/final/runs.jsonl`
+- Protocols: `experiments/phase3-validation-protocol.json`, `experiments/phase3-final-protocol.json`
+- Exact checks and limitations: [`PHASE3_VERIFICATION.md`](PHASE3_VERIFICATION.md), [`results/phase3/verification.json`](../results/phase3/verification.json)
+- Provenance and review reproduction guide: [`PHASE3_EVIDENCE_INDEX.md`](PHASE3_EVIDENCE_INDEX.md)
+- Final release status: [`PHASE3_HANDOFF.md`](PHASE3_HANDOFF.md)
 
-Task status is categorical, not a completion percentage. The Phase II decision is not reopened. This local state does not establish real-market profitability, official tournament compatibility, external publication, official submission or owner mastery.
+The historical Phase II `RETAIN_CONTROL` decision is not rewritten. Phase III's distinct prospective experiment produced a relative `PROMOTE ADAPTIVE_V2` result, while both V2 and control had negative absolute exogenous mean P&L. This does not demonstrate profitability or tournament compatibility.

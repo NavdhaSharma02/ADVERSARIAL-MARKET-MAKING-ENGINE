@@ -97,6 +97,18 @@ class SimulationApiTest {
   }
 
   @Test
+  void phaseThreeEndpointServesVerifiedHistoricalAndHeldOutResults() {
+    var result = http.getForObject("/api/phase3", Map.class);
+    assertNotNull(result);
+    var validation = (Map<?, ?>) result.get("validation");
+    var heldOut = (Map<?, ?>) result.get("final");
+    assertEquals("QUALIFIED", validation.get("decision"));
+    assertEquals("adaptive_v2", validation.get("selectedCandidate"));
+    assertEquals("PROMOTE", heldOut.get("decision"));
+    assertEquals(false, heldOut.get("absoluteProfitabilityEstablished"));
+  }
+
+  @Test
   void completeFlowAndPairedComparison() throws Exception {
     http.postForEntity("/api/run", config(50), Map.class);
     Map<?, ?> state = Map.of();

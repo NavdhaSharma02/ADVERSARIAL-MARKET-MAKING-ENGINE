@@ -5,6 +5,7 @@ export const strategies = [
   "VOLATILITY",
   "AVELLANEDA",
   "ADAPTIVE",
+  "ADAPTIVE_FIXED",
 ] as const;
 export const regimes = [
   "STABLE",
@@ -147,7 +148,7 @@ export interface Comparison {
 export const defaultConfig: Config = {
   seed: 42,
   steps: 2000,
-  strategy: "ADAPTIVE",
+  strategy: "ADAPTIVE_V2",
   regime: "MIXED",
   latencySteps: 2,
   feeBps: 1,

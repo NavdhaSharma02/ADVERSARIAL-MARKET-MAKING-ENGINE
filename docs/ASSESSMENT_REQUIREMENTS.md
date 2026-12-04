@@ -56,3 +56,7 @@ This table preserves the reviewed Phase I assessment evidence. Phase II foundati
 ## Phase II continuation
 
 The original assessment matrix above remains scoped to the assessment. The continuation adds a seed-protected experimental comparison, exact reference eligibility and additional dashboard diagnostics. Current evidence and remaining limitations are classified in `FINAL_AUDIT.md` and `PHASE2_TASK_TRACKER.md`. No official tournament compatibility, live profitability, coordinator access or submission is asserted.
+
+## Phase III closure status addendum
+
+This addendum supplements the original assessment traceability matrix; it does not replace its requirement text. The local Phase III release has a Java 21 FIFO simulator, adversarial strategies, independent risk/accounting, deterministic tests, seven connected dashboard views, frozen and reproducible experiment evidence, one-command execution, a sub-800-word eight-section `SUBMISSION.md`, AI assistance disclosure and a verified review package. Local tests and browser evidence are listed in `PHASE3_VERIFICATION.md` and `results/phase3/verification.json`. Requirements that remain partial or blocked are official Yubi tournament protocol/API, external reviewer/repository access, official deadline/timezone, official submission and proof of absolute market-making profitability. The Phase III result is relative only; no real-market performance or tournament compatibility is claimed.

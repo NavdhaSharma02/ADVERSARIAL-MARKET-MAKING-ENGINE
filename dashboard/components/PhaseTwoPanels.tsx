@@ -264,7 +264,7 @@ export function ExperimentPanel() {
           </details>
         ))}
       </>}
-      {data && <aside className="notice"><strong>Phase II decision: RETAIN_CONTROL.</strong> Both candidates improved paired portfolio P&amp;L, but failed the predeclared absolute public execution-contribution floor. Portfolio gains therefore did not establish the required execution quality. Final seeds were not accessed.</aside>}
+      {data && <aside className="notice"><strong>Historical Phase II decision: RETAIN_CONTROL.</strong> Both candidates improved paired portfolio P&amp;L, but failed the predeclared absolute public execution-contribution floor. The separate Phase III evaluation is reported below.</aside>}
       {data?.systems && <div className="table-wrap" tabIndex={0} role="region" aria-label="Duration and arrival scaling">
         <table><thead><tr><th>Systems scenario</th><th>Steps</th><th>Opposing arrivals</th><th>Submissions</th><th>Steps/s</th><th>p99 μs</th></tr></thead>
           <tbody>{Object.entries(data.systems).map(([name, value]) => <tr key={name}>
@@ -288,4 +288,138 @@ export function ExperimentPanel() {
       </>}
     </section>
   );
+}
+
+type PhaseThreeStats = {
+  meanExogenousNetPnlCents?: number;
+  meanPublicNetPnlCents?: number;
+  meanPublicNetExecutionContributionCents?: number;
+  meanExogenousNetExecutionContributionCents?: number;
+  publicNetExecutionCentsPerFilledUnit?: number | null;
+  exogenousNetExecutionCentsPerFilledUnit?: number | null;
+  actualFilledQuantity?: number;
+  normalScenarioFilledQuantity?: number;
+  meanAbsoluteActiveInventory?: number;
+  p95MaxDrawdown?: number;
+  meanAbsoluteExogenousNetPnlCents?: number;
+  absoluteExogenousNetPnl95PercentCI_Cents?: number[];
+  publicNetExecutionContributionCentsPerFilledUnit?: number | null;
+  exogenousNetExecutionContributionCentsPerFilledUnit?: number | null;
+  worstDecileDownsideLossCents2?: number;
+};
+type PhaseThreeReport = {
+  validation: {
+    decision: string;
+    selectedCandidate?: string | null;
+    strategyStatistics: Record<string, PhaseThreeStats>;
+    pairedStatistics: Record<string, {
+      meanImprovementCents: number;
+      paired95PercentileCIImprovementDoubledCents: number[];
+      meanImprovementByRegimeCents: Record<string, number>;
+      positiveRegimeAdvantageConcentration: number | null;
+      regimeConcentrationOver70Percent: boolean;
+    }>;
+    eligibilityGates: Record<string, Record<string, boolean>>;
+  };
+  final: null | {
+    decision: string;
+    selectedStrategy: string;
+    strategyStatistics: Record<string, PhaseThreeStats>;
+    pairedStatistics: {
+      meanPairedNetPnlImprovementCents: number;
+      pairedNetPnlImprovement95PercentCI_Cents: number[];
+      nonTrendingMeanImprovementCents: number;
+      meanImprovementByMarketCents: Record<string, number>;
+    };
+    eligibilityGates: Record<string, boolean>;
+    absoluteProfitabilityEstablished: boolean;
+    broadGeneralizationClaimAllowed: boolean;
+  };
+};
+
+const dollars = (cents?: number | null) => cents === undefined || cents === null ? "Unavailable" : `$${(cents / 100).toFixed(2)}`;
+const centsPerUnit = (cents?: number | null) => cents === undefined || cents === null ? "Unavailable" : `${cents.toFixed(4)}¢ / unit`;
+const researchNumber = (value?: number | null, digits = 0) => value === undefined || value === null ? "Unavailable" : value.toLocaleString("en-US", { maximumFractionDigits: digits });
+const researchPercent = (value?: number | null) => value === undefined || value === null ? "Unavailable" : `${(value * 100).toFixed(2)}%`;
+
+export function PhaseThreePanel() {
+  const [data, setData] = useState<PhaseThreeReport | null>(null);
+  const [state, setState] = useState<"loading" | "ready" | "missing" | "error">("loading");
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/phase3", { signal: controller.signal })
+      .then(async (response) => {
+        if (response.status === 404) { setState("missing"); return null; }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json() as Promise<PhaseThreeReport>;
+      })
+      .then((value) => { if (value) { setData(value); setState("ready"); } })
+      .catch((error: unknown) => { if (!controller.signal.aborted) setState("error"); });
+    return () => controller.abort();
+  }, []);
+  if (state === "loading") return <section className="panel phase-two"><h2>Phase III experiment record</h2><p role="status">Loading saved validation and held-out results…</p></section>;
+  if (state === "missing") return <section className="panel phase-two"><h2>Phase III experiment record</h2><p>No saved Phase III validation artifact is available in this deployment.</p></section>;
+  if (state === "error" || !data) return <section className="panel phase-two"><h2>Phase III experiment record</h2><p role="alert">Saved experiment results could not be loaded. The live simulation remains available.</p></section>;
+  const validation = data.validation;
+  const candidate = validation.selectedCandidate ?? "No candidate qualified";
+  const control = validation.strategyStatistics.control;
+  const selected = validation.selectedCandidate ? validation.strategyStatistics[validation.selectedCandidate] : undefined;
+  const pair = validation.selectedCandidate ? validation.pairedStatistics[validation.selectedCandidate] : undefined;
+  return <section className="panel phase-two">
+    <h2>Phase III validation and held-out decision</h2>
+    <p>Saved synthetic research evidence · separate from the current live simulation · 50 paired validation seeds and balanced model/regime cells.</p>
+    <p><strong>Validation decision: {validation.decision}.</strong> Selected candidate: {candidate}. The historical Phase II decision remains RETAIN_CONTROL.</p>
+    {selected && pair && <>
+      <dl>
+        <div><dt>Paired exogenous improvement</dt><dd>{dollars(pair.meanImprovementCents)}</dd></div>
+        <div><dt>Paired 95% seed-block interval</dt><dd>{pair.paired95PercentileCIImprovementDoubledCents.map((value) => dollars(value / 2)).join(" to ")}</dd></div>
+        <div><dt>Mean public-reference net P&amp;L</dt><dd>{dollars(selected.meanPublicNetPnlCents)}</dd></div>
+        <div><dt>Mean exogenous-reference net P&amp;L</dt><dd>{dollars(selected.meanExogenousNetPnlCents)}</dd></div>
+        <div><dt>Public net execution / filled unit</dt><dd>{centsPerUnit(selected.publicNetExecutionCentsPerFilledUnit)}</dd></div>
+        <div><dt>Exogenous net execution / filled unit</dt><dd>{centsPerUnit(selected.exogenousNetExecutionCentsPerFilledUnit)}</dd></div>
+        <div><dt>Normal filled quantity vs control</dt><dd>{control?.normalScenarioFilledQuantity ? `${((selected.normalScenarioFilledQuantity ?? 0) / control.normalScenarioFilledQuantity * 100).toFixed(1)}%` : "Unavailable"}</dd></div>
+        <div><dt>Mean absolute active inventory</dt><dd>{researchNumber(selected.meanAbsoluteActiveInventory, 2)} units</dd></div>
+        <div><dt>95th percentile drawdown</dt><dd>{researchPercent(selected.p95MaxDrawdown)}</dd></div>
+      </dl>
+      <p className="notice">Validation candidates improved portfolio P&amp;L relative to control, but the selected candidate's advantage is concentrated in TRENDING. This limits generalization; it does not establish absolute profitability.</p>
+      <h3>Validation strategy comparison</h3>
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Phase III validation strategy comparison">
+        <table><thead><tr><th>Strategy</th><th>Public net P&amp;L</th><th>Exogenous net P&amp;L</th><th>Public execution / unit</th><th>Exogenous execution / unit</th><th>Filled quantity</th><th>Normal quantity vs control</th></tr></thead>
+          <tbody>{Object.entries(validation.strategyStatistics).map(([name, row]) => <tr key={name}>
+            <td>{name}{name.toUpperCase() === validation.selectedCandidate ? " · selected" : ""}</td>
+            <td>{dollars(row.meanPublicNetPnlCents)}</td><td>{dollars(row.meanExogenousNetPnlCents)}</td>
+            <td>{centsPerUnit(row.publicNetExecutionCentsPerFilledUnit)}</td>
+            <td>{centsPerUnit(row.exogenousNetExecutionCentsPerFilledUnit)}</td>
+            <td>{researchNumber(row.actualFilledQuantity)}</td>
+            <td>{control?.normalScenarioFilledQuantity ? `${((row.normalScenarioFilledQuantity ?? 0) / control.normalScenarioFilledQuantity * 100).toFixed(1)}%` : "Unavailable"}</td>
+          </tr>)}</tbody></table>
+      </div>
+      <h3>Frozen eligibility gates</h3>
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Phase III validation eligibility gates">
+        <table><thead><tr><th>Gate</th><th>Result</th></tr></thead><tbody>
+          {Object.entries(validation.eligibilityGates[validation.selectedCandidate ?? ""] ?? {}).map(([name, passed]) =>
+            <tr key={name}><td>{name.replaceAll(/([A-Z])/g, " $1")}</td><td>{passed ? "PASS" : "FAIL"}</td></tr>)}
+        </tbody></table>
+      </div>
+    </>}
+    {data.final ? <>
+      <h3>Held-out final evaluation: {data.final.decision}</h3>
+      <p>Selected: {data.final.selectedStrategy}. Absolute profitability {data.final.absoluteProfitabilityEstablished ? "established under the frozen test" : "not established"}.</p>
+      <dl>
+        <div><dt>Final paired improvement</dt><dd>{dollars(data.final.pairedStatistics.meanPairedNetPnlImprovementCents)}</dd></div>
+        <div><dt>Final paired 95% interval</dt><dd>{data.final.pairedStatistics.pairedNetPnlImprovement95PercentCI_Cents.map(dollars).join(" to ")}</dd></div>
+        <div><dt>Non-trending paired result</dt><dd>{dollars(data.final.pairedStatistics.nonTrendingMeanImprovementCents)}</dd></div>
+      </dl>
+      <p>Selected candidate absolute exogenous mean: {dollars(data.final.strategyStatistics[data.final.selectedStrategy.toLowerCase()]?.meanAbsoluteExogenousNetPnlCents)}; seed-block 95% interval: {data.final.strategyStatistics[data.final.selectedStrategy.toLowerCase()]?.absoluteExogenousNetPnl95PercentCI_Cents?.map(dollars).join(" to ") ?? "Unavailable"}.</p>
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Phase III final strategy statistics">
+        <table><thead><tr><th>Strategy</th><th>Mean exogenous P&amp;L</th><th>Exogenous execution / unit</th><th>Filled quantity</th><th>Drawdown</th><th>Active inventory</th></tr></thead>
+          <tbody>{Object.entries(data.final.strategyStatistics).map(([name, row]) => <tr key={name}>
+            <td>{name}</td><td>{dollars(row.meanAbsoluteExogenousNetPnlCents)}</td>
+            <td>{centsPerUnit(row.exogenousNetExecutionContributionCentsPerFilledUnit)}</td>
+            <td>{researchNumber(row.actualFilledQuantity)}</td><td>{researchPercent(row.p95MaxDrawdown)}</td>
+            <td>{researchNumber(row.meanAbsoluteActiveInventory, 2)}</td>
+          </tr>)}</tbody></table>
+      </div>
+    </> : <p>Held-out outcome is not yet present.</p>}
+  </section>;
 }

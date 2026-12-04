@@ -2,12 +2,15 @@
   "phase": "III",
   "baselineRevision": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae",
   "continuationStartRevision": "0233dff66f63478c89be4efbd8699a7552a352ef",
-  "branchAtContinuationStart": "main",
+  "phaseIIHistoricalDecision": "RETAIN_CONTROL",
+  "phaseIISelectedHistoricalStrategy": "ADAPTIVE_CONTROL",
+  "phaseIIIValidationSeedsAccessed": true,
+  "phaseIIIValidationSeedRange": "50001-50050",
+  "phaseIIIFinalSeedsAccessed": true,
+  "phaseIIIFinalSeedRange": "30001-30100",
+  "currentSelectedStrategy": "ADAPTIVE_V2",
+  "phaseIIISelection": "PROMOTE relative to control; absolute profitability not established; broad generalization claim restricted by trend concentration",
   "status": "PARTIAL",
-  "phase2Decision": "RETAIN_CONTROL",
-  "selectedHistoricalStrategy": "ADAPTIVE_CONTROL",
-  "phase3ValidationSeedsAccessed": false,
-  "phase3FinalSeedsAccessed": false,
   "tasks": [
     {
       "id": "III-01",
@@ -16,8 +19,8 @@
       "implementationAndEvidence": [
         "results/phase3/baseline-manifest.json"
       ],
-      "limitation": "Initial R3 tracked hashes and configuration hashes are recorded; historical raw untracked paths were preserved.",
-      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+      "limitation": "R3 source and historical hashes are preserved; Phase II raw evidence is retained.",
+      "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     },
     {
       "id": "III-02",
@@ -30,8 +33,8 @@
         "docs/PHASE2_REMAINING_WORK.md",
         "results/phase2/task-status.json"
       ],
-      "limitation": "Older checkpoint detail remains historical in Git.",
-      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+      "limitation": "Historical checkpoints remain labelled; Phase II RETAIN_CONTROL remains unchanged.",
+      "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     },
     {
       "id": "III-03",
@@ -42,8 +45,8 @@
         "docs/ENGINEERING_LOG.md",
         "SUBMISSION.md"
       ],
-      "limitation": "Current runtime model identifier unavailable; no owner review is claimed.",
-      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+      "limitation": "No personal owner review is claimed; unknown model IDs are not fabricated.",
+      "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     },
     {
       "id": "III-04",
@@ -54,8 +57,8 @@
         "results/phase3/evidence/make-test-release-0233dff.log",
         "results/phase3/evidence/make-benchmark-release-0233dff.log"
       ],
-      "limitation": "Clean detached R3 checkout stayed clean; 5 historical artifact hashes match baseline manifest. Build/dependency caches warm.",
-      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+      "limitation": "R3 clean-checkout preservation passed historically; final release will be rerun after the final commit.",
+      "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     },
     {
       "id": "III-05",
@@ -64,65 +67,81 @@
       "implementationAndEvidence": [
         "docs/PHASE3_EVIDENCE_INDEX.md",
         "results/phase3/evidence/phase2-validation-r3-evidence-index.json",
-        "results/phase3/evidence/phase2-validation-r3-runs.jsonl.gz"
+        "results/phase3/validation/runs.jsonl"
       ],
-      "limitation": "Compressed data is historical Phase II, not fresh Phase III validation.",
-      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+      "limitation": "Phase II and Phase III evidence are provenance-labelled; final raw held-out evidence is included in complete archive.",
+      "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     },
     {
       "id": "III-06",
-      "name": "Dashboard",
+      "name": "Dashboard closure",
       "status": "PASS",
       "implementationAndEvidence": [
+        "dashboard/components/PhaseTwoPanels.tsx",
         "dashboard/tests/phase3-container-qa.mjs",
-        "results/phase3/default-compose-browser-qa.json",
-        "results/phase3/default-compose-views/"
+        "results/phase3/phase3-final-browser-qa.json",
+        "results/phase3/phase3-final-views/"
       ],
-      "limitation": "Automated axe was zero violations; manual screen-reader and visual-diff baseline not done.",
-      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+      "limitation": "Seven views and Phase III comparison passed; axe has zero violations; visual regression baseline/manual screen-reader audit absent.",
+      "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     },
     {
       "id": "III-07",
-      "name": "ADAPTIVE_FIXED",
-      "status": "NOT_RUN",
-      "implementationAndEvidence": [],
-      "limitation": "Phase III implementation is authorized and starts after mandatory Part A checkpoint.",
-      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+      "name": "ADAPTIVE_FIXED sizing correction",
+      "status": "PASS",
+      "implementationAndEvidence": [
+        "src/main/java/com/marketmaker/strategy/AdaptiveFixedStrategy.java",
+        "src/test/java/com/marketmaker/strategy/CandidateStrategyTest.java"
+      ],
+      "limitation": "Historical ADAPTIVE_CONTROL remains unchanged; fixed composes inventory sizing before toxicity scaling.",
+      "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     },
     {
       "id": "III-08",
-      "name": "Balanced trend direction",
-      "status": "NOT_RUN",
-      "implementationAndEvidence": [],
-      "limitation": "Phase III experiment source work not started.",
-      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+      "name": "Balanced trend directions",
+      "status": "PASS",
+      "implementationAndEvidence": [
+        "src/main/java/com/marketmaker/simulation/MarketModelOptions.java",
+        "experiments/phase3-validation-protocol.json",
+        "results/phase3/validation/frozen-manifest.json"
+      ],
+      "limitation": "UP/DOWN are equally weighted only in TRENDING cells; runtime strategies receive no trend labels.",
+      "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     },
     {
       "id": "III-09",
-      "name": "Frozen validation protocol",
-      "status": "NOT_RUN",
-      "implementationAndEvidence": [],
-      "limitation": "No Phase III validation seeds accessed; protocol/source must be committed before the run.",
-      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+      "name": "Frozen validation",
+      "status": "PASS",
+      "implementationAndEvidence": [
+        "experiments/phase3-validation-protocol.json",
+        "results/phase3/validation/selection-decision.json",
+        "results/phase3/validation/verification.json"
+      ],
+      "limitation": "Seeds 50001\u201350050, four strategies, 20 cells per seed; no parameter search; path fingerprints, replay and both attribution identities verified.",
+      "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     },
     {
       "id": "III-10",
-      "name": "Held-out evaluation",
-      "status": "CONDITIONALLY_WITHHELD",
-      "implementationAndEvidence": [],
-      "limitation": "Requires a candidate to pass fresh validation; final seeds 30001\u201330100 remain unused.",
-      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+      "name": "One-shot held-out evaluation",
+      "status": "PASS",
+      "implementationAndEvidence": [
+        "experiments/phase3-final-protocol.json",
+        "results/phase3/final/decision.json",
+        "results/phase3/final/final-evaluation-consumed.txt"
+      ],
+      "limitation": "ADAPTIVE_V2 passed relative prospective gates once on 30001\u201330100; absolute P&L remains negative; no additional cycles.",
+      "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     },
     {
       "id": "III-11",
       "name": "Release verification",
       "status": "PASS",
       "implementationAndEvidence": [
-        "results/phase3/evidence/default-compose-startup-check.json",
-        "results/phase3/evidence/final-compose-browser-qa-timing.json"
+        "docs/PHASE3_VERIFICATION.md",
+        "results/phase3/verification.json"
       ],
-      "limitation": "75 Java tests and all front-end/build/Compose/browser checks passed at checkpoint; subsequent Phase III source changes must rerun affected checks.",
-      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+      "limitation": "79 Java tests, 890 jqwik checks, three frontend tests, typecheck/build, Docker, REST/SSE and browser suite pass; clean-checkout preservation command is to be run after final commit.",
+      "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     },
     {
       "id": "III-12",
@@ -130,47 +149,47 @@
       "status": "PARTIAL",
       "implementationAndEvidence": [
         "docs/ASSESSMENT_REQUIREMENTS.md",
-        "SUBMISSION.md"
+        "SUBMISSION.md",
+        "scripts/check_submission.py"
       ],
-      "limitation": "Local structure and word limit verified; official deadline date, repository access and external submission remain unverified.",
-      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+      "limitation": "Local required structure and word limit pass; tournament API, external access, official deadline/timezone and submission remain unverified.",
+      "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     },
     {
       "id": "III-13",
       "name": "Documentation synchronization",
       "status": "PARTIAL",
       "implementationAndEvidence": [
+        "docs/PHASE3_TASK_TRACKER.md",
         "docs/PHASE3_EVIDENCE_INDEX.md",
-        "docs/PHASE3_TASK_TRACKER.md"
+        "docs/PHASE3_HANDOFF.md"
       ],
-      "limitation": "Affected current-state docs synchronized; full later-phase learning-guide audit remains.",
-      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+      "limitation": "Current outcome synchronized; historical checkpoint-specific reports retained. Final broad Markdown/link audit remains a release step.",
+      "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     },
     {
       "id": "III-14",
-      "name": "Final release commit",
+      "name": "Final local release commit",
       "status": "NOT_RUN",
       "implementationAndEvidence": [],
-      "limitation": "Part A checkpoint commit is being created before Phase III experiment work.",
-      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+      "limitation": "Local release commit and archive verification happen only after clean-checkout release checks.",
+      "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     },
     {
       "id": "III-15",
-      "name": "Final packages",
+      "name": "Final review archives",
       "status": "NOT_RUN",
       "implementationAndEvidence": [],
-      "limitation": "Final complete/review packages follow the experimental outcome and final verification.",
-      "sourceCheckpoint": "0233dff66f63478c89be4efbd8699a7552a352ef"
+      "limitation": "Local release commit and archive verification happen only after clean-checkout release checks.",
+      "sourceCheckpoint": "validation 6489405fff9d7b45eea5b6b5ebfb88716390a1f9; final 9539696f8dd461fad97a09260ab99dcfa3e715d9; closure sources after 4f76261a1b0ad54f418f2b579a1f07de8f6f4939"
     }
   ],
-  "currentEvidenceIndex": {
-    "tracker": "docs/PHASE3_TASK_TRACKER.md",
-    "verification": "results/phase3/verification.json",
-    "evidence": "docs/PHASE3_EVIDENCE_INDEX.md",
-    "R3Baseline": "results/phase3/baseline-manifest.json",
-    "Phase2Decision": "results/phase2/continuation/validation/selection-decision.json",
-    "Phase2Verification": "results/phase2/completion/verification.json"
-  },
-  "phase3ExperimentStatus": "NOT_RUN",
-  "phase3ExperimentAuthorization": "Owner response: Flexible; proceed with experiment."
+  "limitations": [
+    "Absolute profitability not demonstrated.",
+    "Synthetic exogenous reference is not real-market fair value.",
+    "Broad generalization is restricted because TRENDING exceeds 70% of positive advantage.",
+    "Official tournament protocol, deadline/timezone, external repository access and submission are unverified.",
+    "Manual screen-reader review and visual regression baseline were not performed.",
+    "Final post-commit clean-checkout preservation verification and archives remain outstanding."
+  ]
 }

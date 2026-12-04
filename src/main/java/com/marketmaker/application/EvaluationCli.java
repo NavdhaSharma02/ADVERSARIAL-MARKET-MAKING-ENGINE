@@ -96,7 +96,7 @@ public final class EvaluationCli {
   }
 
   private static Map<String, Object> sample() {
-    SimulationConfig c = config(42, 2000, "ADAPTIVE", "MIXED", 2, 1, true);
+    SimulationConfig c = config(42, 2000, "ADAPTIVE_V2", "MIXED", 2, 1, true);
     long start = System.nanoTime();
     SimulationResult first = new Simulator(c).run();
     long elapsed = System.nanoTime() - start;

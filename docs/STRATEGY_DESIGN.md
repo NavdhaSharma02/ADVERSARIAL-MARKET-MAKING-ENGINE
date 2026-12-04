@@ -29,3 +29,7 @@ Legacy ADAPTIVE can overwrite its inventory size reduction when toxicity sizing 
 The optional symmetric ablation uses `toxicity × abs(signedFlow)` as risk on each side. It applies the same spread and sizing rules to both sides. This is a controlled comparison for the directional heuristic and is disabled by default.
 
 Candidate decisions now retain explicit per-side reasons. A valid quote is `QUOTED`; omissions identify invalid or stale reference, unavailable inventory, zero size after lot rounding, invalid price, excessive protective spread, non-finite input or a crossed proposal. Legacy adapters report a generic strategy omission when a side is absent. These explanations describe the decision and do not authorize an order, which still requires the risk gate.
+
+## Final Phase III selection update
+
+The distinct Phase III frozen experiment selected ADAPTIVE_V2 relative to ADAPTIVE_CONTROL; it does not change Phase II's RETAIN_CONTROL result. On held-out synthetic scenarios the paired exogenous improvement was +9,147.19 cents/run (95% CI +9,034.00 to +9,263.06), but V2's absolute mean exogenous P&L was −4,870.72 cents/run. This is not absolute profitability. ADAPTIVE_FIXED is retained as the corrected-sizing control diagnostic. TRENDING accounts for >70% of positive paired advantage, so broad generalization is restricted. See `results/phase3/final/decision.json` and the evidence index.

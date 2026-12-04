@@ -1,0 +1,380 @@
+{
+  "protocol": "AMME_PHASE3_BOUNDED_VALIDATION_V1",
+  "sourceRevision": "6489405fff9d7b45eea5b6b5ebfb88716390a1f9",
+  "rawRunCount": 4000,
+  "verifiedPathGroups": 1000,
+  "historicalFinalSeedsAccessed": false,
+  "allRunInvariantsAndBothAttributionsVerified": true,
+  "independentReplay": {
+    "summaryIdenticalByStrategy": {
+      "control": true,
+      "adaptive_fixed": true,
+      "adaptive_v2": true,
+      "adaptive_side_aware": true
+    },
+    "allIdentical": true
+  },
+  "strategyStatistics": {
+    "control": {
+      "runCount": 1000,
+      "meanExogenousNetPnlCents": -14793.497,
+      "meanPublicNetPnlCents": -14770.627,
+      "meanPublicNetExecutionContributionCents": 1455.7005,
+      "meanExogenousNetExecutionContributionCents": -1239.442,
+      "publicNetExecutionCentsPerFilledUnit": 2.1354633192455688,
+      "exogenousNetExecutionCentsPerFilledUnit": -1.8182194258587987,
+      "actualFilledQuantity": 681679,
+      "normalScenarioFilledQuantity": 204275,
+      "meanAbsoluteActiveInventory": 13.957586,
+      "p95MaxDrawdown": 0.10135304358225708,
+      "worstDecileDownsideLossCents2": 315009.13,
+      "markoutPredictionBuckets": {
+        "(0,2)": {
+          "fills": 5231,
+          "quantity": 21525,
+          "netCentsFillWeighted": 11796.066666666666,
+          "selectionCentsFillWeighted": 565.0,
+          "meanNetCentsPerFill": 2.255030905499267,
+          "meanSelectionCentsPerFill": 0.10800994073790862
+        },
+        "0": {
+          "fills": 37606,
+          "quantity": 158888,
+          "netCentsFillWeighted": -124576.3166666666,
+          "selectionCentsFillWeighted": -185819.5,
+          "meanNetCentsPerFill": -3.3126712935879006,
+          "meanSelectionCentsPerFill": -4.941219486252193
+        },
+        "4+": {
+          "fills": 51127,
+          "quantity": 222437,
+          "netCentsFillWeighted": -221551.7166666665,
+          "selectionCentsFillWeighted": -338208.5,
+          "meanNetCentsPerFill": -4.333360390139584,
+          "meanSelectionCentsPerFill": -6.615066403270288
+        },
+        "[2,4)": {
+          "fills": 63884,
+          "quantity": 266118,
+          "netCentsFillWeighted": 94452.8666666666,
+          "selectionCentsFillWeighted": -48514.0,
+          "meanNetCentsPerFill": 1.478505833489866,
+          "meanSelectionCentsPerFill": -0.7594076764134995
+        }
+      }
+    },
+    "adaptive_fixed": {
+      "runCount": 1000,
+      "meanExogenousNetPnlCents": -14795.29,
+      "meanPublicNetPnlCents": -14772.3165,
+      "meanPublicNetExecutionContributionCents": 1455.606,
+      "meanExogenousNetExecutionContributionCents": -1239.5305,
+      "publicNetExecutionCentsPerFilledUnit": 2.135706918130105,
+      "exogenousNetExecutionCentsPerFilledUnit": -1.8186747403371986,
+      "actualFilledQuantity": 681557,
+      "normalScenarioFilledQuantity": 204153,
+      "meanAbsoluteActiveInventory": 13.958583,
+      "p95MaxDrawdown": 0.10130738064431404,
+      "worstDecileDownsideLossCents2": 315044.99,
+      "markoutPredictionBuckets": {
+        "(0,2)": {
+          "fills": 5231,
+          "quantity": 21513,
+          "netCentsFillWeighted": 11805.066666666666,
+          "selectionCentsFillWeighted": 568.5,
+          "meanNetCentsPerFill": 2.2567514178296055,
+          "meanSelectionCentsPerFill": 0.10867902886637354
+        },
+        "0": {
+          "fills": 37606,
+          "quantity": 158877,
+          "netCentsFillWeighted": -124576.3166666666,
+          "selectionCentsFillWeighted": -185819.5,
+          "meanNetCentsPerFill": -3.3126712935879006,
+          "meanSelectionCentsPerFill": -4.941219486252193
+        },
+        "4+": {
+          "fills": 51193,
+          "quantity": 222386,
+          "netCentsFillWeighted": -222280.2166666665,
+          "selectionCentsFillWeighted": -338994.5,
+          "meanNetCentsPerFill": -4.342004115145948,
+          "meanSelectionCentsPerFill": -6.621891664876057
+        },
+        "[2,4)": {
+          "fills": 63883,
+          "quantity": 266091,
+          "netCentsFillWeighted": 94430.8666666666,
+          "selectionCentsFillWeighted": -48534.5,
+          "meanNetCentsPerFill": 1.4781845978846735,
+          "meanSelectionCentsPerFill": -0.759740463033984
+        }
+      }
+    },
+    "adaptive_v2": {
+      "runCount": 1000,
+      "meanExogenousNetPnlCents": -5541.1475,
+      "meanPublicNetPnlCents": -5538.0735,
+      "meanPublicNetExecutionContributionCents": 795.6725,
+      "meanExogenousNetExecutionContributionCents": -560.723,
+      "publicNetExecutionCentsPerFilledUnit": 2.534230977481925,
+      "exogenousNetExecutionCentsPerFilledUnit": -1.785912666815301,
+      "actualFilledQuantity": 313970,
+      "normalScenarioFilledQuantity": 100847,
+      "meanAbsoluteActiveInventory": 5.647274,
+      "p95MaxDrawdown": 0.06956899349638193,
+      "worstDecileDownsideLossCents2": 208360.85,
+      "markoutPredictionBuckets": {
+        "(0,2)": {
+          "fills": 5346,
+          "quantity": 12876,
+          "netCentsFillWeighted": 17315.333333333332,
+          "selectionCentsFillWeighted": 3738.0,
+          "meanNetCentsPerFill": 3.238932535228831,
+          "meanSelectionCentsPerFill": 0.6992143658810326
+        },
+        "0": {
+          "fills": 37749,
+          "quantity": 85533,
+          "netCentsFillWeighted": -167670.8333333333,
+          "selectionCentsFillWeighted": -237255.5,
+          "meanNetCentsPerFill": -4.441729140727789,
+          "meanSelectionCentsPerFill": -6.285080399480781
+        },
+        "4+": {
+          "fills": 42620,
+          "quantity": 93762,
+          "netCentsFillWeighted": -191722.66666666663,
+          "selectionCentsFillWeighted": -317375.5,
+          "meanNetCentsPerFill": -4.498420147035819,
+          "meanSelectionCentsPerFill": -7.446633036133271
+        },
+        "[2,4)": {
+          "fills": 52191,
+          "quantity": 117205,
+          "netCentsFillWeighted": 95252.8333333334,
+          "selectionCentsFillWeighted": -37260.0,
+          "meanNetCentsPerFill": 1.8250815913343947,
+          "meanSelectionCentsPerFill": -0.7139161924469736
+        }
+      }
+    },
+    "adaptive_side_aware": {
+      "runCount": 1000,
+      "meanExogenousNetPnlCents": -7191.651,
+      "meanPublicNetPnlCents": -7187.12,
+      "meanPublicNetExecutionContributionCents": 840.5495,
+      "meanExogenousNetExecutionContributionCents": -543.4285,
+      "publicNetExecutionCentsPerFilledUnit": 1.8562962390406572,
+      "exogenousNetExecutionCentsPerFilledUnit": -1.200124776396281,
+      "actualFilledQuantity": 452810,
+      "normalScenarioFilledQuantity": 160203,
+      "meanAbsoluteActiveInventory": 8.65002,
+      "p95MaxDrawdown": 0.0668059028746725,
+      "worstDecileDownsideLossCents2": 230143.77,
+      "markoutPredictionBuckets": {
+        "(0,2)": {
+          "fills": 5504,
+          "quantity": 24122,
+          "netCentsFillWeighted": 10722.79999999999,
+          "selectionCentsFillWeighted": 693.0,
+          "meanNetCentsPerFill": 1.9481831395348819,
+          "meanSelectionCentsPerFill": 0.12590843023255813
+        },
+        "0": {
+          "fills": 40870,
+          "quantity": 185313,
+          "netCentsFillWeighted": -97955.15000000002,
+          "selectionCentsFillWeighted": -142258.0,
+          "meanNetCentsPerFill": -2.3967494494739423,
+          "meanSelectionCentsPerFill": -3.4807438218742353
+        },
+        "4+": {
+          "fills": 38850,
+          "quantity": 43985,
+          "netCentsFillWeighted": -245091.90000000066,
+          "selectionCentsFillWeighted": -388927.0,
+          "meanNetCentsPerFill": -6.308671814671832,
+          "meanSelectionCentsPerFill": -10.01099099099099
+        },
+        "[2,4)": {
+          "fills": 68789,
+          "quantity": 193572,
+          "netCentsFillWeighted": 72361.95000000007,
+          "selectionCentsFillWeighted": -68810.5,
+          "meanNetCentsPerFill": 1.051940717265843,
+          "meanSelectionCentsPerFill": -1.0003125499716525
+        }
+      }
+    }
+  },
+  "pairedStatistics": {
+    "adaptive_fixed": {
+      "meanImprovementCents": -1.793,
+      "meanImprovementDoubledCents": -3.586,
+      "medianSeedBlockImprovementDoubledCents": 0.9,
+      "paired95PercentileCIImprovementDoubledCents": [
+        -7.225149999999999,
+        -0.18297500000000047
+      ],
+      "nonTrendingMeanImprovementCents": 0.0,
+      "meanImprovementByMarketCents": {
+        "REFRESH_V1": 1.97,
+        "PERSISTENT_V2": -5.556
+      },
+      "meanImprovementByRegimeCents": {
+        "STABLE": 0.0,
+        "TRENDING": -8.965,
+        "MEAN_REVERTING": 0.0,
+        "HIGH_VOLATILITY": 0.0,
+        "LOW_LIQUIDITY": 0.0,
+        "SHOCK": 0.0,
+        "TOXIC": 0.0,
+        "AGGRESSIVE": 0.0,
+        "MIXED": 0.0
+      },
+      "meanImprovementByTrendDirectionCents": {
+        "UP": 0.0,
+        "DOWN": -17.93
+      },
+      "positiveRegimeAdvantageConcentration": null,
+      "regimeConcentrationOver70Percent": false,
+      "losingSeedBlockFrequency": 0.42,
+      "rows": 1000
+    },
+    "adaptive_v2": {
+      "meanImprovementCents": 9252.3495,
+      "meanImprovementDoubledCents": 18504.699,
+      "medianSeedBlockImprovementDoubledCents": 18626.550000000003,
+      "paired95PercentileCIImprovementDoubledCents": [
+        18100.46685,
+        18901.759675
+      ],
+      "nonTrendingMeanImprovementCents": 577.651875,
+      "meanImprovementByMarketCents": {
+        "REFRESH_V1": 6619.05,
+        "PERSISTENT_V2": 11885.649
+      },
+      "meanImprovementByRegimeCents": {
+        "STABLE": 454.08,
+        "TRENDING": 43951.14,
+        "MEAN_REVERTING": 392.18,
+        "HIGH_VOLATILITY": 3124.77,
+        "LOW_LIQUIDITY": -987.58,
+        "SHOCK": 3615.995,
+        "TOXIC": 195.91,
+        "AGGRESSIVE": -942.22,
+        "MIXED": -1231.92
+      },
+      "meanImprovementByTrendDirectionCents": {
+        "UP": 34578.14,
+        "DOWN": 53324.14
+      },
+      "positiveRegimeAdvantageConcentration": 0.8495588255902904,
+      "regimeConcentrationOver70Percent": true,
+      "losingSeedBlockFrequency": 0.0,
+      "rows": 1000
+    },
+    "adaptive_side_aware": {
+      "meanImprovementCents": 7601.846,
+      "meanImprovementDoubledCents": 15203.692,
+      "medianSeedBlockImprovementDoubledCents": 14490.375,
+      "paired95PercentileCIImprovementDoubledCents": [
+        14440.504275,
+        15990.948049999999
+      ],
+      "nonTrendingMeanImprovementCents": 458.63375,
+      "meanImprovementByMarketCents": {
+        "REFRESH_V1": 9434.244,
+        "PERSISTENT_V2": 5769.448
+      },
+      "meanImprovementByRegimeCents": {
+        "STABLE": 120.35,
+        "TRENDING": 36174.695,
+        "MEAN_REVERTING": -444.41,
+        "HIGH_VOLATILITY": 4000.59,
+        "LOW_LIQUIDITY": -884.905,
+        "SHOCK": 4430.975,
+        "TOXIC": -199.395,
+        "AGGRESSIVE": -862.47,
+        "MIXED": -2491.665
+      },
+      "meanImprovementByTrendDirectionCents": {
+        "UP": 29916.71,
+        "DOWN": 42432.68
+      },
+      "positiveRegimeAdvantageConcentration": 0.8087958152875883,
+      "regimeConcentrationOver70Percent": true,
+      "losingSeedBlockFrequency": 0.0,
+      "rows": 1000
+    }
+  },
+  "eligibilityGates": {
+    "adaptive_fixed": {
+      "invariants": true,
+      "bothAttributionChannelsReconcile": true,
+      "deterministicReplay": true,
+      "positiveMeanPairedExogenousPnl": false,
+      "paired95PercentConfidenceIntervalAboveZero": false,
+      "nonTrendingMeanNonnegative": true,
+      "meanNonnegativeUnderEachMarketModel": false,
+      "publicNetExecutionContributionPerFilledUnitAtLeast95PercentControl": true,
+      "exogenousNetExecutionContributionNotWorseByOver0_1CentPerUnit": true,
+      "normalScenarioFilledQuantityAtLeast25PercentControl": true,
+      "worstDecileDownsideLossNotWorseByOver10Percent": true,
+      "p95DrawdownNotWorseByOver0_25PercentagePoints": true,
+      "meanAbsoluteActiveInventoryNotOver15PercentControl": true,
+      "runtimeInformationBoundary": true,
+      "finalSeedsReserved": true,
+      "regimeConcentrationRestrictsGeneralization": false
+    },
+    "adaptive_v2": {
+      "invariants": true,
+      "bothAttributionChannelsReconcile": true,
+      "deterministicReplay": true,
+      "positiveMeanPairedExogenousPnl": true,
+      "paired95PercentConfidenceIntervalAboveZero": true,
+      "nonTrendingMeanNonnegative": true,
+      "meanNonnegativeUnderEachMarketModel": true,
+      "publicNetExecutionContributionPerFilledUnitAtLeast95PercentControl": true,
+      "exogenousNetExecutionContributionNotWorseByOver0_1CentPerUnit": true,
+      "normalScenarioFilledQuantityAtLeast25PercentControl": true,
+      "worstDecileDownsideLossNotWorseByOver10Percent": true,
+      "p95DrawdownNotWorseByOver0_25PercentagePoints": true,
+      "meanAbsoluteActiveInventoryNotOver15PercentControl": true,
+      "runtimeInformationBoundary": true,
+      "finalSeedsReserved": true,
+      "regimeConcentrationRestrictsGeneralization": true
+    },
+    "adaptive_side_aware": {
+      "invariants": true,
+      "bothAttributionChannelsReconcile": true,
+      "deterministicReplay": true,
+      "positiveMeanPairedExogenousPnl": true,
+      "paired95PercentConfidenceIntervalAboveZero": true,
+      "nonTrendingMeanNonnegative": true,
+      "meanNonnegativeUnderEachMarketModel": true,
+      "publicNetExecutionContributionPerFilledUnitAtLeast95PercentControl": false,
+      "exogenousNetExecutionContributionNotWorseByOver0_1CentPerUnit": true,
+      "normalScenarioFilledQuantityAtLeast25PercentControl": true,
+      "worstDecileDownsideLossNotWorseByOver10Percent": true,
+      "p95DrawdownNotWorseByOver0_25PercentagePoints": true,
+      "meanAbsoluteActiveInventoryNotOver15PercentControl": true,
+      "runtimeInformationBoundary": true,
+      "finalSeedsReserved": true,
+      "regimeConcentrationRestrictsGeneralization": true
+    }
+  },
+  "eligibleCandidates": [
+    "adaptive_v2"
+  ],
+  "selectedCandidate": "adaptive_v2",
+  "decision": "QUALIFIED",
+  "finalEvaluation": "REQUIRES_FREEZE_BEFORE_FINAL_SEED_ACCESS",
+  "gateInterpretation": "All non-concentration boolean gates are mandatory. Regime concentration above 70% prohibits a broad generalization claim and is reported separately.",
+  "limitations": [
+    "synthetic exogenous reference",
+    "balanced cell average is the estimand",
+    "historical Phase II decision remains RETAIN_CONTROL"
+  ]
+}

@@ -99,3 +99,9 @@ JMH reports warmed microbenchmarks for a 100-step simulator call, FIFO match and
 ## Interview exercises
 
 Trace a two-fill match through `Simulator.submit`, reference capture, `FillProcessor`, ledger and attribution. Explain why a duplicate execution cannot settle twice. Then modify a candidate’s maximum spread in a temporary branch and predict which quote side is omitted before running `CandidateStrategyTest`. Finally, explain the failed validation gate using both public and exogenous result fields. Distinguish work you have personally reproduced from AI-assisted implementation and review.
+
+## Final Phase III results and decision
+
+A later owner-authorized experiment used fresh validation seeds 50001–50050 and then, after validation qualification, one held-out run over 30001–30100. This does not alter Phase II's earlier RETAIN_CONTROL decision. ADAPTIVE_V2's final exogenous mean was −4,870.72 cents/run (95% seed-block CI −5,934.96 to −3,813.74), versus −14,017.92 for the control; paired improvement was +9,147.19 cents (95% CI +9,034.00 to +9,263.06). The relative gates passed, but the negative absolute mean means no absolute profitability claim is supported. More than 70% of positive advantage came from TRENDING, restricting generalization. The complete plan, per-run results and selection logic are in `experiments/phase3-final-protocol.json`, `results/phase3/final/` and `docs/PHASE3_EVIDENCE_INDEX.md`. Do not rerun or tune on the consumed final range.
+
+The Phase III decision gate was designed prospectively after the earlier Phase II gate showed a limitation: its near-absolute execution-income floor plus separate volume minimum could reject a low-activity strategy regardless of its per-unit execution quality. The Phase II criteria were kept for that historical decision. Phase III separately froze total P&L, per-unit execution, participation, tail, inventory, drawdown and generalization criteria before fresh validation.

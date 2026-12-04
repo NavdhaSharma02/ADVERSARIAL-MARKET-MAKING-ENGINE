@@ -73,6 +73,28 @@ public final class SimulationController {
     }
   }
 
+  @GetMapping("/phase3")
+  public ResponseEntity<?> phaseThree() {
+    var validation = java.nio.file.Path.of("results/phase3/validation/selection-decision.json");
+    var heldOut = java.nio.file.Path.of("results/phase3/final/decision.json");
+    try {
+      if (!java.nio.file.Files.isRegularFile(validation)) return ResponseEntity.notFound().build();
+      if (java.nio.file.Files.size(validation) > 1_000_000
+          || java.nio.file.Files.isRegularFile(heldOut)
+              && java.nio.file.Files.size(heldOut) > 1_000_000) {
+        return ResponseEntity.status(503).body(Map.of("error", "Phase III evidence exceeds publication limit"));
+      }
+      var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+      var result = new LinkedHashMap<String, Object>();
+      result.put("validation", mapper.readTree(validation.toFile()));
+      result.put("final", java.nio.file.Files.isRegularFile(heldOut)
+          ? mapper.readTree(heldOut.toFile()) : null);
+      return ResponseEntity.ok(Collections.unmodifiableMap(result));
+    } catch (java.io.IOException e) {
+      return ResponseEntity.status(503).body(Map.of("error", "Phase III evidence cannot be read"));
+    }
+  }
+
   @GetMapping("/export")
   public ResponseEntity<DashboardState> export() {
     return ResponseEntity.ok()

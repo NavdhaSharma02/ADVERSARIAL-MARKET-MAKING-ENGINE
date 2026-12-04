@@ -403,5 +403,48 @@
     "AMME-Phase-II-Review-R3.zip": "94ef268c15c89cba0f1026c8446dbc698a28d5d6cbccfb5a70933732bdada88d",
     "AMME-Phase-II-Archive-Verification-R3.json": "f13a975fdb7afc0b62ae71ca09dc3a1d6015788767caa9c69ad0443dd32ed87c"
   },
-  "archiveNote": "The prior R3 complete and review paths currently have identical bytes and SHA-256. Both were preserved; the new Phase III complete/review archives are generated with distinct scopes."
+  "archiveNote": "The prior R3 complete and review paths currently have identical bytes and SHA-256. Both were preserved; the new Phase III complete/review archives are generated with distinct scopes.",
+  "phase3ClosureRecord": {
+    "recordedAtLocal": "2026-12-05 Asia/Kolkata",
+    "startingR3Revision": "c51cb9e0e3d35ea368f568b53a88559a9b7c79ae",
+    "phase2Decision": "RETAIN_CONTROL (historical; unchanged)",
+    "validationSourceRevision": "6489405fff9d7b45eea5b6b5ebfb88716390a1f9",
+    "finalSourceRevision": "9539696f8dd461fad97a09260ab99dcfa3e715d9",
+    "preFinalFrozenPlanCommit": "4f76261a1b0ad54f418f2b579a1f07de8f6f4939",
+    "currentSelectedStrategy": "ADAPTIVE_V2",
+    "selection": "PROMOTE relative to synthetic ADAPTIVE_CONTROL under prospective Phase III gates; absolute profitability not established",
+    "testCounts": {
+      "javaTestMethods": 79,
+      "javaFailures": 0,
+      "javaErrors": 0,
+      "javaSkipped": 0,
+      "jqwikProperties": 5,
+      "jqwikGeneratedChecks": 890,
+      "frontendTests": 3
+    },
+    "dependencyPins": {
+      "java": "21.0.12.1+1-LTS",
+      "maven": "3.9.11",
+      "node": "26.13.1",
+      "npm": "12.2.3",
+      "springBoot": "3.5.16",
+      "next": "16.5.0"
+    },
+    "experimentalConfigurationSha256": {
+      "phase3ValidationProtocol": "2b7941fedaa41d7b86fed3e91f5763914863a95490e33fbb7c7cbfb2620bb43f",
+      "phase3FinalProtocol": "a130342c14e65bd5e21d7deebacc51df87e6d9a7ae83d4d9955eacb491b3d7c7",
+      "r3SelectedCandidates": "32dcc77c01b5c5d65da5d85901bfceda970d9021d48cab16e26bb27706f73fd7"
+    },
+    "phase3ResultsSha256": {
+      "validationRuns": "c7b4f142219351f6e882bb83f8e2448b4ac350645f27dc643cb6093dc0fc3a05",
+      "finalRuns": "ad985557d1480aab846e6c9cd1791f0dd0cc2687c61fde1b5bc852153ee98142"
+    },
+    "artifactsAtClosure": {
+      "r3BaselineManifestSha256": "5c171552825b2a80c9062514c16e9ffd2d993411af7e50119994dd71ada05dab",
+      "validationPlanSha256": "bc1c708898805f92a92b16364855ae444b7d0d17dfabfa2bc0c25cecf75539d2",
+      "finalPlanSha256": "289eb42d07efb6ded251eed1d274b8b0ad24f170220f9c504586259ee92e435e",
+      "browserQaSha256": "36cd01ab8fd86234922c19ca3ee96624e4610d6146573fb6371298cd5f2ff558"
+    },
+    "note": "Initial baseline fields and historical artifact checksums above are preserved; closure values supplement rather than replace them."
+  }
 }

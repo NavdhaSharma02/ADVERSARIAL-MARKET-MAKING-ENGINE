@@ -1,0 +1,20 @@
+{
+  "rawRuns": 4000,
+  "expectedRuns": 4000,
+  "allInvariants": true,
+  "attributionChannelsReconciled": true,
+  "pathFingerprints": 1000,
+  "pathFingerprintsMatchAcrossStrategies": true,
+  "replayDeterministicByStrategy": {
+    "control": true,
+    "adaptive_fixed": true,
+    "adaptive_v2": true,
+    "adaptive_side_aware": true
+  },
+  "allReplaysDeterministic": true,
+  "finalSeedsAccessed": false,
+  "reservedRange": [
+    30001,
+    30100
+  ]
+}

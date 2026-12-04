@@ -1,5 +1,5 @@
 "use client";
-import { AttributionPanel, DirectionalPanel, ExperimentPanel, QuoteReferencePanel } from "../components/PhaseTwoPanels";
+import { AttributionPanel, DirectionalPanel, ExperimentPanel, PhaseThreePanel, QuoteReferencePanel } from "../components/PhaseTwoPanels";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   CartesianGrid,
@@ -41,7 +41,7 @@ type View = (typeof views)[number];
 const descriptions = [
   "Execution, inventory and adversarial pressure in one view.",
   "Order book depth, working quotes and recent executions.",
-  "Configure a deterministic experiment. Compare five strategies.",
+  "Configure a deterministic experiment. Compare historical and experimental strategies.",
   "Observe toxic flow, imbalance and changing market regimes.",
   "Capital, exposure and execution constraints.",
   "Recorded performance and engine-reported outcomes.",
@@ -950,9 +950,9 @@ export default function Terminal() {
                             setConfig({ ...config, strategy: e.target.value })
                           }
                         >
-                          {[...strategies, "ADAPTIVE_CONTROL", "ADAPTIVE_V2", "ADAPTIVE_SIDE_AWARE"].map((v) => (
+                          {[...strategies, "ADAPTIVE_CONTROL", "ADAPTIVE_FIXED", "ADAPTIVE_V2", "ADAPTIVE_SIDE_AWARE"].map((v) => (
                             <option key={v} value={v}>
-                              {title(v)}{["ADAPTIVE_V2", "ADAPTIVE_SIDE_AWARE"].includes(v) ? " (experimental)" : ""}
+                              {title(v)}{["ADAPTIVE_FIXED", "ADAPTIVE_V2", "ADAPTIVE_SIDE_AWARE"].includes(v) ? " (experimental)" : ""}
                             </option>
                           ))}
                         </select>
@@ -1508,7 +1508,7 @@ export default function Terminal() {
           )}
           {view === "Analytics" && (
             <>
-              <><AttributionPanel data={state?.diagnostics?.phase2} /><ExperimentPanel /></>
+              <><AttributionPanel data={state?.diagnostics?.phase2} /><ExperimentPanel /><PhaseThreePanel /></>
               <Panel
                 heading="Measured system benchmarks"
                 detail="SAVED ARTIFACT · NOT LIVE LATENCY"

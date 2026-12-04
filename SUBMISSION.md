@@ -1,41 +1,41 @@
 # Problem 3 — Adversarial Market-Making Agent
 
-Candidate Name: Aayush Dwivedi
-Institution: VIT Vellore
-Roll Identifier: 24BCT0058
-GitHub Repository Link: https://github.com/NavdhaSharma02/ADVERSARIAL-MARKET-MAKING-ENGINE
-Target Commit Hash: Supply the frozen submission SHA separately. Simulation experiments used source checkpoint `4ad092446c52366d32926389a7c2441a603e77c5`.
+Candidate Name: Aayush Dwivedi  
+Institution: VIT Vellore  
+Roll Identifier: 24BCT0058  
+GitHub Repository Link: https://github.com/NavdhaSharma02/ADVERSARIAL-MARKET-MAKING-ENGINE  
+Target Commit Hash: Provide the frozen local release SHA separately; the current Phase III result used source checkpoint `9539696f8dd461fad97a09260ab99dcfa3e715d9`.
 
-A commit cannot contain its own final SHA without changing it. The source checkpoint above identifies the experiment implementation, not the final submission commit. No repository access or official submission is asserted.
+A Git commit cannot contain its own final SHA. This is a local review candidate; repository publication and official submission are not claimed.
 
 ### 1. Problem Definition
 
-A market maker provides bid and ask liquidity while managing inventory and the risk that informed order flow trades against stale prices. Spread income must be assessed alongside fees, inventory exposure and adverse selection. This project evaluates those trade-offs in a deterministic synthetic market.
+A market maker supplies bid and ask liquidity while managing inventory and the risk that informed order flow trades against stale quotes. Spread capture must be evaluated after fees, adverse selection and inventory changes. This project studies those trade-offs in a deterministic synthetic market; it does not claim real-market profitability.
 
 ### 2. Solution Approach with Use Case
 
-Run `make run` for a deterministic sample and invariant checks. The laboratory configures strategies, market regimes, costs, latency and opponents. A funded risk gate controls orders before exchange admission. The historical adaptive strategy remains the control. Two experimental candidates use directional risk and eligible economic markouts. The official tournament protocol has not been supplied.
+Run `make run` for a seeded market and invariant checks, or use the laboratory to compare quoting strategies under identical market conditions. The exchange applies price-time FIFO. Independent risk admission reserves cash and inventory before an order reaches the book. Experiments separate public-reference and exogenous-reference valuation. The Yubi tournament interface remains an adapter boundary because official protocol details were unavailable.
 
 ### 3. User Interface Design
 
-A Next.js terminal provides seven views for live market data, strategy configuration, adversarial signals, risk, analytics and replay. REST and bounded SSE publish engine data. Exact attribution and reference freshness are displayed, with saved experimental comparisons clearly identified as synthetic.
+A responsive Next.js terminal exposes overview, live market, strategy laboratory, adversarial intelligence, risk, analytics and replay. It displays actual engine state and Phase III evidence, explicitly distinguishes simulation from live markets, and reports missing data rather than substituting fabricated results.
 
 ### 4. System Architecture and Technical Approach
 
-A framework-independent Java 21 core uses ordered price levels and FIFO queues for matching. Checked integer cents and doubled-cent references support settlement and exact attribution. A single writer sequences events. Candidate A combines inventory skew, volatility, fees, latency and directional flow. Candidate B uses causally matured per-side economic outcomes. Invalid or unavailable exact-horizon references are censored. Public and synthetic exogenous valuation channels reconcile independently.
+The Java 21 core uses integer-cent accounting, deterministic event sequencing and a single-writer simulation. FIXED, INVENTORY, VOLATILITY, AVELLANEDA and ADAPTIVE_CONTROL remain comparators. ADAPTIVE_FIXED corrects legacy size composition; ADAPTIVE_V2 and ADAPTIVE_SIDE_AWARE add separately tested defensive features. Public inputs exclude latent price, opponent identity, future markouts and regime labels. Economic markouts use valid exact-horizon references; invalid or terminal observations are censored.
 
 ### 5. Invariants, Concurrency and Edge Conditions
 
-An independent gate reserves cash and inventory for outstanding orders. Execution IDs prevent duplicate accounting. Delayed intentions are checked against current reference validity, passivity and risk. Queue preservation retains priority only for surviving quantity. Unit, property, integration and replay tests cover lifecycle, accounting, reference eligibility and determinism. The current core run reported 75 tests without failures, errors or skips. These checks are not a formal proof.
+The independent risk gate accounts for outstanding reservations; execution IDs prevent duplicate ledger application. Matching, lifecycle, attribution and deterministic replay are covered by 79 Java test methods and 890 generated jqwik checks. Validation and final runs reconcile both attribution channels exactly. These are automated checks, not formal proof.
 
 ### 6. Empirical Benchmarks and Performance Metrics
 
-On 30 validation seeds, nine synthetic regimes and two liquidity models, each policy had 540 runs. Mean exogenous P&L was −50.67 currency units for control, 2.11 for candidate A and −10.14 for candidate B. Public net execution contribution averaged 15.52, 8.36 and 8.76 respectively. Both candidates failed the predeclared execution-contribution floor, so control was retained and final seeds were not accessed. An empty Maven distribution and artifact cache ran `make run` in 78.03 seconds and the warm repeat in 22.84 seconds, with Java 21 preinstalled. Raw results and environment assumptions are preserved.
+Under the frozen Phase III protocol, ADAPTIVE_V2 was promoted relative to ADAPTIVE_CONTROL after one held-out run on 100 seed blocks. Mean exogenous P&L was −4,870.72 cents/run (95% CI −5,934.96 to −3,813.74); control was −14,017.92. Paired improvement was +9,147.19 cents (95% CI +9,034.00 to +9,263.06). Both absolute means are negative, so profitability is not established. Public execution contribution was 2.5158 versus 2.1244 cents/unit; exogenous contribution was −1.8453 versus −1.8195. TRENDING accounts for more than 70% of positive paired advantage, restricting generalization.
 
 ### 7. Trade-Off Analysis and Scalability Limits
 
-The single writer favors reproducibility. Actual arrival-intensity experiments increase events per step independently of duration. At 10× arrivals, persistent liquidity measured a median 23,904 simulation steps per second on the tested host. Retained order and execution identities grow with activity. Synthetic liquidity, uncalibrated market assumptions and missing tournament specifications limit external conclusions.
+The single writer favors deterministic financial state transitions. Concurrent experiment runs are independent. Retained execution/order identities and simulator history can grow with run activity. Results use synthetic liquidity and an exogenous reference, not calibrated exchange data. Tournament protocol, manual screen-reader review and real-market readiness remain unverified.
 
 ### 8. AI Assistance Audit Log
 
-Codex assisted design, implementation, research, testing and documentation. Review found that due acknowledgements could follow random opposing flow in an experimental scheduler; the scheduler was corrected and screening rerun. The Phase III release pass also identified a container DNS limitation and a test-network alias mismatch; these were isolated to verification setup, corrected using host-network image builds and a service alias, then Docker Compose browser workflows passed. The audit log distinguishes AI-performed work from personal owner review; no owner review is asserted here.
+AI tools assisted research, planning, implementation, tests, analysis and documentation; the detailed log distinguishes agent-performed work from owner review. Independent checks found a Phase III JSON normalization issue and a missing import in experiment-analysis scripts; both were corrected before accepted analysis. Browser QA also exposed an exact-label selector mismatch, corrected before the passing run. Prior engineering logs document the scheduler acknowledgement defect and its regression. No personal owner verification is claimed for work performed by an agent.

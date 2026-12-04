@@ -37,6 +37,12 @@ def label(row):
     return row["spec"]["id"].split("/", 1)[0]
 
 
+def normalized_spec(value):
+    result = json.loads(json.dumps(value))
+    result.setdefault("features", {}).setdefault("symmetricDefense", False)
+    return result
+
+
 def main():
     freeze = json.loads((OUT / "frozen-manifest.json").read_text())
     plan = [json.loads(line) for line in (OUT / "configuration.jsonl").read_text().splitlines()]
@@ -47,7 +53,7 @@ def main():
     path_map, keyed = {}, {}
     groups = {}
     for actual, spec in zip(rows, plan, strict=True):
-        if actual["spec"]["id"] != spec["id"] or actual["spec"]["cell"] != spec["cell"]:
+        if normalized_spec(actual["spec"]) != normalized_spec(spec):
             raise ValueError(f"final row/config mismatch {spec['id']}")
         s = actual["summary"]
         if s["invariantsVerified"] is not True:

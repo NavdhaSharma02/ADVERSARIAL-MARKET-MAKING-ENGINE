@@ -48,3 +48,11 @@ Live exercises and honest limitations are in INTERVIEW_PREPARATION.md, KNOWN_LIM
 ## Phase II demonstration
 
 Explain the observation boundary and the half-cent markout example in `COMPLETE_PROJECT_GUIDE.md`. Show the two experimental strategies and persistent-liquidity setting in the laboratory, then show attribution reconciliation and censoring in the dashboard. Open the validation decision and explain why control was retained despite positive paired P&L. Finish with the synthetic-market assumptions, identity-retention growth and missing official tournament adapter. The final seed split remains unused.
+
+## Phase III closing defense
+
+The historical Phase II outcome remains RETAIN_CONTROL. Under the separately predeclared Phase III protocol, ADAPTIVE_V2 was promoted relative to ADAPTIVE_CONTROL after one held-out run. Its absolute mean exogenous P&L is −4,870.72 cents/run, with a negative 95% confidence interval, so do not call it absolutely profitable. The paired advantage is +9,147.19 cents/run, CI +9,034.00 to +9,263.06; more than 70% is concentrated in TRENDING, limiting generalization.
+
+A positive portfolio result can come from inventory carry or directional exposure rather than profitable quote placement. Public markouts and synthetic exogenous outcomes are separate. The original Phase II gate stayed unchanged to avoid post-hoc criteria changes; fresh Phase III seeds and separately frozen gates were used for the new experiment. Risk admission checks reservations at submission, not a continuously updated marked-notional bound. Exact execution-id deduplication is retained because arbitrary TTL eviction could admit delayed duplicate reports.
+
+The final evidence and source references are in `results/phase3/final/decision.json`, `results/phase3/validation/selection-decision.json`, `docs/PHASE3_EVIDENCE_INDEX.md` and `docs/PHASE3_VERIFICATION.md`. Owner mastery and personal review are not certified by agent runs.

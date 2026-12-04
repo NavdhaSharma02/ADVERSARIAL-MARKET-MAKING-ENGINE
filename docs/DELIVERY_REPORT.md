@@ -80,3 +80,7 @@ The final cold `make run` took 78.03 seconds with empty Maven distribution and a
 A 100,000-step refresh-model run retained 1,165,234 order IDs, completed 2,762 owned fills and latched its circuit breaker. Peak RSS was 483,416 KiB with a 512 MiB heap cap. The requested-GC heap and snapshot-overhead probes, JMH forks, JFR recording, arrival and competitor-delay experiments are under `results/phase2/completion`. The last-source JMH run had high shared-host variability and is not a controlled speedup comparison.
 
 A rebuilt Docker stack, candidate controls and quote reasons were exercised through the browser. A short direct SSE test held 16 consumers unread, received HTTP 429 for a seventeenth and observed unchanged financial results. The official tournament protocol, calendar date of the stated Sunday cutoff, reviewer access and manual screen-reader review remain external or unperformed. The final submission commit SHA must be supplied separately from `SUBMISSION.md`.
+
+## Current Phase III closure
+
+This file retains its prior Phase I/II delivery record as historical context. The current local state is in `PHASE3_HANDOFF.md`, `PHASE3_VERIFICATION.md` and `FINAL_DELIVERY_REPORT.md`. A separate prospective Phase III experiment selected ADAPTIVE_V2 relative to control, but negative absolute exogenous P&L remains; do not substitute those figures for the earlier Phase II `RETAIN_CONTROL` results. The latest evidence index identifies exact source revisions and artifacts.

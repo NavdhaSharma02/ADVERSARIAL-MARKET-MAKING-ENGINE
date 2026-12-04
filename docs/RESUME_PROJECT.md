@@ -30,3 +30,7 @@ Interview talking points: why opposite open orders cannot be netted for safety; 
 - Implemented and evaluated two experimental quoting policies across seeded synthetic regimes and retained the control after both failed a predeclared execution-quality gate.
 
 These statements describe simulated evaluation. They do not imply live trading, tournament placement or personal review beyond the work actually performed.
+
+## Current evidence correction
+
+Describe Phase III only as a relative synthetic-market result: ADAPTIVE_V2 passed predeclared relative gates versus control, but absolute exogenous mean P&L remained negative (−4,870.72 cents/run). Do not claim profit, real trading, tournament success, or a performance rank. The complete run/protocol provenance is under `results/phase3/`.

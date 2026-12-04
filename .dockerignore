@@ -11,3 +11,11 @@ results/phase2/*
 !results/phase2/continuation/
 results/phase2/continuation/*
 !results/phase2/continuation/publication.json
+!results/phase3/
+results/phase3/*
+!results/phase3/validation/
+results/phase3/validation/*
+!results/phase3/validation/selection-decision.json
+!results/phase3/final/
+results/phase3/final/*
+!results/phase3/final/decision.json

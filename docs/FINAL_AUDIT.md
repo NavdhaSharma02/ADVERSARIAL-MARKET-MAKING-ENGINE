@@ -94,3 +94,11 @@ The owner authorized the bounded Phase III experiment after confirming flexible 
 | Phase III competitive experiment | NOT RUN at this checkpoint | Owner has since authorized it; implementation and a frozen protocol/source checkpoint must precede seeds `50001–50050`. Final seeds `30001–30100` remain protected. |
 
 The R3 `RETAIN_CONTROL` decision remains unchanged. The dashboard shows why the historical candidates failed the predeclared public execution-income gate. These checks do not demonstrate absolute profitability or tournament compatibility.
+
+## Phase III final closure update — 2026-12-05
+
+The earlier Part A checkpoint above is historical, not the current task status. The owner authorized the bounded experiment. The distinct prospective validation on 50 seeds/20 scenario cells produced only one qualifying candidate, ADAPTIVE_V2. A frozen single held-out evaluation on 100 seed blocks recorded `PROMOTE` relative to control. Its absolute exogenous mean P&L remained negative (−4,870.72 cents/run; CI wholly below zero), so the scientific objective of demonstrated profitable market making is not achieved. TRENDING explains more than 70% of its positive paired advantage and restricts generalization. Phase II's earlier `RETAIN_CONTROL` decision is preserved.
+
+The full actual browser suite passed on the current Compose stack, including strategy selection, API data, all seven views, responsive widths and error states. Three frontend tests, TypeScript, production build, 79 Java tests and 890 property checks passed. Docker builder inclusion of actual validation/final decision JSON was corrected and then image build/health passed. The initial browser locator mismatch was corrected and the full rerun passed. Current verification JSON is the authoritative release check record.
+
+Remaining limitations: post-commit clean checkout/hash preservation and packaging must be verified; official tournament specification, deadline/timezone, reviewer access and external submission remain unverified; no manual accessibility/visual-diff baseline; no absolute profitability; no formal proof or owner mastery claim.

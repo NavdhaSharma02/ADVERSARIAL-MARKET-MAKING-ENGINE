@@ -106,3 +106,21 @@ Beginner: change fixed spread through StrategyParameters, predict resulting quot
 **What did the snapshot probe establish?** On five shared-host seeds, full-history and metrics-only runs matched inventory, P&L, fees, fills, both attribution channels and the exogenous-path fingerprint. It measured wall time and current-thread allocation for both modes. The small fixed-order experiment is not a controlled production speedup claim.
 
 **What would you implement live?** Add a new quote-omission rule, write a numerical candidate test that demonstrates the exact reason and unchanged opposite side, then trace the value through `QuoteDecision`, the simulation diagnostic and `PhaseTwoPanels`. Explain why risk admission remains independent.
+
+## Phase III final decision questions
+
+**Why promote a strategy when it lost money?** `PROMOTE` means it passed the frozen relative gates versus this simulator's control, not that it is profitable. ADAPTIVE_V2 lost a mean 4,870.72 cents per run under exogenous valuation; its 95% interval was entirely negative. It improved paired mean versus control by 9,147.19 cents. I would describe the result as relative risk/return improvement in a synthetic model.
+
+**Why do public and exogenous execution contributions differ?** Public reference is observable to the agent and may be stale/carry-forward; exogenous reference is a synthetic research price available only to offline evaluators. They answer different valuation questions. Neither is automatically real fair value. The final V2 contributions were +2.5158 cents/unit public and −1.8453 cents/unit exogenous.
+
+**Why does a positive total P&L not prove good execution?** Inventory carry, directional exposure, fees and execution edge are distinct components. A strategy can earn from price drift while losing versus a funded-hold baseline or paying toxic flow. This is why paired P&L, per-filled-unit execution, inventory and downside are reported separately.
+
+**Why retain the old Phase II gate if it had a limitation?** The gate was predeclared for Phase II; changing it after observing data would invalidate that decision. Phase III used a newly frozen prospective protocol and fresh validation to split profitability, per-unit execution, participation and risk.
+
+**Why not evict old execution IDs with a TTL?** An arbitrarily late duplicate could then be counted twice. Exact deduplication identity is retained unless a protocol provides a bounded idempotency window or durable compaction proof.
+
+**Does the risk gate enforce a continuous marked-notional ceiling?** It checks funded cash/inventory reservations and configured checks at admission. Price can move after admission; that is not a continuously maintained market-value ceiling.
+
+**What does trend concentration mean?** Over 70% of positive paired advantage came from TRENDING. Therefore I avoid claiming broad market generalization, even though directions were balanced and both model families were tested.
+
+See `results/phase3/final/decision.json`, `docs/PHASE3_VERIFICATION.md` and `docs/PHASE3_EVIDENCE_INDEX.md` for exact definitions and values. The final experiment was run once; do not tune on its seed range.

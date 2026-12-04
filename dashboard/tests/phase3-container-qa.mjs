@@ -51,6 +51,10 @@ try {
   checks.push("invalid configuration blocked");
   await page.getByLabel("Duration (steps)", { exact: true }).fill("2000");
   await page.getByLabel("Random seed", { exact: true }).fill("4242");
+  const strategySelect = page.locator("select").filter({ has: page.locator('option[value="ADAPTIVE_FIXED"]') }).first();
+  assert.ok((await strategySelect.locator("option").allTextContents()).some((text) => text.includes("Adaptive fixed")));
+  assert.equal(await strategySelect.inputValue(), "ADAPTIVE_V2");
+  checks.push("promoted strategy is selected by default and ADAPTIVE_FIXED is selectable");
   await page.getByLabel("Fee (basis points)", { exact: true }).fill("2");
   await page.getByLabel("Opposing flow").selectOption("INFORMED");
   await page.getByLabel("Risk aversion", { exact: true }).fill("0.1");
@@ -106,6 +110,14 @@ try {
         nodes: v.nodes.length,
       })),
     });
+    if (name === "Analytics") {
+      const reportText = await page.locator("body").innerText();
+      assert.ok(reportText.includes("Phase III validation and held-out decision"));
+      assert.ok(reportText.includes("PROMOTE"));
+      assert.ok(reportText.includes("Absolute profitability not established"));
+      assert.ok(reportText.includes("TRENDING"));
+      checks.push("actual validation gates, final outcome, concentration and absolute P&L disclosure");
+    }
   }
   checks.push("seven views and actual screenshots");
   await nav("Overview");

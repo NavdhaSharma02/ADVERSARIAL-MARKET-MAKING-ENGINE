@@ -42,6 +42,6 @@ public record SimulationConfig(
   }
 
   public static SimulationConfig defaults() {
-    return new SimulationConfig(42, 1000, "ADAPTIVE", "MIXED", 2, 1, 2, 12, true);
+    return new SimulationConfig(42, 1000, "ADAPTIVE_V2", "MIXED", 2, 1, 2, 12, true);
   }
 }

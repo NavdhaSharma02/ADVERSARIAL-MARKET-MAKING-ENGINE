@@ -1,41 +1,41 @@
-# Phase III verification — mandatory Part A checkpoint
+# Phase III verification
 
-This record covers the mandatory Phase III closure work through the dashboard/reviewer-evidence checkpoint. It is not the final post-experiment release audit. The clean source checkout tested was `0233dff66f63478c89be4efbd8699a7552a352ef`; it is based on reviewed R3 `c51cb9e0e3d35ea368f568b53a88559a9b7c79ae`. The persistent browser test harness and documentation/evidence changes were added after the clean Java run; Java production sources were unchanged. Re-run all relevant checks after Phase III candidate changes.
+This record distinguishes executed Phase III experiment runs from release checks. All experiment inputs are synthetic and all financial values use integer cents internally. The Phase II decision remains historical `RETAIN_CONTROL`; the separate prospective Phase III protocol selected `ADAPTIVE_V2` relative to its synthetic control. No real-world profitability or Yubi tournament compatibility is established.
 
-## Environment
+## Source and environment
 
-- Java: OpenJDK 21.0.12.1+1-LTS; Linux amd64, 12 logical processors; sample JVM heap 512 MiB.
-- Node/npm: 26.13.1 / 12.2.3.
-- Docker/Compose: 29.10.1 / 5.8.1.
-- Browser: Playwright 1.62.1 with local Chromium; axe-core 4.11.1.
-- The clean detached worktree used the populated Maven distribution/artifact caches. The reported 4.153-second `make run` is therefore a warm-dependency-cache timing, not a cold-download claim. The historical empty-Maven-cache R3 run is 78.03 seconds, below the 180-second requirement.
+- R3 reviewed baseline: `c51cb9e0e3d35ea368f568b53a88559a9b7c79ae`.
+- Phase III source used for validation: `6489405fff9d7b45eea5b6b5ebfb88716390a1f9`.
+- Source used for one-shot final evaluation: `9539696f8dd461fad97a09260ab99dcfa3e715d9`.
+- Frozen final plan committed before evaluation: `4f76261a1b0ad54f418f2b579a1f07de8f6f4939`.
+- Java 21.0.12.1+1-LTS, Maven 3.9.11, Node 26.13.1/npm 12.2.3; Linux amd64, 12 logical processors; Docker 29.10.1 / Compose 5.8.1.
+- Dashboard browser: Playwright 1.62.1, local Chromium and axe-core 4.11.1.
 
-## Recorded checks
+## Experiment execution and independent checks
 
-| Exact command | Exit / time | Result and artifact |
-|---|---:|---|
-| `make run` in `/tmp/amme-phase3-release-0233dff` | 0 / 4.153 s | 2,000 synthetic steps; invariants and deterministic replay true; output only to ignored `runs/sample.json`. Log: `results/phase3/evidence/make-run-release-0233dff.log`. |
-| `make test` in `/tmp/amme-phase3-release-0233dff` | 0 / 11.752 s | 75 Java methods; 0 failures/errors/skips; 5 jqwik properties / 890 generated checks; submission checker passed on the then-current 591-word text. Log: `results/phase3/evidence/make-test-release-0233dff.log`. |
-| `make benchmark` in `/tmp/amme-phase3-release-0233dff` | 0 / 14.690 s | Wrote only ignored `runs/benchmark.json`. Log: `results/phase3/evidence/make-benchmark-release-0233dff.log`. |
-| SHA-256 comparison for `results/benchmark.json`, `calibration.json`, `strategy-summary.csv`, root `verification.json`, and Phase II completion verification | 0 | All five match `results/phase3/baseline-manifest.json`; clean detached worktree remained clean after run/test/benchmark. |
-| `python3 scripts/check_submission.py` | 0 | Current submission is 612/800 words; all eight sections/header fields present. |
-| Local Markdown-link sweep of 55 Markdown files | 0 | Zero missing local targets. External links were not fetched. |
-| `docker build --network=host -t amme-phase3-engine:local .` | 0 / 0.500 s warm cache | Engine image built from pinned Java/Maven bases. |
-| Dashboard `docker build --network=host --build-arg BACKEND_URL=http://engine:8080 -f dashboard.Dockerfile -t amme-phase3-compose-dashboard:local ./dashboard` | 0 / 31.295 s | `npm ci`, production Next build and TypeScript build pass. |
-| `docker compose -p amme-phase3-default up --build -d` | 0 / 37.436 s | Both containers started; `/api/health` reported `ok`, proxied `/api/state` reported `IDLE`. Details: `results/phase3/evidence/default-compose-startup-check.json`. |
-| `npm test` inside pinned dashboard image | 0 / 5.788 s | 3 tests passed, 0 failures/skips. |
-| `npm run typecheck` in disposable root-run dashboard image | 0 / 3.006 s | TypeScript pass. A non-root test invocation failed to write root-owned `/app/tsconfig.tsbuildinfo`; image production build itself passed type checking. Both outcomes are preserved in `results/phase3/evidence/`. |
-| `node tests/phase3-container-qa.mjs` against the default Compose stack | 0 / 16.459 s | 14 workflow checks, all 7 views, zero console errors and zero automated axe violations; actual screenshots in `results/phase3/default-compose-views/`, report `results/phase3/default-compose-browser-qa.json`. |
-| Re-read supplied PDF via `pdfinfo`/`pdftotext` and full extracted text | 0 | Four pages; SHA-256 is recorded in `docs/ASSESSMENT_REQUIREMENTS.md`. |
+| Check | Command / source | Result |
+|---|---|---|
+| Phase III validation | `JAVA_HOME=… python scripts/run_phase3_validation.py --workers 4` at source `6489405…` | Exit 0, 4,000 runs (4 strategies × 20 scenario cells × 50 seeds), 75.04 s. Raw JSONL SHA-256 `c7b4f142219351f6e882bb83f8e2448b4ac350645f27dc643cb6093dc0fc3a05`. |
+| Validation analysis | `python scripts/analyze_phase3_validation.py` | Exit 0. 4,000 rows match frozen plan; all invariants and both attribution identities pass; 1,000 path groups agree across strategies; 50 complete seed blocks; final range not read. |
+| Validation replay | `python scripts/analyze_phase3_validation.py` plus frozen replay records | Four policies replayed independently with exact summary equality; replay and experiment use only eligible public inputs. |
+| Phase III held-out final | `JAVA_HOME=… python scripts/run_phase3_final.py` at source `9539696…` | Exit 0, 14,000 runs (7 strategies × 20 cells × 100 seeds), 212.79 s. Raw JSONL SHA-256 `ad985557d1480aab846e6c9cd1791f0dd0cc2687c61fde1b5bc852153ee98142`. One-shot marker recorded. |
+| Final analysis | `python scripts/analyze_phase3_final.py` | Exit 0. Exact 14,000 frozen rows, invariants, both attribution identities and 2,000 complete exogenous path groups verified. Final seed results were not rerun for replay. |
+| Core regression | `make test` | Exit 0; 79 JUnit test methods, 0 failures/errors/skips; 5 jqwik properties, 890 generated checks. `scripts/check_submission.py` passed at the run revision. |
+| Frontend unit tests | `cd dashboard && npm test` | Exit 0; 3 passed, 0 failed. |
+| Frontend typecheck/build | `cd dashboard && npm run typecheck`; `BACKEND_URL=http://127.0.0.1:18090 npm run build` | Exit 0 for both; production build included TypeScript validation. |
+| Container | `docker compose … build`, then Compose up at host ports 18090/13006 | Engine became healthy. Dashboard `/api/state` and `/api/phase3` returned actual simulation and experiment data. A first Docker build failed when the builder lacked experiment decision files; Docker context was corrected to include only the two compact decision JSON files, then the image built successfully. |
+| Browser QA | `node tests/phase3-container-qa.mjs` against Compose at `http://127.0.0.1:13006` | Exit 0; REST/SSE, invalid config rejection, run/pause/resume/stop, option delivery, replay, seven views, actual comparison, equity reconciliation, export, mobile widths, error state. Zero console errors and zero axe violations. Screenshots in `results/phase3/phase3-final-views/`. Visual comparison is inconclusive because no prior baseline exists; no manual screen-reader audit. |
+| Sample command | `make run` | Exit 0 in 2.39 s warm in the current working tree, 2,000 steps; exact replay and invariants true; writes ignored `runs/sample.json`. The final clean-checkout post-commit timing and artifact-preservation check is recorded separately in the final verification JSON. |
+| Ordinary benchmark command | `make benchmark` | Exit 0 in 14.04 s warm; writes ignored `runs/benchmark.json`. This is the small built-in synthetic benchmark, not the Phase III experiment. |
 
-`results/phase3/verification.json` records commands, work directories, source checkpoint, test counts, failure attempts, artifacts and limitations in machine-readable form. The first bridge-network Docker build failed because that builder could not resolve Maven Central. The host could resolve it; host-network builds passed. The first manually created browser network also omitted a service alias; after adding the Compose-equivalent alias, the full manual-stack test passed. The default Compose stack then passed without that workaround. No failed attempt is counted as a pass.
+The automated browser suite initially had an exact-label locator that failed because the strategy label contains its option text. The locator was changed to target the unique select containing option value `ADAPTIVE_FIXED`; the full browser suite then passed. A first combined `make run` timing wrapper used unavailable `/usr/bin/time` and was rerun with Bash's built-in timer; this did not execute the sample on the failed attempt.
 
-## Dashboard coverage and limits
+## Quantitative outcome
 
-The automated flow checked REST/SSE, rejection of invalid duration, run/pause/resume/stop, reserved-order cleanup, parameter delivery, deterministic replay, all seven views, equity/P&L reconciliation, five-strategy comparison, audit slider/search/JSON export, 375px and 768px overflow, and disconnected/error state. Axe scanned each view and reported zero automated violations. There is no previous image baseline, no manual screen-reader review, and no web-vitals benchmark.
+Validation selected `ADAPTIVE_V2` for the held-out test under the prospective Phase III gates. The one-shot final outcome is `PROMOTE` **relative to ADAPTIVE_CONTROL**. Mean exogenous net P&L was −4,870.72 cents/run for V2 (95% seed-block CI −5,934.96 to −3,813.74) and −14,017.92 cents/run for control. The paired improvement was +9,147.19 cents/run (95% CI +9,034.00 to +9,263.06). Both absolute means are negative; the experiment therefore does not establish an absolutely profitable market maker.
 
-## Experiment and release boundaries
+V2 public net execution contribution was 2.5158 cents/filled unit versus 2.1244 for control; exogenous execution contribution was −1.8453 versus −1.8195 (difference within the predeclared 0.1-cent tolerance). It traded 201,775 versus 411,445 units (49.0%); mean absolute active inventory was 5.62 versus 13.90 and p95 drawdown was 0.0688 versus 0.1013. More than 70% of positive paired advantage came from TRENDING, so broad generalization is restricted. Full aggregates, paired differences and exact gates are in `results/phase3/{validation,final}/`.
 
-The historical Phase II decision remains `RETAIN_CONTROL`; its complete result evidence and compressed raw validation data are indexed at `docs/PHASE3_EVIDENCE_INDEX.md`. At this checkpoint no Phase III validation or final seeds were accessed. The owner subsequently authorized the bounded experiment because the timing constraint is flexible. The experiment still needs its frozen source/protocol checkpoint and full tests before seed `50001–50050` can be read. Final seeds `30001–30100` remain withheld unless a candidate qualifies.
+## Release gaps
 
-The standard Compose build/start and browser path is verified locally. Manual screen-reader audit, official Yubi tournament API/rules, external repository access, and official submission remain outside local verification.
+The final source still needs a clean post-commit checkout running `make run`, `make test`, `make benchmark` with before/after historical SHA-256 comparison, then archive creation/verification. Official tournament rules/API, deadline/timezone, external repository permissions and official submission are unavailable or unverified. Docker bridge DNS failed in an earlier build; host-network builds passed. The CI/UI test environment does not certify real-market execution, absolute profitability, a visual-diff baseline, manual accessibility or formal verification.

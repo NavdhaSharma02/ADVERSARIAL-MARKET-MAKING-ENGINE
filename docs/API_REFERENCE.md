@@ -36,3 +36,7 @@ Summary adds marketObservation, publicAttribution, exogenousAttribution, carried
 Optional run fields `cancellationProbability`, `externalTtl`, `repricingTicks`, `arrivalsPerStep`, `competitorPlacementLatency` and `competitorCancellationLatency` configure the synthetic market. Omitted values preserve the prior defaults. `symmetricDefense` enables the controlled symmetric candidate-A ablation.
 
 Phase II quote diagnostics publish `quoteReasons.bid` and `quoteReasons.ask` alongside the unchanged four-field `quoteIntent`. Candidate reasons come from the applied quote rule; legacy adapters use `STRATEGY_OMITTED` for an absent side. `workingQuoteAges` identifies local resting orders and their virtual-step age. Summary fields include retained order and execution identity counts, pending economic labels and bounded audit-event count. A nonlocal exchange adapter may return an unavailable retained-order count.
+
+## Phase III experiment evidence
+
+`GET /api/phase3` returns the recorded validation selection and optional held-out decision from the compact checked-in result summaries. It does not run experiments or expose per-run raw results. The dashboard must treat absent decision data as unavailable and must not infer zeros. The endpoint exposes research evidence only; it is not an order or external trading API.
