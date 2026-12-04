@@ -1,0 +1,308 @@
+{
+  "protocol": "AMME_PHASE3_HELD_OUT_FINAL_V1",
+  "stage": "PHASE3_FINAL",
+  "eligible": true,
+  "validationDecision": "QUALIFIED",
+  "selectedStrategy": "ADAPTIVE_V2",
+  "codeRevision": "9539696f8dd461fad97a09260ab99dcfa3e715d9",
+  "validationSourceRevision": "6489405fff9d7b45eea5b6b5ebfb88716390a1f9",
+  "validationDecisionSha256": "d5d5a81bf8d3b8417e1c4a544c34f6f1cdb44abc3477cbbfabe9a945369b1c7d",
+  "validationGates": {
+    "invariants": true,
+    "bothAttributionChannelsReconcile": true,
+    "deterministicReplay": true,
+    "positiveMeanPairedExogenousPnl": true,
+    "paired95PercentConfidenceIntervalAboveZero": true,
+    "nonTrendingMeanNonnegative": true,
+    "meanNonnegativeUnderEachMarketModel": true,
+    "publicNetExecutionContributionPerFilledUnitAtLeast95PercentControl": true,
+    "exogenousNetExecutionContributionNotWorseByOver0_1CentPerUnit": true,
+    "normalScenarioFilledQuantityAtLeast25PercentControl": true,
+    "worstDecileDownsideLossNotWorseByOver10Percent": true,
+    "p95DrawdownNotWorseByOver0_25PercentagePoints": true,
+    "meanAbsoluteActiveInventoryNotOver15PercentControl": true,
+    "runtimeInformationBoundary": true,
+    "finalSeedsReserved": true,
+    "regimeConcentrationRestrictsGeneralization": true
+  },
+  "regimeConcentrationRestrictsGeneralization": true,
+  "selectedR3ParametersSha256": "32dcc77c01b5c5d65da5d85901bfceda970d9021d48cab16e26bb27706f73fd7",
+  "protocolSha256": "a130342c14e65bd5e21d7deebacc51df87e6d9a7ae83d4d9955eacb491b3d7c7",
+  "finalPlanSha256": "2ffd6f5f4fa4447c25f0f359410a30942094a153641c838b3689de499fa4970b",
+  "finalSeeds": [
+    30001,
+    30100
+  ],
+  "runCount": 14000,
+  "scenarioCellCount": 20,
+  "strategies": [
+    "ADAPTIVE_CONTROL",
+    "ADAPTIVE_FIXED",
+    "ADAPTIVE_V2",
+    "FIXED",
+    "INVENTORY",
+    "VOLATILITY",
+    "AVELLANEDA"
+  ],
+  "configuration": {
+    "control": {
+      "strategy": "ADAPTIVE_CONTROL",
+      "features": {
+        "inventorySkew": true,
+        "volatilitySpread": true,
+        "toxicityDefense": true,
+        "trendAdjustment": true,
+        "weightedTouch": true,
+        "directionalDefense": true,
+        "toxicitySizing": true,
+        "empiricalAdverseSelection": false,
+        "preserveQueue": false,
+        "maximumRetainedQuoteAge": 15,
+        "symmetricDefense": false
+      },
+      "parameters": {
+        "riskAversion": 0.05,
+        "arrivalDecay": 0.5,
+        "baseSize": 5,
+        "fixedHalfSpread": 3
+      },
+      "adaptiveV2": {
+        "betaW": 0.5,
+        "betaU": 0,
+        "inventoryCoefficient": 0.12,
+        "volatilityCoefficient": 1,
+        "latencyCoefficient": 0.2,
+        "defenseCoefficient": 8,
+        "minHalfSpread": 2,
+        "maxHalfSpread": 100,
+        "baseQuantity": 5
+      },
+      "adverseThresholds": {
+        "halveTicks": 2,
+        "oneUnitTicks": 4
+      }
+    },
+    "adaptive_fixed": {
+      "strategy": "ADAPTIVE_FIXED",
+      "features": {
+        "inventorySkew": true,
+        "volatilitySpread": true,
+        "toxicityDefense": true,
+        "trendAdjustment": true,
+        "weightedTouch": true,
+        "directionalDefense": true,
+        "toxicitySizing": true,
+        "empiricalAdverseSelection": false,
+        "preserveQueue": false,
+        "maximumRetainedQuoteAge": 15,
+        "symmetricDefense": false
+      },
+      "parameters": {
+        "riskAversion": 0.05,
+        "arrivalDecay": 0.5,
+        "baseSize": 5,
+        "fixedHalfSpread": 3
+      },
+      "adaptiveV2": {
+        "betaW": 0.5,
+        "betaU": 0,
+        "inventoryCoefficient": 0.12,
+        "volatilityCoefficient": 1,
+        "latencyCoefficient": 0.2,
+        "defenseCoefficient": 8,
+        "minHalfSpread": 2,
+        "maxHalfSpread": 100,
+        "baseQuantity": 5
+      },
+      "adverseThresholds": {
+        "halveTicks": 2,
+        "oneUnitTicks": 4
+      }
+    },
+    "adaptive_v2": {
+      "strategy": "ADAPTIVE_V2",
+      "features": {
+        "inventorySkew": true,
+        "volatilitySpread": true,
+        "toxicityDefense": true,
+        "trendAdjustment": false,
+        "weightedTouch": true,
+        "directionalDefense": true,
+        "toxicitySizing": true,
+        "empiricalAdverseSelection": false,
+        "preserveQueue": true,
+        "maximumRetainedQuoteAge": 10
+      },
+      "parameters": {
+        "riskAversion": 0.05,
+        "arrivalDecay": 0.5,
+        "baseSize": 5,
+        "fixedHalfSpread": 3
+      },
+      "adaptiveV2": {
+        "betaW": 1,
+        "betaU": 0,
+        "inventoryCoefficient": 0.24,
+        "volatilityCoefficient": 1.5,
+        "latencyCoefficient": 0.2,
+        "defenseCoefficient": 12,
+        "minHalfSpread": 4,
+        "maxHalfSpread": 100,
+        "baseQuantity": 3
+      },
+      "adverseThresholds": {
+        "halveTicks": 2,
+        "oneUnitTicks": 4
+      }
+    },
+    "fixed": {
+      "strategy": "FIXED",
+      "features": {
+        "inventorySkew": true,
+        "volatilitySpread": true,
+        "toxicityDefense": true,
+        "trendAdjustment": false,
+        "weightedTouch": true,
+        "directionalDefense": true,
+        "toxicitySizing": true,
+        "empiricalAdverseSelection": false,
+        "preserveQueue": false,
+        "maximumRetainedQuoteAge": 15,
+        "symmetricDefense": false
+      },
+      "parameters": {
+        "riskAversion": 0.05,
+        "arrivalDecay": 0.5,
+        "baseSize": 5,
+        "fixedHalfSpread": 3
+      },
+      "adaptiveV2": {
+        "betaW": 0.5,
+        "betaU": 0,
+        "inventoryCoefficient": 0.12,
+        "volatilityCoefficient": 1,
+        "latencyCoefficient": 0.2,
+        "defenseCoefficient": 8,
+        "minHalfSpread": 2,
+        "maxHalfSpread": 100,
+        "baseQuantity": 5
+      },
+      "adverseThresholds": {
+        "halveTicks": 2,
+        "oneUnitTicks": 4
+      }
+    },
+    "inventory": {
+      "strategy": "INVENTORY",
+      "features": {
+        "inventorySkew": true,
+        "volatilitySpread": false,
+        "toxicityDefense": true,
+        "trendAdjustment": false,
+        "weightedTouch": true,
+        "directionalDefense": true,
+        "toxicitySizing": true,
+        "empiricalAdverseSelection": false,
+        "preserveQueue": false,
+        "maximumRetainedQuoteAge": 15,
+        "symmetricDefense": false
+      },
+      "parameters": {
+        "riskAversion": 0.05,
+        "arrivalDecay": 0.5,
+        "baseSize": 5,
+        "fixedHalfSpread": 3
+      },
+      "adaptiveV2": {
+        "betaW": 0.5,
+        "betaU": 0,
+        "inventoryCoefficient": 0.12,
+        "volatilityCoefficient": 1,
+        "latencyCoefficient": 0.2,
+        "defenseCoefficient": 8,
+        "minHalfSpread": 2,
+        "maxHalfSpread": 100,
+        "baseQuantity": 5
+      },
+      "adverseThresholds": {
+        "halveTicks": 2,
+        "oneUnitTicks": 4
+      }
+    },
+    "volatility": {
+      "strategy": "VOLATILITY",
+      "features": {
+        "inventorySkew": true,
+        "volatilitySpread": true,
+        "toxicityDefense": true,
+        "trendAdjustment": false,
+        "weightedTouch": true,
+        "directionalDefense": true,
+        "toxicitySizing": true,
+        "empiricalAdverseSelection": false,
+        "preserveQueue": false,
+        "maximumRetainedQuoteAge": 15,
+        "symmetricDefense": false
+      },
+      "parameters": {
+        "riskAversion": 0.05,
+        "arrivalDecay": 0.5,
+        "baseSize": 5,
+        "fixedHalfSpread": 3
+      },
+      "adaptiveV2": {
+        "betaW": 0.5,
+        "betaU": 0,
+        "inventoryCoefficient": 0.12,
+        "volatilityCoefficient": 1,
+        "latencyCoefficient": 0.2,
+        "defenseCoefficient": 8,
+        "minHalfSpread": 2,
+        "maxHalfSpread": 100,
+        "baseQuantity": 5
+      },
+      "adverseThresholds": {
+        "halveTicks": 2,
+        "oneUnitTicks": 4
+      }
+    },
+    "avellaneda": {
+      "strategy": "AVELLANEDA",
+      "features": {
+        "inventorySkew": true,
+        "volatilitySpread": true,
+        "toxicityDefense": false,
+        "trendAdjustment": false,
+        "weightedTouch": true,
+        "directionalDefense": false,
+        "toxicitySizing": false,
+        "empiricalAdverseSelection": false,
+        "preserveQueue": false,
+        "maximumRetainedQuoteAge": 15,
+        "symmetricDefense": false
+      },
+      "parameters": {
+        "riskAversion": 0.05,
+        "arrivalDecay": 0.5,
+        "baseSize": 5,
+        "fixedHalfSpread": 3
+      },
+      "adaptiveV2": {
+        "betaW": 0.5,
+        "betaU": 0,
+        "inventoryCoefficient": 0.12,
+        "volatilityCoefficient": 1,
+        "latencyCoefficient": 0.2,
+        "defenseCoefficient": 8,
+        "minHalfSpread": 2,
+        "maxHalfSpread": 100,
+        "baseQuantity": 5
+      },
+      "adverseThresholds": {
+        "halveTicks": 2,
+        "oneUnitTicks": 4
+      }
+    }
+  },
+  "finalSeedsNotYetStarted": true
+}
