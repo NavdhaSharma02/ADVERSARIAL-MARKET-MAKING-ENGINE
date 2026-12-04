@@ -1,0 +1,74 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "view": "Overview",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "view": "Live Market",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "view": "Strategy Laboratory",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "view": "Adversarial Intelligence",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "view": "Risk",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "view": "Analytics",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "view": "Audit Replay",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "view": "Overview",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "view": "Live Market",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "view": "Strategy Laboratory",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "view": "Adversarial Intelligence",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "view": "Risk",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "view": "Analytics",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "view": "Audit Replay",
+      "violations": []
+    }
+  ]
+}

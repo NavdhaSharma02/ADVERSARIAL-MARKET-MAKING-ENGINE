@@ -72,6 +72,12 @@
       "status": "PASS",
       "exitCode": 0,
       "result": "Overview, Live Market, Strategy Laboratory, Adversarial Intelligence, Risk, Analytics, Audit Replay; zero page errors; screenshots under results/phase3/views/"
+    },
+    {
+      "command": "axe-core WCAG 2.1 AA scan at 1440px and 390px across seven views",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "14 view-width scans; zero automated violations; results/phase3/axe-views.json"
     }
   ],
   "historicalEvidence": "results/phase2/completion/verification.json",
