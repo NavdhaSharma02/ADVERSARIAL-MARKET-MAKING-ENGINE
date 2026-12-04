@@ -1,0 +1,15 @@
+# Phase II verification and delivery
+
+The financial foundation and existing-strategy attribution diagnostic are delivered at source checkpoint `6337feb4e57677853a61f947ae1726d632028ca4`. The tested production source is equivalent across the final test, diagnostic, cold and warm builds, isolated containers and profiling. The final Maven run also includes the added standalone markout fixture and separates the test engines into distinct report classes.
+
+- 55 Java test methods, including five hand-computed attribution fixtures and 890 generated property checks across the property suite. Zero failures, errors or skips on corrected source.
+- Two expiry regressions failed as expected on the Phase I revision. The corrected amendment contract passes both.
+- Cold-cache `make run` completed in 53.71 seconds and warm in 7.99 seconds on the installed Java 21 host. The original 600-word submission check passes. Phase I results were checksummed and preserved.
+- Container build, startup, HTTP, SSE and seven-view browser QA passed on isolated local ports after retrying the build with host networking to bypass container DNS failure. The original Compose file was not changed. Axe recorded zero violations. Manual screen-reader and visual comparison against an earlier Phase II baseline were not performed.
+- Three JMH fixtures completed two forks of five measurement iterations each. Means were 1,381.107 μs for the complete simulation fixture, 0.453 μs for FIFO matching including construction, and 0.076 μs for the ledger round trip. These observations are from a shared host. The first profiling attempt lost its classpath during a parallel clean. The isolated retry produced a valid JFR and exact financial summary parity.
+- 2,000 steps: median 67,941 steps/s and median per-run p99 of 19.918 μs.
+- 20,000 steps: median 58,464 steps/s and median per-run p99 of 23.875 μs.
+
+Only run-duration scaling was executed. Separately controlled arrival-intensity scaling and candidate performance are NOT_RUN. The existing terminal was exercised using the corrected backend. New quantitative panels are pending. Full evidence appears in results/phase2/verification.json.
+
+The official tournament adapter remains blocked on missing Yubi protocol and asset rules. Phase II candidate selection is incomplete. No candidate was frozen or promoted, and no held-out candidate results exist. The source checkpoint and documentation commits are local. The frozen Phase I submission evidence is retained.

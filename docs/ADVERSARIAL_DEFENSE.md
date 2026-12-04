@@ -13,3 +13,7 @@ Offline confusion counts classify INFORMED steps as positive and other synthetic
 `MarkoutTracker` measures10-step quantity-weighted gross/net fill markouts and selection components. Buy sign is+1, sell−1. Fees are per-execution and subtracted per unit only for diagnostics. Future marks mature offline and never influence prior decisions; pending end-of-run fills are censored. Recent matured records feed the dashboard, aggregate totals feed benchmark summaries. A buy9998 with later mid9990 gives−8 gross and−9 net with1 cent/unit fee; this independent example is a regression test.
 
 Limitations: depth refresh is stylized, score weights are heuristics, hidden liquidity/venue fragmentation and irregular real-time sampling are absent. Report actual detection counts, economic losses, individual-opponent comparisons and component ablations from results/benchmark.json. Do not infer live adversarial detection quality from synthetic labels.
+
+## Phase II foundation
+
+Phase I and corrected existing-policy ADAPTIVE each recorded zero true positives and 9,123 false negatives in the 45 primary rows. The score remains heuristic. The current ten-step markouts preserve half-cent pre-match references. Multi-horizon economic labeling is pending.

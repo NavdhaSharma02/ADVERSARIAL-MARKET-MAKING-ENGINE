@@ -28,3 +28,7 @@ Adding known fee/latency/depth buffers invalidated a prior test assumption that 
 Initial disk scarcity caused a real Docker download failure; the first container attempt was not called successful. Task-specific temporary dependency paths were used. Later observed free disk allowed a rebuild. Exploratory overlapping JMH/profiling was discarded when one benchmark had only one raw-data fork; published results require complete two-fork data. No fabricated benchmark was substituted.
 
 Final actual commands, counts and remaining limitations are in verification.json, BENCHMARKS, DASHBOARD and FINAL_AUDIT. Aayush should personally study/reproduce the fixes before claiming ownership in a defense.
+
+## Phase II foundation
+
+Phase II used Codex gpt-6.2-sol for implementation and verification. The first implementation combined JUnit and jqwik tests in a class; Surefire reported the jqwik method in the shared report instead of preserving both engine counts. Splitting the classes and running clean test produced separate reports. An exploratory profiling run overlapped a clean and lost its generated classpath. The repeat uses an isolated build tree.

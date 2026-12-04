@@ -11,3 +11,7 @@ Remediation order: reduce repeated observation copies/serialization (already app
 Dashboard publishes latest state at most4Hz to at most16 consumers. History is sampled/capped and consumers skip intermediate states; no growing stream event queue exists. Serialization still contends for host CPU. The trusted-local command executor does not provide verified hostile-flood bounds, and no streaming saturation benchmark was performed. Production requires bounded command admission, per-client budgets, auth/TLS, durable recovery and measured load testing. No distributed infrastructure is justified for the verified local workload.
 
 Revisit optimizations with an isolated target workload, warm-up/repetitions, saved environment and paired invariant/oracle checks. Report throughput, tails, allocation, GC and regressions rather than a fastest sample.
+
+## Phase II foundation
+
+Tenfold run length and tenfold arrival intensity are separate experiments. Phase II existing-policy benchmark repeats the former. Independent intensity scaling remains pending.

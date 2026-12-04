@@ -1,0 +1,80 @@
+{
+  "sourceRevision": "6337feb4e57677853a61f947ae1726d632028ca4",
+  "scope": "Foundation; isolated builds use identical production sources; final test suite includes separate unit/property test reports.",
+  "java": {
+    "tests": 55,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "generatedPropertyCases": 890,
+  "submissionWords": 600,
+  "buildTimings": [
+    {
+      "command": "make run",
+      "mode": "cold",
+      "exitCode": 0,
+      "seconds": 53.70854025900189,
+      "workingDirectory": "/tmp/amme-phase2-run.ZCq1fD"
+    },
+    {
+      "command": "make run",
+      "mode": "warm",
+      "exitCode": 0,
+      "seconds": 7.994763441005489,
+      "workingDirectory": "/tmp/amme-phase2-run.ZCq1fD"
+    }
+  ],
+  "baselineEvidenceChecksumsVerified": true,
+  "checks": [
+    {
+      "name": "Core tests",
+      "command": "./mvnw -q clean test",
+      "status": "PASS",
+      "log": "final-maven-test.log"
+    },
+    {
+      "name": "Cross-process replay",
+      "command": "python3 tests/scenarios/cross_process_replay.py",
+      "status": "PASS",
+      "log": "system-replay.log"
+    },
+    {
+      "name": "Submission",
+      "command": "python3 scripts/check_submission.py",
+      "status": "PASS",
+      "log": "system-replay.log"
+    },
+    {
+      "name": "Dashboard",
+      "command": "npm test && npm run typecheck && npm run build",
+      "status": "PASS",
+      "scope": "Phase I baseline; same frontend sources"
+    },
+    {
+      "name": "Docker / HTTP / SSE / browser / axe",
+      "command": "docker compose up -d --build --wait + HTTP and stream smoke scripts + browser QA",
+      "status": "PASS",
+      "log": "platform-retry.log",
+      "scope": "isolated ports; host build network used after bridge DNS failure"
+    },
+    {
+      "name": "Phase II attribution diagnostic",
+      "command": "EvaluationCli benchmark results/phase2/existing-strategy-benchmark.json",
+      "status": "PASS",
+      "scope": "285 scenario and run-length scale rows, both channels exact"
+    },
+    {
+      "name": "JMH/JFR",
+      "command": "JMH -wi 3 -i 5 -w 1s -r 1s -f 2, then profiled EvaluationCli benchmark",
+      "status": "PASS",
+      "log": "profiling-retry.log"
+    },
+    {
+      "name": "Candidates, reserved final evaluation, arrival-intensity scaling",
+      "status": "NOT_RUN"
+    }
+  ],
+  "profiledAndUnprofiledFinancialSummaryParity": true,
+  "jmhCompleteForks": true
+}

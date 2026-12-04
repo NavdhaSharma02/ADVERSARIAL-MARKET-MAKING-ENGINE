@@ -77,3 +77,7 @@ JMH error is its harness confidence estimate, not an application p99. An explora
 Cold means empty Maven distribution/artifact caches; installed Java21, make/curl/unzip/network are prerequisites. OS/network caches were uncontrolled. Java installation, Docker image pulls and frontend installation are excluded from the core command, explicitly rather than hidden. Warm reuses those caches and target. Later additive metric publication leaves these prerequisites unchanged; final make run/test checks are separately recorded. Container build/start has its own actual elapsed result in verification.json.
 
 Reproduce with make benchmark, make jmh and make profile separately. make charts installs benchmarks/requirements.txt and renders PNGs from JSON. JFR writes ignored engine.jfr; jfr-summary.txt and jfr-analysis.json preserve actual aggregate samples. No remote Actions execution, official tournament rank, historical dataset or production use is claimed.
+
+## Phase II foundation
+
+The above benchmark is historical Phase I evidence. Phase II repeats its scenarios with corrected observations and exact attribution. TRENDING supplied 85.2% of the historical ADAPTIVE-minus-FIXED mean advantage. The original calibration candidate was not used as the default in the primary benchmark. See PHASE2_EXPERIMENT_RESULTS.

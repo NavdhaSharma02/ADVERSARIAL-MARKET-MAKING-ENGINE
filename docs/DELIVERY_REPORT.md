@@ -58,3 +58,9 @@ Candidate: Aayush Dwivedi; VIT Vellore;24BCT0058; Problem3. Repository URL is th
 ## Learning roadmap
 
 Follow COMPLETE_PROJECT_GUIDE's thirteen-step route. Begin MARKET_MAKING_FROM_SCRATCH→OrderBook; FINANCIAL_MATHEMATICS/RISK_MANAGEMENT→Ledger/FillProcessor/RiskManager; STRATEGY_DESIGN→Strategies/PublicMarket; ADVERSARIAL_DEFENSE→ToxicityMonitor/MarkoutTracker/OpponentModel; ARCHITECTURE/IMPLEMENTATION_WALKTHROUGH→Simulator; TESTING/INVARIANTS/BENCHMARKS→tests/JMH; API_REFERENCE/DASHBOARD→SimulationService/React views. Finish ADRs/KNOWN_LIMITATIONS, INTERVIEW_PREPARATION and TECHNICAL_DEFENSE, then personalize RESUME_PROJECT only with personally understood reproducible claims.
+
+## Phase II foundation
+
+Phase II foundation results and limitations are in PHASE2_HANDOFF and PHASE2_EXPERIMENT_RESULTS. The Phase I measurements above remain historical.
+
+Fresh Phase II check results are in [PHASE2_VERIFICATION](PHASE2_VERIFICATION.md). The planned candidate selection and dashboard extensions remain open.

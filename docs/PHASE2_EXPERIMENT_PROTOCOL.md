@@ -1,0 +1,5 @@
+# Phase II experiment protocol
+
+The existing-strategy attribution diagnostic reuses the exact Phase I benchmark harness and seed schedule to measure all five existing strategies under the same corrected observation policy. Its outputs live under results/phase2. This diagnostic is outside candidate selection.
+
+Candidate choices, grids, screening, training, validation, stress tests and promotion gates are governed by sections 16–24 of the consolidated specification included in the review package. Candidate work has not reached screening. No frozen candidate exists and the reserved final split has not been run. The legacy schedule is distinct from the prescribed Phase II candidate splits.

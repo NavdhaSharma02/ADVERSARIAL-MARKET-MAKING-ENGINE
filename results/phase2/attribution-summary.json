@@ -1,0 +1,309 @@
+{
+  "purpose": "Existing-strategy attribution diagnostic using Phase I seeds; outside candidate selection",
+  "checkedScenarioRows": 279,
+  "checkedScaleRows": 6,
+  "commonExogenousTerminalReferenceGroups": 45,
+  "allResidualsZero": true,
+  "strategies": {
+    "ADAPTIVE": {
+      "runs": 45,
+      "byRegime": {
+        "AGGRESSIVE": {
+          "meanPublicNet2": 10352.4,
+          "meanExogenousExcess2": 8332
+        },
+        "HIGH_VOLATILITY": {
+          "meanPublicNet2": -4697.6,
+          "meanExogenousExcess2": -10872.2
+        },
+        "LOW_LIQUIDITY": {
+          "meanPublicNet2": 11379.4,
+          "meanExogenousExcess2": 9428.4
+        },
+        "MEAN_REVERTING": {
+          "meanPublicNet2": -298.4,
+          "meanExogenousExcess2": -1019.4
+        },
+        "MIXED": {
+          "meanPublicNet2": -592.4,
+          "meanExogenousExcess2": 4232.6
+        },
+        "SHOCK": {
+          "meanPublicNet2": 131.6,
+          "meanExogenousExcess2": -9497.4
+        },
+        "STABLE": {
+          "meanPublicNet2": -32.8,
+          "meanExogenousExcess2": -2096
+        },
+        "TOXIC": {
+          "meanPublicNet2": 1516.2,
+          "meanExogenousExcess2": -537.6
+        },
+        "TRENDING": {
+          "meanPublicNet2": 64515.2,
+          "meanExogenousExcess2": -97554.8
+        }
+      },
+      "historicalWholeCentMeanNet": 4577.866666666667,
+      "publicAttribution": {
+        "netPnl2": 9141.511111111111,
+        "executionEdge2": 7502.422222222222,
+        "fundedInventoryCarry2": 20198.88888888889,
+        "activeInventoryCarry2": -16239.8,
+        "fees2": 2320,
+        "excessVsFundedHold2": -11057.377777777778,
+        "residual2": 0
+      },
+      "exogenousAttribution": {
+        "netPnl2": 9162.844444444445,
+        "executionEdge2": 1907.4666666666667,
+        "fundedInventoryCarry2": 20227.777777777777,
+        "activeInventoryCarry2": -10652.4,
+        "fees2": 2320,
+        "excessVsFundedHold2": -11064.933333333332,
+        "residual2": 0
+      }
+    },
+    "AVELLANEDA": {
+      "runs": 45,
+      "byRegime": {
+        "AGGRESSIVE": {
+          "meanPublicNet2": 5629,
+          "meanExogenousExcess2": 3618.4
+        },
+        "HIGH_VOLATILITY": {
+          "meanPublicNet2": -1617.6,
+          "meanExogenousExcess2": -7787.2
+        },
+        "LOW_LIQUIDITY": {
+          "meanPublicNet2": 8082,
+          "meanExogenousExcess2": 6339.8
+        },
+        "MEAN_REVERTING": {
+          "meanPublicNet2": -7350,
+          "meanExogenousExcess2": -8072.4
+        },
+        "MIXED": {
+          "meanPublicNet2": -2666.8,
+          "meanExogenousExcess2": 2172.8
+        },
+        "SHOCK": {
+          "meanPublicNet2": -1865.6,
+          "meanExogenousExcess2": -11495.6
+        },
+        "STABLE": {
+          "meanPublicNet2": -1472.4,
+          "meanExogenousExcess2": -3531
+        },
+        "TOXIC": {
+          "meanPublicNet2": 58.6,
+          "meanExogenousExcess2": -1973
+        },
+        "TRENDING": {
+          "meanPublicNet2": 20920,
+          "meanExogenousExcess2": -141150
+        }
+      },
+      "historicalWholeCentMeanNet": 1072.2,
+      "publicAttribution": {
+        "netPnl2": 2190.8,
+        "executionEdge2": 8187.622222222222,
+        "fundedInventoryCarry2": 20198.88888888889,
+        "activeInventoryCarry2": -22291.62222222222,
+        "fees2": 3904.088888888889,
+        "excessVsFundedHold2": -18008.088888888888,
+        "residual2": 0
+      },
+      "exogenousAttribution": {
+        "netPnl2": 2241.311111111111,
+        "executionEdge2": 1422.6444444444444,
+        "fundedInventoryCarry2": 20227.777777777777,
+        "activeInventoryCarry2": -15505.022222222222,
+        "fees2": 3904.088888888889,
+        "excessVsFundedHold2": -17986.466666666667,
+        "residual2": 0
+      }
+    },
+    "FIXED": {
+      "runs": 45,
+      "byRegime": {
+        "AGGRESSIVE": {
+          "meanPublicNet2": 10616,
+          "meanExogenousExcess2": 8549.8
+        },
+        "HIGH_VOLATILITY": {
+          "meanPublicNet2": -4233.6,
+          "meanExogenousExcess2": -10391.6
+        },
+        "LOW_LIQUIDITY": {
+          "meanPublicNet2": 8777.4,
+          "meanExogenousExcess2": 6979.2
+        },
+        "MEAN_REVERTING": {
+          "meanPublicNet2": -7382.4,
+          "meanExogenousExcess2": -8098.2
+        },
+        "MIXED": {
+          "meanPublicNet2": -10423.6,
+          "meanExogenousExcess2": -5599.8
+        },
+        "SHOCK": {
+          "meanPublicNet2": 12625.6,
+          "meanExogenousExcess2": 3001.8
+        },
+        "STABLE": {
+          "meanPublicNet2": -1044,
+          "meanExogenousExcess2": -3089.2
+        },
+        "TOXIC": {
+          "meanPublicNet2": 755.8,
+          "meanExogenousExcess2": -1333.6
+        },
+        "TRENDING": {
+          "meanPublicNet2": 7438,
+          "meanExogenousExcess2": -154632
+        }
+      },
+      "historicalWholeCentMeanNet": 857.5333333333333,
+      "publicAttribution": {
+        "netPnl2": 1903.2444444444445,
+        "executionEdge2": 8593.622222222222,
+        "fundedInventoryCarry2": 20198.88888888889,
+        "activeInventoryCarry2": -22575.844444444443,
+        "fees2": 4313.422222222222,
+        "excessVsFundedHold2": -18295.644444444446,
+        "residual2": 0
+      },
+      "exogenousAttribution": {
+        "netPnl2": 1937.3777777777777,
+        "executionEdge2": 1850.7777777777778,
+        "fundedInventoryCarry2": 20227.777777777777,
+        "activeInventoryCarry2": -15827.755555555555,
+        "fees2": 4313.422222222222,
+        "excessVsFundedHold2": -18290.4,
+        "residual2": 0
+      }
+    },
+    "INVENTORY": {
+      "runs": 45,
+      "byRegime": {
+        "AGGRESSIVE": {
+          "meanPublicNet2": 9617.8,
+          "meanExogenousExcess2": 7567.6
+        },
+        "HIGH_VOLATILITY": {
+          "meanPublicNet2": -9398.4,
+          "meanExogenousExcess2": -15557.2
+        },
+        "LOW_LIQUIDITY": {
+          "meanPublicNet2": 8799.6,
+          "meanExogenousExcess2": 6889.6
+        },
+        "MEAN_REVERTING": {
+          "meanPublicNet2": -5279.2,
+          "meanExogenousExcess2": -5999.4
+        },
+        "MIXED": {
+          "meanPublicNet2": -3787.6,
+          "meanExogenousExcess2": 1046
+        },
+        "SHOCK": {
+          "meanPublicNet2": -2420.4,
+          "meanExogenousExcess2": -12052.8
+        },
+        "STABLE": {
+          "meanPublicNet2": -1138,
+          "meanExogenousExcess2": -3200.6
+        },
+        "TOXIC": {
+          "meanPublicNet2": 2152.6,
+          "meanExogenousExcess2": 98
+        },
+        "TRENDING": {
+          "meanPublicNet2": 13880,
+          "meanExogenousExcess2": -148190
+        }
+      },
+      "historicalWholeCentMeanNet": 712.9111111111112,
+      "publicAttribution": {
+        "netPnl2": 1380.7111111111112,
+        "executionEdge2": 8661.933333333332,
+        "fundedInventoryCarry2": 20198.88888888889,
+        "activeInventoryCarry2": -23380.2,
+        "fees2": 4099.9111111111115,
+        "excessVsFundedHold2": -18818.17777777778,
+        "residual2": 0
+      },
+      "exogenousAttribution": {
+        "netPnl2": 1405.6888888888889,
+        "executionEdge2": 1863.6222222222223,
+        "fundedInventoryCarry2": 20227.777777777777,
+        "activeInventoryCarry2": -16585.8,
+        "fees2": 4099.9111111111115,
+        "excessVsFundedHold2": -18822.088888888888,
+        "residual2": 0
+      }
+    },
+    "VOLATILITY": {
+      "runs": 45,
+      "byRegime": {
+        "AGGRESSIVE": {
+          "meanPublicNet2": 14004.2,
+          "meanExogenousExcess2": 12034
+        },
+        "HIGH_VOLATILITY": {
+          "meanPublicNet2": -1726.4,
+          "meanExogenousExcess2": -7883.6
+        },
+        "LOW_LIQUIDITY": {
+          "meanPublicNet2": 14570.4,
+          "meanExogenousExcess2": 12657.8
+        },
+        "MEAN_REVERTING": {
+          "meanPublicNet2": -6418.8,
+          "meanExogenousExcess2": -7138.4
+        },
+        "MIXED": {
+          "meanPublicNet2": -14721.6,
+          "meanExogenousExcess2": -9900.8
+        },
+        "SHOCK": {
+          "meanPublicNet2": 5440,
+          "meanExogenousExcess2": -4194.8
+        },
+        "STABLE": {
+          "meanPublicNet2": -538.8,
+          "meanExogenousExcess2": -2585.4
+        },
+        "TOXIC": {
+          "meanPublicNet2": 1624.4,
+          "meanExogenousExcess2": -461.2
+        },
+        "TRENDING": {
+          "meanPublicNet2": 9577.6,
+          "meanExogenousExcess2": -152491.8
+        }
+      },
+      "historicalWholeCentMeanNet": 1180.7777777777778,
+      "publicAttribution": {
+        "netPnl2": 2423.4444444444443,
+        "executionEdge2": 9539.644444444444,
+        "fundedInventoryCarry2": 20198.88888888889,
+        "activeInventoryCarry2": -23724.955555555556,
+        "fees2": 3590.133333333333,
+        "excessVsFundedHold2": -17775.444444444445,
+        "residual2": 0
+      },
+      "exogenousAttribution": {
+        "netPnl2": 2453.9777777777776,
+        "executionEdge2": 2709.6444444444446,
+        "fundedInventoryCarry2": 20227.777777777777,
+        "activeInventoryCarry2": -16893.31111111111,
+        "fees2": 3590.133333333333,
+        "excessVsFundedHold2": -17773.8,
+        "residual2": 0
+      }
+    }
+  }
+}

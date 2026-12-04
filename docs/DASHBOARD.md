@@ -74,3 +74,7 @@ The initially deferred backend QA is now completed: actual Compose images build/
 Screenshots are in docs/screenshots: overview, live-market, strategy-laboratory, adversarial-intelligence, risk, analytics, audit-replay, responsive overview375/768 and disconnected. They show actual seed4242/informed/fee2/gamma.1 simulation data. Analytics also loads /api/benchmarks as a clearly labeled saved host artifact, not live latency; its rows include observed throughput, p99 and environment. Risk exposes available/reserved cash and actual order/position notional. Fill rate is filled units divided by admitted order units, including subsequently canceled remainders; execution-records/attempts is a separate diagnostic.
 
 Current API snapshot carries live depth/recent events; history is compacted and sampled to about300/capped400 observations. Matured10-step markouts and public toxicity evidence arrive through diagnostics. Undefined values render as em dashes. Next compression is disabled to prevent idle SSE buffering. Container BACKEND_URL is set at build time because rewrites are compiled. See API_REFERENCE for full contracts and AI_ASSISTANCE_LOG for the real integration failures corrected.
+
+## Phase II foundation
+
+Phase II attribution is present in backend run summaries. Quantitative Phase II dashboard feature work is pending.

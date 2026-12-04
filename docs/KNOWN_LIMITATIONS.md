@@ -24,3 +24,7 @@ HTTP defaults to trusted loopback/Compose local ports, with no authentication/TL
 Benchmarks are from a shared Ryzen5600H/Linux host, not CPU-pinned isolated hardware. JMH warm-ups/forks and raw data reduce measurement error, but timing varies with JIT, GC and load. Per-step percentiles include snapshot/assertion/allocation work and timer overhead. Heap-after-run is not peak heap; sampled JFR allocations are estimates. The equity-change Sharpe-like statistic is not annualized percentage-return Sharpe. No variance/no denominator is null. Java/container installation and Docker image pulls are excluded from the core cold-build timing and explicitly stated as prerequisites.
 
 Browser tests/axe and actual desktop/mobile screenshots are preserved; they do not replace manual screen-reader testing or demonstrate every accessibility criterion. No prior visual baseline exists, so regression comparison is INCONCLUSIVE. Frontend view code is large and could be split into stable components. CI is configured but not remotely executed in this session. Docker execution is verified only by actual build/start/smoke/browser evidence. No real-account connection, production usage or security certification is claimed.
+
+## Phase II foundation
+
+The Phase II foundation does not complete candidate selection, persistent liquidity, economic quote outcomes or new dashboard views. One-sided public marks carry their last observable value and are flagged invalid for new quoting.

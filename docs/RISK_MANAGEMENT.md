@@ -13,3 +13,7 @@ Duplicate execution IDs with identical content are no-ops; conflicting same-ID c
 The circuit breaker latches after peak-to-current marked equity drawdown reaches15%, cancels accepted orders and clears intentions. It stops new exposure but cannot undo prior loss or guarantee a15% realized liquidation loss. API stop preserves an inspectable paused market state; reset discards the local run. Neither is a real-exchange emergency cancellation protocol. End-of-duration core shutdown does cancel/reconcile owned orders.
 
 RiskManagerTest covers outstanding inventory/cash, sell availability, rate/stale/circuit checks, explicit notional caps and extreme settlement overflow. FillProcessorTest exercises duplicate/conflicting/overfill reports. LedgerTest and jqwik verify cost allocation and exact reconciliation. INVARIANTS.md distinguishes architecture assumptions from empirically exercised properties.
+
+## Phase II foundation
+
+The position-notional cap gates exposure-increasing buy admissions at the current mark. A price increase can breach it without an admission. The new test covers the breach and a subsequent valid funded sell.

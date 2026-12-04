@@ -36,3 +36,7 @@ Cancellation arrives with the replacement intention. Existing accepted orders re
 External liquidity is finite at any instant, but replenishes each step and has no modeled capital ledger. Its refreshed orders lose priority. Competing maker quotes have synthetic zero placement latency; our latency is configurable. These policies affect economics and are not a calibrated exchange. There is no hidden queue, auction, cross-asset hedge, borrowing, shorting, production authentication, durable recovery or verified tournament protocol. Memory includes historical ID/execution deduplication records and therefore grows with activity even though UI/audit histories are bounded. See SCALABILITY.md.
 
 The architecture is modular by Java packages rather than JPMS modules: Spring reflection and a single deployable do not justify a module-path migration. No Kafka/database/Disruptor is introduced without workload evidence. ADR0001–0003 explain alternatives and revisit conditions.
+
+## Phase II foundation
+
+The Phase II submit wrapper captures a public book reference before matching. MarketObservation refreshes touch, depth and midpoint together. Two isolated attribution trackers reconcile settled inventories without feeding exogenous values to a strategy.

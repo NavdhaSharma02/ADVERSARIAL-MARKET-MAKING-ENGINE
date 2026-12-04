@@ -30,3 +30,7 @@ Aggregate depth rejects a second same-level quantity that would overflow long an
 
 ## Evidence limits
 Final actual counts/commands are in results/verification.json. The initial worker26-method/590-case report was superseded by independent review and additional regressions; it is not the final aggregate. The maximum-duration filled stress in results/stress.json processes100,000 steps and over a million exchange submissions with invariants enabled; an earlier extreme-latency run had no fills and is not cited as filled-load capacity. Bounded history does not establish bounded total memory. Simulator counterparty funding and regular LP replenishment are stylized; no assertion here proves realistic exchange economics or real-market profitability.
+
+## Phase II foundation
+
+Both Phase II attribution channels must reconcile with each other’s source ledger balances and their own reference-path identities. Invalid amendments are rejected before the original can be canceled. An exogenous mark is reserved for research valuations.

@@ -39,3 +39,9 @@ Single asset, funded long-only inventory, regular synthetic depth refresh, no gl
 Tier2 graph verification was refreshed after substantial integration. Final generation2026-12-03T23:05:31Z (background metadata refreshed subsequently) reports no recorded Java coverage gaps. page.tsx has two JSX ampersand parse ranges769/1520; these ranges were read directly, and production TypeScript/build/browser tests pass. Graph edges included heuristic false associations to config keys; material conclusions used exact source/tests. Best-effort clean coverage is not proof of completeness. Image/generated/build artifacts are intentionally excluded from structural indexing.
 
 Disposition: **working verified local delivery; external submission/tournament and realism limits explicitly open**. No failing mandatory local check is relabeled a success. The assessment matrix classifies each requirement and limitation separately.
+
+## Phase II foundation
+
+Phase II fixes and their evidence are recorded in PHASE2_DEFECT_REGISTER. Exact attribution reconciled in both channels for 285 diagnostic rows. Candidate evaluation remains pending. See the Phase II verification artifacts for the scope of the fresh checks.
+
+Fresh Phase II check results are in [PHASE2_VERIFICATION](PHASE2_VERIFICATION.md). The planned candidate selection and dashboard extensions remain open.

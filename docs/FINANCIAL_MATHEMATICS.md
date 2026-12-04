@@ -193,3 +193,7 @@ For N independent held-out scenario outcomes, a sample mean and sample standard 
 [3] https://wwwf.imperial.ac.uk/~ajacquie/Gatheral60/Slides/Gatheral60%20-%20Stoikov.pdf — Stoikov author slides: micro-price framework
 [5] https://pure.au.dk/ws/portalfiles/portal/83819068/rp13_42.pdf — Andersen–Bondarenko: Reflecting on the VPIN Dispute
 [38] https://github.com/sstoikov/microprice/blob/master/Microprice%20-%20Big%20Data%20Conference.ipynb — Stoikov author implementation notebook
+
+## Phase II foundation
+
+Phase II attribution uses doubled cents: edge equals signed quantity × (reference2 − twice execution cents), carry equals pre-change inventory × reference change, and fees equal twice settled fees. Net equals edge plus carry minus fees. Funded carry and active carry partition carry. The public equity bridge is inventory × (reference2 mod 2) at an exact half cent. Initial funded valuation is exactly 10,000 cents per unit, so the initial bridge is zero.

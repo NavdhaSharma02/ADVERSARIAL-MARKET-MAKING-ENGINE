@@ -1,0 +1,16 @@
+[
+  {
+    "command": "make run",
+    "mode": "cold",
+    "exitCode": 0,
+    "seconds": 53.70854025900189,
+    "workingDirectory": "/tmp/amme-phase2-run.ZCq1fD"
+  },
+  {
+    "command": "make run",
+    "mode": "warm",
+    "exitCode": 0,
+    "seconds": 7.994763441005489,
+    "workingDirectory": "/tmp/amme-phase2-run.ZCq1fD"
+  }
+]

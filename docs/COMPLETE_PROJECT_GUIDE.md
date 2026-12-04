@@ -22,3 +22,7 @@ Source map: CODEBASE_MAP. Financial raw data: results/benchmark.json and strateg
 
 ## What you should be able to do unaided
 Draw the data/control boundaries; implement FIFO partial fill and explain cancellation; derive reservation worst cases; reconcile exact ledger identity; explain AS units and limitations; distinguish depth imbalance from signed flow; diagnose duplicate execution and stale arrival; interpret losing benchmarks; reproduce a real bug regression; and implement a small changed constraint with tests. Keep a personal reviewed-files checklist outside the AI execution log. Do not describe AI-executed review as your own personal verification.
+
+## Phase II foundation
+
+For the Phase II foundation, read PHASE2_IMPLEMENTATION_REPORT, then reproduce the three worked P&L examples and half-cent fixture in PnlAttributionTrackerTest. Use PHASE2_EXPERIMENT_RESULTS when discussing the corrected observation policy.

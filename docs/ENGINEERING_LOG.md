@@ -29,3 +29,7 @@
 - Committed the verified implementation/evidence as15bf9fc590eeaf44b69b153f0ebffb3ae4c2ed67, with no push. Final documentation/measurement packaging follows in a separate commit. SUBMISSION identifies this reviewed base, while the actual final frozen SHA is supplied separately to avoid self-reference.
 - Repeated the cold/warm experiment against the verified implementation checkpoint with empty distribution/artifact caches:36.08s/7.33s, both exit0. Preserved initial77.83s/16.77s as separate observations; OS/network caches and host contention are not controlled.
 - Final live dashboard benchmark artifact was synchronized to the preserved host JSON and equality verified.
+
+## Phase II foundation
+
+Phase II matched the reviewed starting revision, reran the baseline, reproduced expiry defects on an isolated Phase I copy and corrected reference timing and attribution at the Java checkpoint. New outputs live under results/phase2. Initial Docker build hit a container DNS failure. A concurrent clean also invalidated an exploratory profiling attempt, so profiling was retried in an isolated tree.

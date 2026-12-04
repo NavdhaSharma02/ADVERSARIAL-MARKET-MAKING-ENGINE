@@ -15,3 +15,7 @@ Numerical AS example: m10000, q60, target50, sigma2, gamma.05, k.5, tau1 gives r
 The benchmark preserves frozen default strategy parameters so comparison is reproducible and does not select the best evaluation seed. Component ablations independently remove inventory skew, volatility spread, toxicity defense or trend. The `defenseEnabled=false` bundle removes toxicity/trend contributions; known fees, latency, depth buffers and the independent risk gate remain active. Opponents are also tested individually and as a schedule. Negative results and buy-and-hold comparisons matter: initial50-unit inventory can earn trend P&L without market-making skill.
 
 `StrategiesTest` checks independently computed quotes, public weighted-touch direction and parameter bounds. `SimulatorTest`/properties check execution/accounting invariants across conditions. Financial results are evidence within the stylized model, not proof of out-of-sample real-world alpha. Read BENCHMARKS.md for actual means, dispersion, losing regimes and costs.
+
+## Phase II foundation
+
+Legacy ADAPTIVE can overwrite its inventory size reduction when toxicity sizing recomputes quantity from base size. Phase II deliberately retains this formula for the existing-policy diagnostic. See PHASE2_STRATEGY_COMPARISON.

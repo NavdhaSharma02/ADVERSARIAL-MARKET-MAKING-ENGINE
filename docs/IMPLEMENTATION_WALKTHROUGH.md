@@ -18,3 +18,7 @@ Read MARKET_MAKING_FROM_SCRATCH first. Then run `make run` and open results/samp
 Start with the execution ID, not the chart. Inspect order submission and FIFO sequence, then FillProcessor's duplicate map, risk reservation, ledger cost/cash/fees, and finally DTO formatting. Use a tiny deterministic regression with independently computed expected balances. A chart mismatch may be a units bug even when the ledger is correct; this happened during integration and is documented in AI_ASSISTANCE_LOG.
 
 The audit journal is bounded and not a durable event store. Seed/config/options replay regenerates local runs; an exported UI snapshot is not a full input-log replay for arbitrary external exchanges. Historical CSV and tournament adapters remain extension work. See the map and limitations before claiming more.
+
+## Phase II foundation
+
+OrderBook.amend rejects expired original or replacement before cancellation. Simulator.submit takes its pre-match reference before the exchange mutates the book, applies settlement through FillProcessor and updates both attribution channels. The final summary exposes the reference and exact attribution.

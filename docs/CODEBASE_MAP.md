@@ -24,3 +24,7 @@ All source paths are relative to the repository. Start with the ownership bounda
 Dashboard source: `dashboard/app/page.tsx` owns seven view states and API interactions; `globals.css` defines terminal layout/tokens/responsiveness; `lib/types.ts` defines external types and money/net-PnL/percentage formatting; `next.config.ts` proxies API and disables stream-buffering compression. `dashboard/tests` covers formatting and browser flows. Page code is currently concentrated in one large view module; splitting stable panels into components is a maintainability opportunity, not an implemented refactor.
 
 Build: pom/mvnw/.mvn pin Java/Maven/dependencies; Makefile exposes reproducible entry points; Dockerfile builds/tests engine; dashboard.Dockerfile builds frontend with internal engine URL; compose binds local ports; SHA-pinned Actions CI runs Java/frontend checks. ADRs record scope decisions. No generated node_modules, target, JFR or credentials are committed.
+
+## Phase II foundation
+
+Phase II adds simulation.ReferencePrice and MarketObservation, and analytics.PnlAttributionTracker, AttributionSnapshot and FillAttribution. See PHASE2_IMPLEMENTATION_REPORT for changed call paths.

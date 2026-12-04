@@ -22,3 +22,7 @@ SimulationService owns an event-loop executor. Control commands serialize on the
 Stop cancels accepted own orders, clears intentions, releases reservations and retains an inspectable terminal state; reset discards the local simulation. Neither is a live exchange cancellation protocol. CLI completes all queued simulator actions according to core shutdown semantics; see CORE_DESIGN.md.
 
 Optional run/comparison fields: opponentWeights (enum-name weights; empty means regime schedule), opponentQuantityMultiplier, riskAversion, arrivalDecay, baseSize and fixedHalfSpread. Validated core constructors reject nonfinite/out-of-range values. The stable nine-field config and exact submitted runOptions are exported separately. diagnostics contains public toxicity evidence and recent matured offline markouts. API history is sampled to about300/capped400; it removes repetitive depth and duplicate recent event/trade arrays. Current snapshot retains live depth. Unknown JSON fields and fractional values for integer fields reject rather than silently coerce. Next compression is disabled for incremental SSE startup; see the two-second gzip regression.
+
+## Phase II foundation
+
+Summary adds marketObservation, publicAttribution, exogenousAttribution, carriedReferenceFills and executionRecordsPerOrderAttempt. Money fields ending in 2 use doubled cents. fillRatio is a compatibility alias; fillRate remains filled units divided by admitted units.

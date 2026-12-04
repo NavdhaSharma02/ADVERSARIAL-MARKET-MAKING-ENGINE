@@ -1,0 +1,71 @@
+{
+  "head": "8f7d346fd915c533cc655433154b357b43a99009",
+  "branch": "main",
+  "reviewedDiff": "",
+  "initialTree": "clean, captured before baseline output",
+  "toolchain": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nMaven home: /home/aayushdwivedi/.m2/wrapper/dists/apache-maven-3.9.11/a2d47e15\nJava version: 21.0.12.1, vendor: Eclipse Adoptium, runtime: /home/aayushdwivedi/.local/share/jdks/jdk-21.0.12.1+1\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"7.3.6-3-cachyos\", arch: \"amd64\", family: \"unix\"\nv26.13.1\n12.2.3\nDocker version 29.10.1, build c48360f51c\nDocker Compose version 5.8.1\nLinux 7.3.6-3-cachyos x86_64 GNU/Linux\nModel name:                              AMD Ryzen 5 5600H with Radeon Graphics\n               total        used        free      shared  buff/cache   available\nMem:           15319       12598         656         129        2521        2720\nSwap:          15318       11701        3617\nopenjdk version \"21.0.12.1\" 2026-08-18 LTS\nOpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)",
+  "dependencies": {
+    "java": "pom.xml and .mvn/wrapper/maven-wrapper.properties at head",
+    "dashboard": {
+      "name": "amme-terminal",
+      "version": "1.0.0",
+      "private": true,
+      "engines": {
+        "node": "26.13.1",
+        "npm": "12.2.3"
+      },
+      "scripts": {
+        "dev": "next dev --webpack",
+        "build": "next build --webpack",
+        "start": "next start",
+        "typecheck": "tsc --noEmit",
+        "test": "node --test tests/*.test.mjs"
+      },
+      "dependencies": {
+        "next": "16.5.0",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "react-is": "19.3.1",
+        "recharts": "3.11.3"
+      },
+      "devDependencies": {
+        "@axe-core/playwright": "4.11.1",
+        "@tailwindcss/postcss": "4.3.5",
+        "@types/node": "26.6.11",
+        "@types/react": "19.3.3",
+        "@types/react-dom": "19.3.0",
+        "playwright": "1.62.1",
+        "tailwindcss": "4.3.5",
+        "typescript": "5.9.3"
+      },
+      "packageManager": "npm@12.2.3",
+      "type": "module"
+    }
+  },
+  "tests": [
+    "src/test/java/com/marketmaker/accounting/CorePropertiesTest.java",
+    "src/test/java/com/marketmaker/accounting/LedgerTest.java",
+    "src/test/java/com/marketmaker/analytics/AnalyticsTest.java",
+    "src/test/java/com/marketmaker/api/SimulationApiTest.java",
+    "src/test/java/com/marketmaker/execution/FillProcessorTest.java",
+    "src/test/java/com/marketmaker/orderbook/OrderBookTest.java",
+    "src/test/java/com/marketmaker/orderbook/StatefulBookPropertiesTest.java",
+    "src/test/java/com/marketmaker/risk/RiskManagerTest.java",
+    "src/test/java/com/marketmaker/simulation/SimulatorTest.java",
+    "src/test/java/com/marketmaker/strategy/StrategiesTest.java"
+  ],
+  "originalEvidenceFiles": 47,
+  "inputs": {
+    "/home/aayushdwivedi/Downloads/report.md": "d628d86ae6f3d3543df28f3ee042c263b5ec59c3b0fffbeecd9c21d455f80f51",
+    "/home/aayushdwivedi/Downloads/deep-research-report.md": "f1e43ec75ccba47c8573ddf86da871f587e8846bce73a5acf6b091da5ecfaf99",
+    "/home/aayushdwivedi/.t3/userdata/attachments/ca3cf194-80ef-4e3c-8462-d41608eac820-cc4a1652-e6a9-4960-a1a1-5b1ae4bcd6ba-txt.txt": "68d4110d690b0f34e6184a5c05a0dcbcd41e9a06aa48e7fef9989582d2baf943"
+  },
+  "verification": {
+    "mavenTest": "PASS",
+    "submission": "PASS 600 words",
+    "frontendTest": "PASS 3 tests",
+    "frontendTypeCheck": "PASS",
+    "frontendBuild": "PASS",
+    "sample": "PASS"
+  }
+}
