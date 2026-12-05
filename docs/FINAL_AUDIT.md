@@ -143,3 +143,7 @@ Final local release commit: `0b5c3e32245d46d32881816ed8b78bdff51f6e06`; applicat
 ### Published repository status — checked 2026-12-05
 
 The configured GitHub page [`NavdhaSharma02/ADVERSARIAL-MARKET-MAKING-ENGINE`](https://github.com/NavdhaSharma02/ADVERSARIAL-MARKET-MAKING-ENGINE) is publicly viewable. A read-only GitHub check reported the remote `main` at `675d7cd0d4709bb58c4dba897b92881e8341d0dd`; local HEAD was 49 commits ahead. Therefore the final source SHA is not remotely published and a reviewer cannot obtain this final release from that remote yet. No push or official submission was performed. See the final external metadata and coordinator handoff for exact status.
+
+### Current archive and publication state
+
+This addendum supersedes the earlier archive-size/count values above. The latest verifier is `ORCHID-Archive-Verification.json`; it is authoritative for each ZIP's SHA-256, size, inventory, final source revision and verified Git bundle. The complete archive currently has 703 payloads. The tested application source remains `d89c58e0db1b0603ec1501199bcd82d3d9ec3633`; later commits synchronize only closure records. The repository page is public, while the final local release remains unpublished. See `deliverables/FINAL_GIT_INFO.txt` for the post-commit remote SHA and ahead count.
