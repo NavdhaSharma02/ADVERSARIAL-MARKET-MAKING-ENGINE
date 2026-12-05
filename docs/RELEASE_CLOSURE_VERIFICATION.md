@@ -1,5 +1,15 @@
 # Release closure verification
 
+## Orchid final verification addendum (2026-12-05)
+
+This addendum supersedes the R2 current-state claims below for the Orchid submission package. Historical R2 records remain intact. Final application source was verified at `d89c58e0db1b0603ec1501199bcd82d3d9ec3633` in a detached clean checkout at `/tmp/orchid-release-clean`; no source-code changes were made after that checkout. The final local delivery commit may contain verification and package status documentation only. Machine records are in [`results/orchid-final/verification.json`](../results/orchid-final/verification.json).
+
+The isolated checkout passed `make clean && make run` (3.579 s first build with Maven dependencies cached), then `make run` (2.151 s warm), `make test` (8.811 s), `make benchmark` (14.559 s), `make charts` (8.512 s), `npm ci` (3.608 s), `npm test` (6/6, 0.225 s), TypeScript checking (2.055 s), and Next production build (12.233 s). The submission checker passed at 703/800 words. Maven reports 86 test methods with zero failures/errors/skips and five jqwik properties with 890 generated checks. Ordinary outputs went under ignored `runs/`; clean checkout `git status --porcelain --untracked-files=all` was empty afterward. All 12 hashes in `baseline-manifest.json` matched.
+
+The final Orchid dashboard was also exercised against the actual Docker Compose services on isolated ports 18091/13011 (the default engine port was occupied). The final browser report is [`deliverables/browser-qa.json`](../deliverables/browser-qa.json): 23 workflows, all seven views, REST/SSE, configuration, replay, responsive widths 375/768/1280, disconnect state, and seven automated axe scans with zero violations. There were no unexpected console errors; two network errors were expected from an intentional API-abort test. Fresh screenshots are in `deliverables/screenshots/`. Visual-regression comparison is inconclusive because no prior baseline existed; manual screen-reader testing was not done. Compose was shut down after the test.
+
+The Docker image build and startup passed on isolated ports; default ports were unavailable due to a separate existing local stack. Sloplint's static pass had zero FAIL and zero WARN, but its render mode was NOT_RUN because `puppeteer-core` was unavailable. No claim is made for an empty Maven-cache cold run. No new held-out financial experiment was conducted; the existing frozen decision remains `PROMOTE ADAPTIVE_V2` relative to control, with negative absolute exogenous P&L, so absolute profitability is not established. No official tournament protocol, external reviewer access, remote push, or submission was verified.
+
 This is the current correction-cycle record. The tested application source is `01d81a0e50b357cd3b87c648ad60f20855f15af2`, a detached checkout based on reviewed revision `68fe3c55d95f361abedfcca820cda12eb0d8ac44`. Per-command machine records, including environment, exit status, time, evidence and limitations, are in [`results/release-closure/verification.json`](../results/release-closure/verification.json). This documentation update does not change application code.
 
 ## Clean detached checkout

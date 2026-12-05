@@ -1,0 +1,123 @@
+{
+  "schema": "ORCHID_FINAL_TASK_STATUS_V1",
+  "testedApplicationSourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+  "tasks": [
+    {
+      "taskId": "ORCHID-01",
+      "status": "PASS",
+      "title": "Theme, branding, seven views, keyboard navigation",
+      "implementation": "dashboard/app; dashboard/public/orchid-mark.svg",
+      "verification": "typecheck, build, 23 browser workflows; seven screenshots",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "remainingLimitation": "External endorsement is not implied."
+    },
+    {
+      "taskId": "ORCHID-02",
+      "status": "PASS",
+      "title": "Candidate details and submission format",
+      "implementation": "README.md; SUBMISSION.md",
+      "verification": "submission checker: 703/800 words, eight sections",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "remainingLimitation": "Official submission not performed."
+    },
+    {
+      "taskId": "ORCHID-03",
+      "status": "PASS",
+      "title": "Promoted preset and defense-control UI parity",
+      "implementation": "dashboard/app; dashboard/lib; tests",
+      "verification": "six unit tests; actual browser config/reset workflows",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "remainingLimitation": "No strategy mathematics changed."
+    },
+    {
+      "taskId": "ORCHID-04",
+      "status": "PASS",
+      "title": "Preserve frozen financial sample and historical results",
+      "implementation": "results/release-closure/baseline-manifest.json",
+      "verification": "same seed-42 sample; 12 hashes match",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "remainingLimitation": "Synthetic metrics do not establish profitability."
+    },
+    {
+      "taskId": "ORCHID-05",
+      "status": "PASS",
+      "title": "Java and property-based regression suites",
+      "implementation": "src/test; Maven reports",
+      "verification": "86 Java methods and 890 generated checks",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "remainingLimitation": "No formal proof claimed."
+    },
+    {
+      "taskId": "ORCHID-06",
+      "status": "PASS",
+      "title": "Dashboard production readiness and browser evidence",
+      "implementation": "dashboard; deliverables/browser-qa.json; screenshots",
+      "verification": "npm tests/typecheck/build; 23 workflows; seven axe scans, zero violations",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "remainingLimitation": "Manual screenreader and visual-diff baseline unavailable."
+    },
+    {
+      "taskId": "ORCHID-07",
+      "status": "PASS",
+      "title": "Non-destructive ordinary commands",
+      "implementation": "Makefile; .gitignore",
+      "verification": "clean checkout status empty after sample/test/benchmark/charts",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "remainingLimitation": "Outputs are ignored in runs/."
+    },
+    {
+      "taskId": "ORCHID-08",
+      "status": "PASS",
+      "title": "Docker and REST/SSE integration",
+      "implementation": "Dockerfile; docker-compose.yml",
+      "verification": "actual build/start/browser on isolated ports",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "remainingLimitation": "Default port occupied by another local stack."
+    },
+    {
+      "taskId": "ORCHID-09",
+      "status": "PASS",
+      "title": "One-command sample and documented submission compliance",
+      "implementation": "Makefile; README; SUBMISSION.md",
+      "verification": "3.579-second first clean-source build; 2.151-second warm; 703 words",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "remainingLimitation": "Maven artifacts were cached."
+    },
+    {
+      "taskId": "ORCHID-10",
+      "status": "PASS",
+      "title": "AI assistance and engineering disclosures",
+      "implementation": "docs/AI_ASSISTANCE_LOG.md; docs/ENGINEERING_LOG.md",
+      "verification": "updated truthful records and current closure event",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "remainingLimitation": "Historical names/commits preserved as history."
+    },
+    {
+      "taskId": "ORCHID-11",
+      "status": "PASS",
+      "title": "Current-state documentation synchronization",
+      "implementation": "docs/RELEASE_CLOSURE_VERIFICATION.md; trackers; final report",
+      "verification": "machine verification record plus current-state addendum",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "remainingLimitation": "Older checkpoint text retained and clearly scoped."
+    },
+    {
+      "taskId": "ORCHID-12",
+      "status": "CONDITIONALLY_WITHHELD",
+      "title": "External tournament and official submission",
+      "implementation": "docs/TOURNAMENT_INTEGRATION.md; coordinator file",
+      "verification": "local readiness only",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "remainingLimitation": "Protocol, reviewer access and official submission unavailable."
+    },
+    {
+      "taskId": "ORCHID-13",
+      "status": "PASS",
+      "title": "Archive and source provenance packaging",
+      "implementation": "scripts/package_orchid_archives.py",
+      "verification": "ZIP manifests/CRC/checksums/bundle/apply check after package generation",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "remainingLimitation": "Local artifacts only; no publishing claim."
+    }
+  ]
+}

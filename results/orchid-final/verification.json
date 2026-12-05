@@ -1,0 +1,271 @@
+{
+  "schema": "ORCHID_FINAL_VERIFICATION_V1",
+  "testedApplicationSourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+  "testedCheckout": "/tmp/orchid-release-clean (detached clean worktree); Docker/browser tested from main at same application source revision",
+  "recordedAtLocal": "2026-12-05 Asia/Kolkata",
+  "overall": "PASS_WITH_LIMITATIONS",
+  "environment": {
+    "os": "Linux x86_64",
+    "java": "21.0.12.1+1-LTS",
+    "mavenWrapper": "3.9.11",
+    "node": "26.13.1",
+    "npm": "12.2.3",
+    "docker": "29.10.1",
+    "compose": "5.8.1",
+    "javaHeap": "512 MiB",
+    "dependencyCache": "Maven dependencies warm for first clean-source run; npm ci performed from clean checkout."
+  },
+  "summary": {
+    "javaTestMethods": 86,
+    "javaFailures": 0,
+    "javaErrors": 0,
+    "javaSkipped": 0,
+    "jqwikProperties": 5,
+    "jqwikGeneratedChecks": 890,
+    "frontendTestsPassed": 6,
+    "browserWorkflows": 23,
+    "browserViews": 7,
+    "axeViolations": 0,
+    "coldSourceBuildSeconds": 3.579,
+    "warmSampleSeconds": 2.151,
+    "historicalArtifactHashesVerified": 12,
+    "submissionWords": 703,
+    "submissionWordLimit": 800
+  },
+  "checks": [
+    {
+      "checkId": "sample-first-clean-build",
+      "command": "make clean && time make run",
+      "workingDirectory": "/tmp/orchid-release-clean",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": 0,
+      "elapsedSeconds": 3.579,
+      "status": "PASS",
+      "actualResult": "Runs the protected 2,000-step seed-42 synthetic sample; Maven dependencies were cached but target/build output was clean. Deterministic replay and invariants true; -2,856 cents, 505 filled units."
+    },
+    {
+      "checkId": "sample-warm",
+      "command": "time make run",
+      "workingDirectory": "/tmp/orchid-release-clean",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": 0,
+      "elapsedSeconds": 2.151,
+      "status": "PASS",
+      "actualResult": "Same frozen sample and exact financial result as first clean build."
+    },
+    {
+      "checkId": "java-and-submission-tests",
+      "command": "time make test",
+      "workingDirectory": "/tmp/orchid-release-clean",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": 0,
+      "elapsedSeconds": 8.811,
+      "status": "PASS",
+      "actualResult": "86 Java test methods, zero failure/error/skipped; five jqwik properties and 890 generated checks. Submission checker also passed 703/800 words."
+    },
+    {
+      "checkId": "benchmark",
+      "command": "time make benchmark",
+      "workingDirectory": "/tmp/orchid-release-clean",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": 0,
+      "elapsedSeconds": 14.559,
+      "status": "PASS",
+      "actualResult": "Synthetic benchmark generated in ignored runs/benchmark.json; not a profitability claim."
+    },
+    {
+      "checkId": "charts",
+      "command": "time make charts",
+      "workingDirectory": "/tmp/orchid-release-clean",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": 0,
+      "elapsedSeconds": 8.512,
+      "status": "PASS",
+      "actualResult": "Charts generated from actual local benchmark under ignored runs/charts/."
+    },
+    {
+      "checkId": "dashboard-install",
+      "command": "time npm ci",
+      "workingDirectory": "/tmp/orchid-release-clean/dashboard",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": 0,
+      "elapsedSeconds": 3.608,
+      "status": "PASS",
+      "actualResult": "Lockfile install; zero vulnerabilities reported."
+    },
+    {
+      "checkId": "dashboard-tests",
+      "command": "time npm test",
+      "workingDirectory": "/tmp/orchid-release-clean/dashboard",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": 0,
+      "elapsedSeconds": 0.225,
+      "status": "PASS",
+      "actualResult": "6/6 frontend unit tests passed."
+    },
+    {
+      "checkId": "dashboard-typescript",
+      "command": "time npm run typecheck",
+      "workingDirectory": "/tmp/orchid-release-clean/dashboard",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": 0,
+      "elapsedSeconds": 2.055,
+      "status": "PASS",
+      "actualResult": "Sequential typecheck after clean install."
+    },
+    {
+      "checkId": "dashboard-production-build",
+      "command": "time npm run build",
+      "workingDirectory": "/tmp/orchid-release-clean/dashboard",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": 0,
+      "elapsedSeconds": 12.233,
+      "status": "PASS",
+      "actualResult": "Next.js production build passed."
+    },
+    {
+      "checkId": "docker-compose-and-browser",
+      "command": "docker compose build/up; node dashboard/tests/phase3-container-qa.mjs; docker compose down",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": 0,
+      "elapsedSeconds": null,
+      "status": "PASS",
+      "actualResult": "Real Docker services used isolated ports 18091/13011. Browser QA: 23 workflows across seven views; REST/SSE; 375/768/1280 widths; seven axe scans, zero violations; two expected deliberate-abort network errors; no unexpected console errors. Compose stopped afterward."
+    },
+    {
+      "checkId": "historical-evidence-hashes",
+      "command": "SHA-256 compare against results/release-closure/baseline-manifest.json",
+      "workingDirectory": "/tmp/orchid-release-clean",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": 0,
+      "elapsedSeconds": 0.1,
+      "status": "PASS",
+      "actualResult": "All 12 hashes match; includes historical benchmark, calibration, verification, Phase II/III frozen manifests and decisions."
+    },
+    {
+      "checkId": "clean-checkout-nondestructive-status",
+      "command": "git status --porcelain --untracked-files=all",
+      "workingDirectory": "/tmp/orchid-release-clean",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": 0,
+      "elapsedSeconds": 0.1,
+      "status": "PASS",
+      "actualResult": "Output was empty after sample, tests, benchmark, charts and frontend build."
+    },
+    {
+      "checkId": "submission-format",
+      "command": "python3 scripts/check_submission.py",
+      "workingDirectory": "/tmp/orchid-release-clean",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": 0,
+      "elapsedSeconds": 0.1,
+      "status": "PASS",
+      "actualResult": "703/800 words; all required header fields and eight sections."
+    },
+    {
+      "checkId": "sloplint-static",
+      "command": "Hallmark static lint",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": 0,
+      "elapsedSeconds": null,
+      "status": "PASS",
+      "actualResult": "Zero FAIL and zero WARN; 89 NOTE spacing items explicitly waived in CSS. Render mode NOT_RUN: puppeteer-core unavailable."
+    },
+    {
+      "checkId": "sloplint-render",
+      "command": "Hallmark render lint",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": null,
+      "elapsedSeconds": null,
+      "status": "NOT_RUN",
+      "actualResult": "puppeteer-core unavailable; actual Playwright browser QA ran separately."
+    },
+    {
+      "checkId": "manual-screen-reader",
+      "command": "Manual screen-reader audit",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": null,
+      "elapsedSeconds": null,
+      "status": "NOT_RUN",
+      "actualResult": "No manual screen-reader check performed."
+    },
+    {
+      "checkId": "visual-regression",
+      "command": "Compare against prior screenshot baseline",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": null,
+      "elapsedSeconds": null,
+      "status": "NOT_RUN",
+      "actualResult": "No earlier visual baseline exists; screenshots captured from actual running app."
+    },
+    {
+      "checkId": "external-review-harness",
+      "command": "Independent external audit test ZIP",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": null,
+      "elapsedSeconds": null,
+      "status": "NOT_RUN",
+      "actualResult": "Optional audit ZIP not supplied."
+    },
+    {
+      "checkId": "official-tournament",
+      "command": "Official Yubi adapter acceptance",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": null,
+      "elapsedSeconds": null,
+      "status": "BLOCKED",
+      "actualResult": "Official tournament API/protocol not supplied."
+    },
+    {
+      "checkId": "remote-push-and-submission",
+      "command": "Git push / official submission",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
+      "environment": "Linux x86_64; Java 21.0.12.1+1-LTS; Maven Wrapper 3.9.11; Node 26.13.1; npm 12.2.3; Docker 29.10.1; Compose 5.8.1; 512 MiB Java heap where applicable.",
+      "exitCode": null,
+      "elapsedSeconds": null,
+      "status": "NOT_RUN",
+      "actualResult": "No authorization or official submit action; external reviewer access not verified."
+    }
+  ],
+  "financialDecision": {
+    "phase2": "RETAIN_CONTROL",
+    "phase3": "PROMOTE ADAPTIVE_V2 relative to control under frozen protocol",
+    "absoluteProfitabilityEstablished": false,
+    "reason": "Mean absolute exogenous P&L remains negative; simulation is synthetic."
+  },
+  "limitations": [
+    "No empty Maven-cache cold-build measurement.",
+    "Sloplint render mode and manual screen reader were not run.",
+    "No visual-regression baseline exists.",
+    "No optional independent external test ZIP was supplied.",
+    "Official tournament protocol and external reviewer access are unverified.",
+    "No push or official submission performed."
+  ]
+}
