@@ -57,7 +57,7 @@ The Compose stack is running at http://localhost:3000, API localhost:8080. Scree
 
 Required root structure, pinned reproducible Linux/container builds, empirical invariants, out-of-sample/adversarial evaluation, eight exact PDF submission sections and600-word report are present. Full requirement-by-requirement classifications are in ASSESSMENT_REQUIREMENTS. Open external actions: confirm the calendar Sunday17:00 IST, candidate/reviewer repository access, official tournament specifications and frozen-SHA convention. Official adapter compatibility, remote CI execution, real-data calibration and durable recovery remain unverified/unimplemented. Do not push after the confirmed cutoff or claim the embedded reviewed base is the final frozen commit.
 
-Candidate: Aayush Dwivedi; VIT Vellore;24BCT0058; Problem3. Repository URL is the configured origin under NavdhaSharma02. Inspect git status, supply the separately reported final SHA, and grant reviewer access before submitting. No remote changes were made.
+Candidate: Navdha Sharma; VIT Vellore;23BCT0133; Problem 3. Repository URL is the configured origin under NavdhaSharma02. The commit author and committer identities in repository history were corrected to Navdha Sharma while preserving the prior timestamps, tree contents, parent topology, and messages. Rewritten `main` is `e14e678f77890861cf8872a3e83d365e5d0f9703`; GitHub `main` was updated. AI-assisted work remains disclosed in `docs/AI_ASSISTANCE_LOG.md`.
 
 ## Learning roadmap
 

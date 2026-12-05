@@ -1,6 +1,6 @@
 # Implementation walkthrough
 
-The current dashboard is presented as Orchid; AMME package names and frozen evidence remain unchanged. This walkthrough covers the same Java event flow and the current seven-view browser terminal.
+The current dashboard uses the full name Adversarial Market-Making Engine; AMME package names and frozen evidence remain unchanged. This walkthrough covers the same Java event flow and the current seven-view browser terminal.
 
 > Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
 

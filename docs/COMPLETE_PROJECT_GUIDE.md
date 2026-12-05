@@ -1,10 +1,10 @@
-# Orchid — complete project guide
+# Adversarial Market-Making Engine — complete project guide
 
 > Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
 
 This is an implementation, an experiment and a learning resource. It is not a live trading product or a validated source of financial returns. Start with the actual commands, then learn enough to challenge their outputs.
 
-The current product name is Orchid, with the descriptor “Market Making & Risk Intelligence.” Earlier commits and Java package names use AMME (Adversarial Market-Making Engine); those historical names remain unchanged. Current candidate-facing identity is NAVDHA SHARMA, 23BCT0133, VIT Vellore. The assessment application remains simulation-only and is not an official Yubi product.
+The current product name is Adversarial Market-Making Engine. AMME is the repository acronym used by earlier commits and Java package names. Current candidate-facing identity is NAVDHA SHARMA, 23BCT0133, VIT Vellore. The assessment application remains simulation-only and is not an official Yubi product.
 
 ## Study route
 1. Read README and ASSESSMENT_REQUIREMENTS to know the exact claim and what the PDF does not specify. Run `make run` and save your own output.

@@ -1,4 +1,4 @@
-# Orchid final handoff
+# Adversarial Market-Making Engine final handoff
 
 ## Local application
 
@@ -8,7 +8,7 @@ Run the connected app with `docker compose up --build`, then open `http://localh
 
 ## Decisions and evidence
 
-- Product: Orchid, Market Making & Risk Intelligence. The historical software name AMME remains in Java package names and experiment evidence.
+- Product: Adversarial Market-Making Engine. AMME remains the repository acronym in Java package names and experiment evidence.
 - Candidate identity used in current submission material: Navdha Sharma, 23BCT0133, VIT Vellore.
 - Current sample uses the frozen `PHASE3_PROMOTED_ADAPTIVE_V2` configuration. Phase III selected ADAPTIVE_V2 relative to synthetic control; absolute profitability and broad generalization are not established. Phase II remains `RETAIN_CONTROL`.
 - The final held-out seeds were used once by the frozen experiment and were not rerun during presentation work.

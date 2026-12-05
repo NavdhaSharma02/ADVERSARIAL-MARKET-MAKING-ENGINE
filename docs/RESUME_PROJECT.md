@@ -2,7 +2,7 @@
 
 > Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
 
-Recommended title: **Orchid — Adversarial Market-Making Engine** (deterministic Java trading laboratory).
+Recommended title: **Adversarial Market-Making Engine** (deterministic Java trading laboratory).
 
 One line: Built a Java21 synthetic exchange and inventory-aware market maker with exact accounting, independent risk controls and a connected quantitative research terminal.
 

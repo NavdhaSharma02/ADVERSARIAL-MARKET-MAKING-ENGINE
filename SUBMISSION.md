@@ -6,7 +6,7 @@ Roll Identifier: 23BCT0133
 GitHub Repository Link: https://github.com/NavdhaSharma02/ADVERSARIAL-MARKET-MAKING-ENGINE  
 Target Commit Hash: frozen local SHA supplied separately in `deliverables/FINAL_GIT_INFO.txt`; the coordinator’s self-hash convention is unconfirmed.
 
-This project is Orchid, an independent simulation-only market-making research terminal. The application was previously named AMME; Java package names and historical evidence retain that name.
+This project is the Adversarial Market-Making Engine, an independent simulation-only market-making research terminal. AMME remains its repository acronym in Java package names and historical evidence.
 
 ### 1. Problem Definition
 
@@ -18,7 +18,7 @@ The user runs a seeded simulation or compares strategies under common market set
 
 ### 3. User Interface Design
 
-Orchid’s responsive Next.js terminal presents trading overview, market depth, strategy settings, adverse-flow evidence, risk, benchmark analytics, and event replay. REST supplies controls and saved data; SSE publishes actual engine state. Simulation-only status and missing-data states are explicit. The UI cannot authorize financial transitions.
+The responsive Next.js terminal presents trading overview, market depth, strategy settings, adverse-flow evidence, risk, benchmark analytics, and event replay. REST supplies controls and saved data; SSE publishes actual engine state. Simulation-only status and missing-data states are explicit. The UI cannot authorize financial transitions.
 
 ### 4. System Architecture and Technical Approach
 

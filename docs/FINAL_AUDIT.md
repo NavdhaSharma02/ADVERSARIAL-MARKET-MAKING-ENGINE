@@ -128,7 +128,7 @@ The table below is the authoritative closure disposition at the correction check
 The promoted Phase III candidate remains relative to the tested synthetic control only. Its absolute exogenous P&L remains negative. The one-shot final seed records were not rerun. Tournament protocol, coordinator deadline/timezone, remote access and official submission remain external.
 
 
-## Orchid final presentation audit — 2026-12-05
+## Previous release presentation audit — 2026-12-05
 
 The current candidate-facing name and roll number are corrected in README, SUBMISSION and prepared deliverables; historical Git authorship and earlier checkpoints remain unchanged. The verified engine and experiment source were not altered. Frontend promoted-preset comparison now checks `defenseEnabled`; the regression flips each feature. The current local `make run` result remains −2,856 cents on 505 filled units with deterministic replay, invariants and both attribution channels reconciled. Java suite: 86 methods, 0 failure/error/skip; five jqwik properties and 890 generated checks. Frontend: six tests; TypeScript and production build pass. Latest container browser QA: 23 workflows, seven views, seven axe scans with no violations and zero unexpected console errors.
 

@@ -1,8 +1,8 @@
-# Orchid final release notes
+# Adversarial Market-Making Engine final release notes
 
 ## Presentation
 
-The former AMME terminal is now presented as Orchid, with the descriptor “Market Making & Risk Intelligence.” A centralized dark-plum theme uses Orchid `#E5BDDF` as its brand accent, retains separate positive/negative/warning colors, and uses an original geometric SVG mark. The interface labels the seven views as Trading Overview, Market Terminal, Strategy Laboratory, Market Intelligence, Risk & Exposure, Performance Analytics, and Execution Audit & Replay.
+The dashboard now uses the full name **Adversarial Market-Making Engine**. Its dark-plum theme keeps `#E5BDDF` as the primary accent, adds a subtle mauve and violet atmospheric background, softly lit panels and restrained highlights, retains separate positive/negative/warning colors, and uses an original market-signal SVG mark. The interface labels the seven views as Trading Overview, Market Terminal, Strategy Laboratory, Market Intelligence, Risk & Exposure, Performance Analytics, and Execution Audit & Replay.
 
 ## Targeted corrections
 

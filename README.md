@@ -1,12 +1,12 @@
-# Orchid — Adversarial Market-Making Engine
+# Adversarial Market-Making Engine
 
-Orchid is a local research terminal for testing market-making strategies against a deterministic synthetic exchange, with risk checks and financial attribution kept in the Java engine. It was previously presented as AMME; existing package names and historical experiment artifacts retain that name for traceability.
+Adversarial Market-Making Engine is a local research terminal for testing market-making strategies against a deterministic synthetic exchange, with risk checks and financial attribution kept in the Java engine. AMME remains the repository acronym in package names and historical experiment artifacts.
 
 **Candidate:** Navdha Sharma · 23BCT0133 · VIT Vellore<br>
 **Assessment:** Yubi Engineering Campus Challenge · Problem 3 — Adversarial Market-Making Agent<br>
 **Repository:** [NavdhaSharma02/ADVERSARIAL-MARKET-MAKING-ENGINE](https://github.com/NavdhaSharma02/ADVERSARIAL-MARKET-MAKING-ENGINE)
 
-![Orchid trading overview from the local simulation dashboard](deliverables/screenshots/01-trading-overview.png)
+![Adversarial Market-Making Engine trading overview from the local simulation dashboard](deliverables/screenshots/01-trading-overview.png)
 
 *The dashboard shows simulated exchange data. It is not a live trading application.*
 
@@ -48,7 +48,7 @@ flowchart LR
   F --> L[Integer-cent ledger and attribution]
   L --> E[Metrics, history and replay]
   E --> A[REST and SSE]
-  A --> U[Orchid dashboard]
+  A --> U[Adversarial Market-Making Engine dashboard]
 ```
 
 Each simulation run has one state-owning event loop. Bid/ask price levels use ordered maps and FIFO queues; order IDs are indexed separately. Prices and cash use checked integer cents, and doubled cents represent half-cent references. Risk reserves capital and inventory for live orders before they can reach the book.

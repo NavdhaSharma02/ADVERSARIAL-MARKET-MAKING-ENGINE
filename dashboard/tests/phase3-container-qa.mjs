@@ -38,10 +38,11 @@ const nav = async (name) => {
 };
 try {
   await page.goto(baseUrl);
-  assert.match(await page.title(), /Orchid/);
-  const favicon = await page.request.get(`${baseUrl}/orchid-mark.svg`);
+  assert.equal(await page.title(), "Adversarial Market-Making Engine");
+  await page.getByRole("link", { name: "Adversarial Market-Making Engine home" }).waitFor();
+  const favicon = await page.request.get(`${baseUrl}/amme-mark.svg`);
   assert.equal(favicon.status(), 200);
-  checks.push("Orchid title, description shell and favicon");
+  checks.push("Full AMME name, navigation label and market-signal favicon");
   const skipLink = page.locator(".skip-link");
   await page.keyboard.press("Tab");
   assert.equal(await skipLink.evaluate((el) => document.activeElement === el), true);

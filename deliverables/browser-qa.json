@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-05T11:20:23.720Z",
+  "timestamp": "2026-12-05T16:10:48.266Z",
   "checks": [
-    "Orchid title, description shell and favicon",
+    "Full AMME name, navigation label and market-signal favicon",
     "keyboard order exposes visible skip link and brand navigation",
     "REST/SSE connected",
     "backend idle/reset state exposes frozen promoted parameters",

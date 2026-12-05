@@ -1,6 +1,6 @@
 # Architecture
 
-Current user-facing product name: **Orchid — Market Making & Risk Intelligence**. The historical codebase name AMME remains in Java package names and benchmark artifacts. Orchid is an independent simulation project for Yubi Problem 3, not an endorsed product.
+Current user-facing product name: **Adversarial Market-Making Engine**. AMME is the repository acronym used in Java package names and historical artifacts. This is an independent simulation project for Yubi Problem 3, not an endorsed product.
 
 > Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
 

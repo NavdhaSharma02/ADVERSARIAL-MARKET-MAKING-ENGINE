@@ -2,7 +2,7 @@
 
 ## Project
 
-Orchid is the candidate-facing identity for the Adversarial Market-Making Engine. It is an independent simulation project for Yubi Problem 3, not an endorsed Yubi product. The Java trading engine and Phase III evidence were preserved. The dashboard now uses the Orchid palette and product language, retains all seven views, and shows the promoted configuration and risk/attribution data from the actual engine.
+Adversarial Market-Making Engine is the candidate-facing identity and full name. It is an independent simulation project for Yubi Problem 3, not an endorsed Yubi product. The Java trading engine and Phase III evidence were preserved. The dashboard retains all seven views and shows the selected configuration and risk/attribution data from the actual engine.
 
 ## Candidate and local release
 

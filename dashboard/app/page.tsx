@@ -588,7 +588,7 @@ export default function Terminal() {
       );
       const a = document.createElement("a");
       a.href = url;
-      a.download = "orchid-simulation.json";
+      a.download = "adversarial-market-making-engine-simulation.json";
       a.click();
       URL.revokeObjectURL(url);
     } catch (e) {
@@ -608,10 +608,10 @@ export default function Terminal() {
         Skip to content
       </a>
       <aside className="sidebar">
-        <a className="brand" href="/" aria-label="Orchid terminal home">
-          <span className="brand-symbol" aria-hidden="true"><img src="/orchid-mark.svg" alt="" /></span>
+        <a className="brand" href="/" aria-label="Adversarial Market-Making Engine home">
+          <span className="brand-symbol" aria-hidden="true"><img src="/amme-mark.svg" alt="" /></span>
           <span>
-            Orchid<small>Market Making &amp; Risk Intelligence</small>
+            Adversarial Market-Making Engine<small>Simulation terminal</small>
           </span>
         </a>
         <div className="workspace">
@@ -1739,7 +1739,7 @@ export default function Terminal() {
           )}
           <footer>
             <span>
-              Orchid <span className="muted">/</span> Market Making &amp; Risk Intelligence
+              Adversarial Market-Making Engine
             </span>
             <span>Simulation only · Independent candidate project for Yubi Problem 3</span>
           </footer>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Market signal mark">
+  <defs>
+    <linearGradient id="stroke" x1="7" y1="40" x2="40" y2="7" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C597BA"/>
+      <stop offset="1" stop-color="#F1D1EA"/>
+    </linearGradient>
+  </defs>
+  <path d="M7 38.5 17.2 28l6.7 5.5L40.5 13" fill="none" stroke="url(#stroke)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+  <path d="M34.5 12.5h6v6" fill="none" stroke="#F1D1EA" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <path d="M12 13v14M9 17h6M9 23h6M25 8v20M22 13h6M22 20h6M37 26v12M34 30h6M34 35h6" fill="none" stroke="#BFB0BE" stroke-linecap="round" stroke-width="1.5"/>
+  <circle cx="17.2" cy="28" r="2.1" fill="#73D9B3"/>
+</svg>
