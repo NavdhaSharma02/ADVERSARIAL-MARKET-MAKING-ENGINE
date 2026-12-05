@@ -1,28 +1,24 @@
-# Release closure tracker
+# Orchid release closure tracker
 
-Current source checkpoint verified in an isolated detached checkout: `01d81a0e50b357cd3b87c648ad60f20855f15af2`, based on independently reviewed R3 revision `68fe3c55d95f361abedfcca820cda12eb0d8ac44`. Machine-readable per-task details are in [`results/release-closure/task-status.json`](../results/release-closure/task-status.json); command evidence is in [`results/release-closure/verification.json`](../results/release-closure/verification.json). These records use the declared status vocabulary and identify remaining limitations.
+This tracker covers the final presentation/release correction on top of accepted local source checkpoint `7ba48698c6fb50899c93c6483ed534fc7801b6d7`. Earlier Phase I–III evidence and decisions remain unchanged. Current machine-readable rows: `results/orchid-final/task-status.json`. Detailed command records: `results/orchid-final/verification.json` and `RELEASE_CLOSURE_VERIFICATION.md`.
 
 | Task | Status | Implementation/evidence | Verification | Remaining limitation |
 |---|---|---|---|---|
-| FIX-01 Promoted configuration | PASS | `PromotedStrategyPreset`; default CLI, simulator, API and dashboard wiring | Frozen manifest field parity and deterministic default/explicit sample comparison | No final seeds rerun; independent harness ZIP not supplied |
-| FIX-02 Dashboard financial units | PASS | Phase II doubled-cent conversion and missing-data handling | Six frontend tests, including 800×10/(2×1000)=4 cents/unit | Historical evidence untouched |
-| FIX-03 Volume terminology | PASS | Total and normal-scenario volume labels distinguished | Decision JSON cross-check and Analytics browser workflow | Simulated matrix only |
-| FIX-04 Strategy labels | PASS | Promoted, custom, historical, and rejected labels; case-normalized selected row | Unit and browser selection checks | Promotion applies only to frozen candidate configuration |
-| FIX-05 Evidence-safe ordinary commands | PASS | Outputs under ignored `runs/`; stale `verify-release` retired | Clean-checkout run/test/benchmark/charts; 12 frozen hashes unchanged | `make verify-release` is intentionally retired |
-| FIX-06 Reviewer evidence | PASS | Lossless compressed validation/final records and manifest in `results/phase3/evidence/release-closure/` | Raw byte counts and SHA-256 verified against decompressed copies | No public hosting or download URL claimed |
-| FIX-07 Submission document | PASS | Updated eight-section `SUBMISSION.md` | Checker: 754/800 words, all sections and header fields | Owner supplies final frozen SHA per coordinator convention |
-| FIX-08 Regression and independent tests | PARTIAL | Corrected Java, property, frontend and browser regression suites | 86 Java methods; 890 generated checks; six frontend tests; 19 browser workflows | `AMME-independent-audit-tests.zip` was not supplied; its separate harness remains NOT_RUN |
-| FIX-09 Dashboard and container | PASS | Production images and actual connected dashboard | Host-network engine/dashboard builds; Compose health and HTTP 200; seven views checked | Manual screen-reader and visual-baseline review not performed |
-| FIX-10 Clean reproducibility | PASS | Clean detached checkout at tested source checkpoint | `make run`, `make test`, `make benchmark`, `make charts`; tracked state clean and hashes match | Cold source compile used cached Maven dependencies; empty-cache time is not claimed |
-| FIX-11 Documentation and logs | PASS | Current release docs synchronized; historical reports retain explicit scope labels | PDF, source, evidence and submission cross-check; logs updated | Owner technical mastery is not asserted |
-| FIX-12 Assessment compliance | PASS locally | Original PDF and matrix; local submission requirements audited | Eight sections, 754 words, local run below 180 seconds | Official protocol, deadline/timezone, repository access and submission are external |
-| FIX-13 Local commit and packages | PASS | Complete/review R2 archives, source diff and Git history bundle | ZIP CRC, 887/429 payload hashes, archive SHA-256, bundle verification; review archive is smaller | Local archives only; no publication or external URL claimed |
+| Orchid identity and visual theme | PASS | CSS tokens, abstract SVG mark, page metadata and seven updated view names | Typecheck/build and final container browser run | External product endorsement is not implied |
+| Candidate-facing identity | PASS locally | README, SUBMISSION, current assessment and deliverables use Navdha Sharma, 23BCT0133 | Submission checker and scoped identity search | Historical Git authorship and old checkpoint audit names remain unmodified |
+| Promoted preset parity | PASS | Frontend comparator now includes `defenseEnabled`; tests vary each frozen feature | `npm test`, browser default/reset checks | Java and financial preset unchanged |
+| Defense-control semantics | PASS | UI explains toxicity master flag vs independent directional/sizing options and always-on risk gate | Browser strategy configuration workflow | No strategy mathematics changed |
+| Financial/sample integrity | PASS | Frozen engine and results preserved | `make run`: −2,856 cents, 505 filled units; deterministic replay and invariants true; exact reconciliation | Synthetic sample is not profitability evidence |
+| Java/property verification | PASS | Existing suite preserved | 86 test methods, 0 failures/errors/skips; five jqwik properties, 890 generated checks | Formal proof not claimed |
+| Frontend verification | PASS | Current Orchid production dashboard | Six tests; typecheck and Next production build | Sloplint render mode unavailable because `puppeteer-core` was absent |
+| Browser and accessibility | PASS automated | Final Docker-backed Playwright run and fresh screenshots | 23 workflows, seven views, zero unexpected console errors, seven axe scans with zero violations | No prior visual-diff baseline or manual screen-reader review |
+| Docker and REST/SSE | PASS on isolated ports | Pinned images and Compose stack | Actual build/startup on 18091/13011; browser confirmed connected engine data | Default ports were occupied by existing stacks; DNS fallback not needed for this cached-layer final build |
+| Ordinary command safety | PASS | Existing Makefile writes ordinary output to ignored `runs/` | Sample, tests and benchmark emitted under `runs`; historical hashes rechecked | Clean-checkout final-SHA repetition is reported separately |
+| Assessment structure and submission | PASS locally | Required root files and current candidate data retained | Checker: 703/800 words, exact eight sections and header | Calendar date/timezone and coordinator self-hash convention unconfirmed |
+| Source patch and packages | PARTIAL until generated | New Orchid source diff, Git bundle and distinct reviewer/source/complete ZIPs are planned in packaging script | Actual `git apply --check`, bundle and archive verifier results will be added to machine record | Remote publication and external reviewer access not authorized/verified |
+| Tournament compatibility | BLOCKED | Replaceable local adapter only | No official protocol, venue rules or tournament API supplied | Do not claim compatibility |
+| Official submission | BLOCKED | Copy-ready message prepared | No coordinator submission performed | Candidate/coordinator action required |
 
-## Current decisions
+## Preserved financial decisions
 
-- Phase II remains `RETAIN_CONTROL` under its historical gate.
-- Phase III remains `PROMOTE ADAPTIVE_V2` relative to the synthetic control. The absolute exogenous mean is negative, so profitability is not established; trend concentration limits generalization.
-- The one-shot final seed set remains untouched in this correction cycle.
-- No push or official submission has occurred.
-
-For exact commands, timings, environment, failures, logs and check statuses, see [`RELEASE_CLOSURE_VERIFICATION.md`](RELEASE_CLOSURE_VERIFICATION.md). The local final SHA and archive checksums are stored externally in `AMME-Final-Archive-Verification-R2.json` after packaging.
+Phase II remains `RETAIN_CONTROL`. The Phase III held-out result remains a relative `PROMOTE ADAPTIVE_V2` decision from the original frozen protocol. Its absolute exogenous mean is negative; profitability is not established, and TRENDING concentration limits generalization. No new strategy tuning or final-seed access occurred during this closure.

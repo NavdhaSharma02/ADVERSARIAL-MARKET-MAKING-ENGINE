@@ -1,9 +1,9 @@
-# Technical defense
+# Orchid — technical defense
 
 > Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
 
 ## 30 seconds
-“I built a Java 21 synthetic market-making laboratory with a deterministic FIFO exchange, independent risk and exact accounting. A connected terminal exposes trading, attribution, adverse selection and replay. Two experimental policies were evaluated against a common control. Both failed a predeclared execution-quality gate, so the control was retained and the final seeds remain reserved. Tournament integration awaits the official protocol.”
+“Orchid is my simulation-only Java 21 market-making research project: it combines a deterministic FIFO exchange, independent risk controls, exact accounting and a connected seven-view terminal. ADAPTIVE_V2 was promoted relative to the synthetic control under a frozen protocol, but both absolute exogenous P&L means were negative, so absolute profitability is not established. Phase II’s separate historical decision remains control-retained. The official tournament protocol is unavailable.”
 
 ## Two minutes
 Start with the economic problem: a bid/ask spread compensates immediacy but creates inventory and information exposure. Explain why a maker buying9998 can still lose when the next midpoint is9990. Show the one-writer pipeline: public book→estimators→quote intention→latency→risk reservation→FIFO execution→deduplicated ledger→invariants→immutable publication. Contrast fixed spread with bounded AS inventory skew and adaptive public flow/depth/cost buffers. Explain integer cents, conservative split-fill fees and funded initial inventory. Finish with actual tests, five-seed/nine-regime results, one genuine audit fix, and the synthetic/tournament limitations.

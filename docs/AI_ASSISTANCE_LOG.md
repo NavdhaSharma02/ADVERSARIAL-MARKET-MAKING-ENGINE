@@ -1,5 +1,8 @@
 # AI assistance audit log
 
+> Historical entries below retain the identity present in earlier checkpoints. Current candidate-facing material identifies Navdha Sharma (23BCT0133). Git authorship and historical audit language are unchanged; they do not assert that the current candidate performed the logged agent work.
+
+
 ## Tool and responsibility disclosure
 Development is AI-assisted through Codex in T3 Code, model gpt-6.1-sol, medium reasoning effort. Roles include requirements analysis, implementation, research, testing and documentation. Delegated AI work must be integrated and checked; AI execution is not evidence that Aayush personally reviewed or understands code. User review and study remain necessary.
 
@@ -111,3 +114,19 @@ Codex ran or recorded the clean-checkout Maven and frontend checks, Docker build
 This update preserves an experimental-design limitation: the historical Phase II absolute public execution-income floor could reward participation alongside a separate minimum-volume condition. It remains unchanged for the historical decision; Phase III used a separately frozen fresh protocol. This is a gate design limitation, not an implementation bug. The strategy remains promoted only relative to the synthetic control; absolute profitability is not established.
 
 The Codex packaging script created the two local R2 archives and verified CRCs, all payload hashes, bundle integrity and relative size. The final R2 generation at `1163cf5a6ee60c39dacaa532d456c7ffa116c1d2` passed: Complete-R2 SHA-256 `9dd0a52b8f344cecbb7811836823ba68a57c39eb54d29a457c1183d97dd4ac71`; Review-R2 SHA-256 `db7e7abb7049eb46235bed57ac7714e8439a08fe7c1fc1340f7ea569358a816a`. Those will be regenerated once after this log-only commit so the ZIP manifests point to the final reviewable SHA. Earlier ZIPs remain unmodified. No upload or remote publication was performed.
+
+## 2026-12-05 — Orchid presentation and final verification
+
+Codex in T3 Code (gpt-6-luna, medium effort, as shown by runtime context) continued the release task. The user supplied the Orchid dashboard references and final submission prompt. The available `hallmark` and `humanizer` skills were read and applied to the interface and current-facing prose. Code discovery used the indexed codebase-memory graph, then direct source checks for partial JSX ranges. Shell checks used RTK. Browser QA used Playwright and axe against the locally built Docker Compose application.
+
+Presentation changes were limited to frontend branding/theme/labels, candidate identity in current submission fields, documentation and packaging. The financial engine, strategy formulas, frozen candidates, ledger, matching engine and raw experiment results were not modified. Consumed final seeds were not rerun.
+
+| Finding or issue | Detection | Correction and verification |
+|---|---|---|
+| Frontend promoted-preset equality omitted `defenseEnabled`. | Source review and regression expanded to flip every frozen feature including the defense flag. | `isPromotedPreset()` now compares the flag; frontend suite passed 6/6 and browser QA confirmed the frozen default. |
+| Initial browser QA logged `net::ERR_FAILED` while testing an intentionally aborted API request. | The report contained fetch errors in the deliberate disconnect workflow. | Harness classifies only those expected aborts separately; final run had zero unexpected console errors and all 23 workflows passed. |
+| First Compose rebuild attempted to bind default engine port 8080, occupied by other AMME containers. | Docker refused the port; container inventory showed existing owners. | Rebuilt/restarted on isolated ports 18091 and 13011. No other stack was stopped. |
+| Initial Docker build context included large pre-existing archives. | Docker reported an 837 MB context on the first attempt. | Added archive/cache exclusions to `.dockerignore`; later contexts were under 7 MB and the image build passed. |
+| Sloplint render subcheck could not load `puppeteer-core`. | Tool output explicitly reported `render tier not run`. | No sloplint-render success is claimed. Actual Playwright production-container QA captured fresh screenshots and ran seven axe scans. Static sloplint ended with zero FAIL and zero WARN; the 89 spacing NOTES are documented as legacy compact-terminal values in the stylesheet waiver. |
+
+Actual verification observed: `make run` reproduced −2,856 cents and 505 filled units, exact attribution and invariants; `make test` passed 86 methods and 890 generated property checks; frontend tests 6/6, typecheck and production build passed; browser QA passed 23 workflows, seven views and seven accessibility scans. The independent acceptance ZIP was unavailable and was not run. This is agent-performed verification, not a claim that the candidate personally ran or reviewed those checks. Final SHA and checksums belong in external delivery metadata after commit.

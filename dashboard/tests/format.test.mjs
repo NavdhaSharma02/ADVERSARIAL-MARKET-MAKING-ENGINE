@@ -17,6 +17,10 @@ test("default and reset configuration identify the frozen promoted preset", () =
   assert.equal(defaultConfig.maximumRetainedQuoteAge, 10);
   assert.equal(defaultConfig.adaptiveV2.baseQuantity, 3);
   assert.equal(isPromotedPreset({ ...defaultConfig, adaptiveV2: { ...defaultConfig.adaptiveV2, betaW: 0.5 } }), false);
+  assert.equal(isPromotedPreset({ ...defaultConfig, defenseEnabled: false }), false);
+  for (const key of ["weightedTouch", "trendAdjustment", "inventorySkew", "volatilitySpread", "directionalDefense", "symmetricDefense", "toxicitySizing", "empiricalAdverseSelection", "preserveQueue"]) {
+    assert.equal(isPromotedPreset({ ...defaultConfig, [key]: !defaultConfig[key] }), false, `${key} changes the frozen preset`);
+  }
 });
 test("candidate highlighting normalizes API strategy casing", () =>
   assert.equal(selectedKeyByCase(["control", "adaptive_v2"], "ADAPTIVE_V2"), "adaptive_v2"));

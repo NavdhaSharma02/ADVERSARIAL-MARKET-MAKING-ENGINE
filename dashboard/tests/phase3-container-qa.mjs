@@ -3,8 +3,8 @@ import AxeBuilder from "@axe-core/playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 const baseUrl = process.env.AMME_BASE_URL ?? "http://127.0.0.1:3000";
-const out = process.env.AMME_QA_OUT ?? "../docs/screenshots";
-const reportPath = process.env.AMME_QA_REPORT ?? "../results/browser-qa.json";
+const out = process.env.AMME_QA_OUT ?? "../deliverables/screenshots";
+const reportPath = process.env.AMME_QA_REPORT ?? "../deliverables/browser-qa.json";
 await fs.mkdir(out, { recursive: true });
 const browser = await chromium.launch({
   headless: true,
@@ -18,6 +18,7 @@ const errors = [],
   checks = [],
   axe = [];
 page.on("pageerror", (e) => errors.push(e.message));
+page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
 const state = async () =>
   await (await page.request.get(`${baseUrl}/api/state`)).json();
 const waitStatus = async (status) => {
@@ -37,6 +38,18 @@ const nav = async (name) => {
 };
 try {
   await page.goto(baseUrl);
+  assert.match(await page.title(), /Orchid/);
+  const favicon = await page.request.get(`${baseUrl}/orchid-mark.svg`);
+  assert.equal(favicon.status(), 200);
+  checks.push("Orchid title, description shell and favicon");
+  const skipLink = page.locator(".skip-link");
+  await page.keyboard.press("Tab");
+  assert.equal(await skipLink.evaluate((el) => document.activeElement === el), true);
+  assert.equal(await skipLink.evaluate((el) => getComputedStyle(el).top), "12px");
+  await page.keyboard.press("Tab");
+  assert.equal(await page.locator(".brand").evaluate((el) => document.activeElement === el), true);
+  checks.push("keyboard order exposes visible skip link and brand navigation");
+  await page.goto(baseUrl);
   await page.getByText("Engine connected", { exact: true }).waitFor();
   checks.push("REST/SSE connected");
   await page.getByRole("button", { name: /Reset/ }).click();
@@ -49,6 +62,15 @@ try {
   assert.equal(resetState.runOptions.features.maximumRetainedQuoteAge, 10);
   checks.push("backend idle/reset state exposes frozen promoted parameters");
   await nav("Strategy Laboratory");
+  await page.screenshot({ path: `${out}/09-promoted-configuration.png`, fullPage: true });
+  const defenseCheckbox = page.locator("label.checkbox").getByRole("checkbox");
+  await defenseCheckbox.uncheck();
+  await page.getByText("Custom ADAPTIVE_V2 configuration · not the frozen preset", { exact: true }).waitFor();
+  const directionalSelect = page.locator("label").filter({ hasText: "Directional spread defense" }).locator("select");
+  await directionalSelect.selectOption("true");
+  assert.equal(await directionalSelect.inputValue(), "true");
+  await defenseCheckbox.check();
+  await page.getByText("PHASE3_PROMOTED_ADAPTIVE_V2 · frozen preset", { exact: true }).waitFor();
   await page.getByLabel("Duration (steps)", { exact: true }).fill("5");
   await page.waitForTimeout(250);
   assert.equal(
@@ -100,28 +122,41 @@ try {
   assert.equal(stopped.snapshot.reservedInventory, 0);
   assert.equal(stopped.snapshot.activeOrders.length, 0);
   checks.push("resume and stop");
-  await nav("Audit Replay");
+  await nav("Execution Audit & Replay");
   await page.getByRole("button", { name: /Replay in engine/ }).click();
   const done = await waitStatus("COMPLETED");
   assert.equal(done.snapshot.step, 2000);
   checks.push("deterministic engine replay completes");
   await page.waitForTimeout(500);
+  await page.getByRole("button", { name: /Reset/ }).click();
+  await page.getByRole("button", { name: /Run simulation/ }).click();
+  const promotedSample = await waitStatus("COMPLETED");
+  assert.equal(promotedSample.summary.volume, 505);
+  assert.equal(promotedSample.summary.pnl, -2856);
+  assert.equal(promotedSample.runOptions.strategyPreset, "PHASE3_PROMOTED_ADAPTIVE_V2");
+  checks.push("default sample remains -2856 cents and 505 fills under the frozen preset");
   for (const name of [
-    "Overview",
-    "Live Market",
+    "Trading Overview",
+    "Market Terminal",
     "Strategy Laboratory",
-    "Adversarial Intelligence",
-    "Risk",
-    "Analytics",
-    "Audit Replay",
+    "Market Intelligence",
+    "Risk & Exposure",
+    "Performance Analytics",
+    "Execution Audit & Replay",
   ]) {
     await nav(name);
     await page.waitForTimeout(200);
     assert.equal(await page.locator("h1").innerText(), name);
-    await page.screenshot({
-      path: `${out}/${name.toLowerCase().replaceAll(" ", "-")}.png`,
-      fullPage: true,
-    });
+    const shotName = ({
+      "Trading Overview": "01-trading-overview.png",
+      "Market Terminal": "02-market-terminal.png",
+      "Strategy Laboratory": "03-strategy-laboratory.png",
+      "Market Intelligence": "04-market-intelligence.png",
+      "Risk & Exposure": "05-risk-and-exposure.png",
+      "Performance Analytics": "06-performance-analytics.png",
+      "Execution Audit & Replay": "07-execution-audit.png",
+    })[name];
+    await page.screenshot({ path: `${out}/${shotName}`, fullPage: true });
     const a = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
       .analyze();
@@ -134,7 +169,7 @@ try {
         nodes: v.nodes.length,
       })),
     });
-    if (name === "Analytics") {
+    if (name === "Performance Analytics") {
       await page
         .getByRole("heading", {
           name: "Phase III validation and held-out decision",
@@ -156,7 +191,7 @@ try {
     }
   }
   checks.push("seven views and actual screenshots");
-  await nav("Overview");
+  await nav("Trading Overview");
   const actual = await state();
   const expected = ((actual.snapshot.equity - 1500000) / 100).toLocaleString(
     "en-US",
@@ -179,7 +214,7 @@ try {
     { timeout: 30000 },
   );
   checks.push("five strategy comparison");
-  await nav("Audit Replay");
+  await nav("Execution Audit & Replay");
   const slider = page.getByRole("slider");
   await slider.fill("0");
   checks.push("historical snapshot slider");
@@ -201,9 +236,9 @@ try {
     [768, 1024],
   ]) {
     await page.setViewportSize({ width, height });
-    await nav("Overview");
+    await nav("Trading Overview");
     await page.screenshot({
-      path: `${out}/overview-${width}.png`,
+      path: `${out}/${width === 375 ? "08-mobile-dashboard.png" : "08-tablet-dashboard.png"}`,
       fullPage: true,
     });
     const overflow = await page.evaluate(
@@ -212,6 +247,11 @@ try {
     assert.equal(overflow, false);
     checks.push(`responsive ${width}px no document overflow`);
   }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await nav("Trading Overview");
+  const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2);
+  assert.equal(desktopOverflow, false);
+  checks.push("responsive 1280px no document overflow");
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.context().setOffline(true);
   await page.reload().catch(() => {});
@@ -230,11 +270,14 @@ try {
     .waitFor({ timeout: 15000 });
   checks.push("disconnected/error state");
   await page.screenshot({ path: `${out}/disconnected.png`, fullPage: true });
-  assert.deepEqual(errors, []);
+  const expectedNetworkErrors = errors.filter((message) => message.includes("net::ERR_FAILED"));
+  const unexpectedErrors = errors.filter((message) => !message.includes("net::ERR_FAILED"));
+  assert.deepEqual(unexpectedErrors, []);
   const report = {
     timestamp: new Date().toISOString(),
     checks,
-    consoleErrors: errors,
+    consoleErrors: unexpectedErrors,
+    expectedErrorsFromDeliberateApiAbort: expectedNetworkErrors,
     accessibility: axe,
     visualRegression:
       "INCONCLUSIVE: first captured baseline; no previous baseline",

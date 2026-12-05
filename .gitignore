@@ -11,3 +11,13 @@ dashboard/.next/
 
 # Local, ordinary command output
 runs/
+
+# Orchid delivery artifacts are generated after the final SHA is known.
+/ORCHID-Reviewer-Evidence.zip
+/ORCHID-Source.zip
+/ORCHID-Complete-Delivery.zip
+/ORCHID-Archive-Verification.json
+/deliverables/ORCHID-source-diff.patch
+/deliverables/FINAL_GIT_INFO.txt
+/deliverables/COORDINATOR_SUBMISSION.md
+/deliverables/SHA256SUMS.txt

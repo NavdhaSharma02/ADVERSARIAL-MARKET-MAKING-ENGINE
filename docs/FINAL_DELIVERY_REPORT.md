@@ -1,26 +1,26 @@
 # Final local delivery report
 
-This report is the current Phase III correction-cycle summary. The archived Phase II and Phase III reports retain their original source revisions and results. The final package verification record is `AMME-Final-Archive-Verification-R2.json` beside the ZIP files; it records the actual local commit and archive SHA-256 values. The complete archive includes the verified Git bundle and source diff; the review archive contains the key summaries and is smaller.
+## Project
 
-## Release corrections
+Orchid is the candidate-facing identity for the Adversarial Market-Making Engine. It is an independent simulation project for Yubi Problem 3, not an endorsed Yubi product. The Java trading engine and Phase III evidence were preserved. The dashboard now uses the Orchid palette and product language, retains all seven views, and shows the promoted configuration and risk/attribution data from the actual engine.
 
-- The default `ADAPTIVE_V2` path now uses `PHASE3_PROMOTED_ADAPTIVE_V2`; generic and explicit configurations remain available.
-- The default sample reproduces the frozen promoted output: −2,856 cents net P&L and 505 filled units. Explicit generic parameters reproduce −3,076 cents and 1,234 units for the same seed/configuration. The new regression also compares complete replay results.
-- Historical Phase II execution reporting converts doubled-cent values exactly once and shows unavailable metrics instead of zero for missing or undefined inputs.
-- Total quantity and normal-scenario quantity have separate labels and ratios. Historical Phase II remains `RETAIN_CONTROL`; Phase III relative promotion remains `PROMOTE ADAPTIVE_V2`.
-- `make run`, `make benchmark`, `make charts`, and tests write generated output under ignored `runs/` or build directories. The obsolete `make verify-release` target and its stale writer were retired.
-- Raw Phase III validation and final JSONL are preserved as lossless gzip copies with byte counts and raw/compressed checksums.
+## Candidate and local release
 
-## Financial result
+Current submission metadata identifies NAVDHA SHARMA, 23BCT0133, VIT Vellore. Historical Git authorship and older audit records were not rewritten. The configured origin matches the candidate repository, but this session did not publish the local release or verify reviewer access. Final local SHA, branch, remote SHA and status are in `deliverables/FINAL_GIT_INFO.txt`.
 
-The one-shot Phase III held-out decision remains unchanged. ADAPTIVE_V2 mean exogenous net P&L was −4,870.72 cents/run (95% seed-block interval −5,934.96 to −3,813.74), compared with −14,017.92 cents for control. The paired improvement was +9,147.19 cents (95% interval +9,034.00 to +9,263.06). Absolute profitability was not established; TRENDING concentration restricts generalization. The consumed final seeds were not rerun during this correction.
+## Verified results
 
-## Current verification
+- Default sample: seed 42, promoted frozen preset, −2,856 cents net P&L, 505 filled units, deterministic replay true, both attribution residuals zero, invariants true. Latest measured command took 3.125 seconds with cached dependencies and compiled output; it is below the 180-second limit.
+- `make test`: 86 Java methods, 0 failures/errors/skips; five jqwik properties and 890 generated checks.
+- Dashboard tests: 6/6. TypeScript and Next production build passed.
+- Compose image rebuild and startup passed on isolated ports 18091/13011 after default ports were occupied by other user containers. The host-network Maven Central workaround is described separately; this final rebuild used cached image layers.
+- Playwright container QA: 23 workflows across seven views; REST/SSE, custom configuration, controls, replay, sample parity, comparison, export, mobile/tablet/desktop and disconnected states. Seven axe scans reported zero violations. The two `net::ERR_FAILED` entries were induced by the test's explicit API abort. Manual screen-reader review and visual-diff comparison were not performed.
+- Submission checker: all eight sections and required header fields, 701 words of 800.
 
-The current full Java suite reports 86 tests, zero failures/errors/skips, with five jqwik properties and 890 generated checks. The dashboard suite reports six unit tests. TypeScript, the production build, Docker engine verification, REST/SSE and the seven-view container browser workflow passed. The browser suite reported no console errors and no automated axe violations; visual regression has no prior baseline and manual screen-reader review was not performed. Exact commands, source revisions and timing records are in `docs/RELEASE_CLOSURE_VERIFICATION.md` and `results/release-closure/verification.json`.
+## Financial conclusion
 
-In the clean detached release checkout, the first source build/sample completed in 3.408 seconds with Maven dependencies warm; the warm repeat took 2.035 seconds. `make test` took 7.886 seconds, benchmark 13.351 seconds, and charts 8.320 seconds. An empty Maven-cache timing is not claimed for this revision. The ordinary sample remains below 180 seconds.
+The one-shot Phase III held-out evaluation remains unchanged: ADAPTIVE_V2 improved exogenous P&L relative to the synthetic control, while both absolute means were negative. The outcome is relative promotion only; absolute profitability is not established. More than 70% of positive paired advantage came from TRENDING, restricting broad generalization. Phase II remains `RETAIN_CONTROL`. No final seeds were accessed during this presentation pass.
 
-## Boundaries
+## Remaining limitations
 
-The project is a deterministic local synthetic simulation. The official Yubi adapter protocol, coordinator-confirmed deadline/timezone, external repository permissions and official submission remain external. No remote push or submission was performed. See `docs/FINAL_HANDOFF.md` for owner actions.
+The market and exogenous reference are synthetic, no official tournament protocol was available, external reviewer permissions and the exact submission deadline/timezone require confirmation, and official submission has not occurred. A remote GitHub Actions run, manual screen-reader review and visual baseline comparison were not performed. See `docs/FINAL_AUDIT.md` and the structured verification record for scope.

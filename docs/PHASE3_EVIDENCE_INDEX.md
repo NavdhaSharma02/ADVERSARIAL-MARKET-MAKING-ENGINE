@@ -44,3 +44,8 @@ Evidence is organized by source revision and experiment. The original Phase I an
 The run plans are frozen. To inspect quickly, use the JSON/CSV aggregates. Lossless gzip files in this checkout decompress to the exact original JSONL checksums. For example: `gzip -dc results/phase3/evidence/release-closure/final-runs.jsonl.gz > runs/final-runs.jsonl`. To reproduce validation, use the recorded source revision and frozen plan with pinned Java/Maven versions; do not run the one-shot final script again because seeds 30001–30100 have been consumed. The compact review archive also contains compressed raw rows and their manifest.
 
 The Phase II decision `RETAIN_CONTROL` remains unchanged. It was based on a different predeclared criterion and historical validation set. Phase III froze new criteria before its fresh validation. Phase III relative promotion means only that the candidate beat the synthetic control and passed the specified prospective gates; its mean exogenous P&L remains negative. TRENDING explains over 70% of positive aggregate paired advantage, limiting generalization. Public and synthetic exogenous valuation are separate channels; neither is asserted to be ground truth for real markets.
+
+
+## Orchid presentation closeout
+
+Current Orchid screenshots and browser JSON are in `deliverables/`; release-level current verification is in `deliverables/FINAL_VERIFICATION_REPORT.md`. The review packages are now `ORCHID-Reviewer-Evidence.zip`, `ORCHID-Source.zip` and `ORCHID-Complete-Delivery.zip`; their source SHA and checksums are in `ORCHID-Archive-Verification.json`. Earlier AMME R2 archives remain preserved historical delivery files and are not substituted into the Orchid package.

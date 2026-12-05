@@ -1,6 +1,10 @@
 .git
 .tools
 target
+*.zip
+*.patch
+*.bundle
+AMME-Final-Complete-Drive-Parts.txt
 dashboard/node_modules
 dashboard/.next
 results/*

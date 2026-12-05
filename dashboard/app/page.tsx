@@ -30,13 +30,13 @@ import {
 } from "../lib/types";
 
 const views = [
-  "Overview",
-  "Live Market",
+  "Trading Overview",
+  "Market Terminal",
   "Strategy Laboratory",
-  "Adversarial Intelligence",
-  "Risk",
-  "Analytics",
-  "Audit Replay",
+  "Market Intelligence",
+  "Risk & Exposure",
+  "Performance Analytics",
+  "Execution Audit & Replay",
 ] as const;
 type View = (typeof views)[number];
 const descriptions = [
@@ -204,11 +204,11 @@ function Stat({
     </div>
   );
 }
-const equityLines = [{ key: "equity", label: "Equity", color: "#e7b65d" }];
+const equityLines = [{ key: "equity", label: "Equity", color: "var(--chart-primary)" }];
 const priceLines = [
-  { key: "mid", label: "Mid price", color: "#d3d8df" },
-  { key: "ourBid", label: "Our bid", color: "#59c6a1" },
-  { key: "ourAsk", label: "Our ask", color: "#e77d83" },
+  { key: "mid", label: "Mid price", color: "var(--text-primary)" },
+  { key: "ourBid", label: "Our bid", color: "var(--positive)" },
+  { key: "ourAsk", label: "Our ask", color: "var(--negative)" },
 ];
 function Series({
   data,
@@ -245,7 +245,7 @@ function Series({
             accessibilityLayer
           >
             <CartesianGrid
-              stroke="#262a30"
+              stroke="var(--border-subtle)"
               vertical={false}
               strokeDasharray="3 5"
             />
@@ -254,22 +254,22 @@ function Series({
               tickLine={false}
               axisLine={false}
               minTickGap={60}
-              tick={{ fill: "#929ba7", fontSize: 11 }}
+              tick={{ fill: "var(--text-secondary)", fontSize: 11 }}
             />
             <YAxis
               width={75}
               domain={["auto", "auto"]}
               tickLine={false}
               axisLine={false}
-              tick={{ fill: "#929ba7", fontSize: 11 }}
+              tick={{ fill: "var(--text-secondary)", fontSize: 11 }}
               tickFormatter={(v) =>
                 percentage ? percent(v) : currency ? money(v) : number(v, 2)
               }
             />
             <Tooltip
               contentStyle={{
-                background: "#191c21",
-                border: "1px solid #3a4049",
+                background: "var(--surface-elevated)",
+                border: "1px solid var(--border)",
                 borderRadius: 4,
                 fontSize: 12,
               }}
@@ -431,7 +431,7 @@ function Events({
   );
 }
 export default function Terminal() {
-  const [view, setView] = useState<View>("Overview");
+  const [view, setView] = useState<View>("Trading Overview");
   const [state, setState] = useState<State | null>(null);
   const [config, setConfig] = useState<Config>(defaultConfig);
   const [connection, setConnection] = useState<
@@ -457,7 +457,7 @@ export default function Terminal() {
   } | null>(null);
   const [benchmarkError, setBenchmarkError] = useState("");
   useEffect(() => {
-    if (view === "Analytics")
+    if (view === "Performance Analytics")
       request<NonNullable<typeof benchmark>>("benchmarks")
         .then(setBenchmark)
         .catch((e) => setBenchmarkError(String(e)));
@@ -588,7 +588,7 @@ export default function Terminal() {
       );
       const a = document.createElement("a");
       a.href = url;
-      a.download = "amme-simulation.json";
+      a.download = "orchid-simulation.json";
       a.click();
       URL.revokeObjectURL(url);
     } catch (e) {
@@ -600,20 +600,22 @@ export default function Terminal() {
     }
   }
   const pnl = netPnl(s);
+  const activeFeatures = (state?.runOptions?.features ?? {}) as Record<string, unknown>;
+  const featureState = (key: string) => activeFeatures[key] === true ? "on" : "off";
   return (
     <div className="terminal">
       <a className="skip-link" href="#main">
         Skip to content
       </a>
       <aside className="sidebar">
-        <a className="brand" href="/" aria-label="AMME terminal home">
-          <span className="brand-symbol">Λ</span>
+        <a className="brand" href="/" aria-label="Orchid terminal home">
+          <span className="brand-symbol" aria-hidden="true"><img src="/orchid-mark.svg" alt="" /></span>
           <span>
-            AMME<small>RESEARCH TERMINAL</small>
+            Orchid<small>Market Making &amp; Risk Intelligence</small>
           </span>
         </a>
         <div className="workspace">
-          <span className="live-dot amber" /> SIMULATION ENVIRONMENT
+          Simulation environment
         </div>
         <nav aria-label="Main navigation">
           {views.map((item, i) => (
@@ -624,7 +626,7 @@ export default function Terminal() {
               aria-current={view === item ? "page" : undefined}
             >
               <span className="nav-icon" aria-hidden="true">
-                {["◫", "≋", "⌘", "⌁", "◇", "↗", "↺"][i]}
+                {["◫", "≋", "⌘", "⌁", "◇", "▤", "↺"][i]}
               </span>
               {item}
               <span className="nav-index">0{i + 1}</span>
@@ -653,7 +655,7 @@ export default function Terminal() {
               }
             }}
           >
-            Check engine health ↗
+            Check engine health
           </button>
           {health && (
             <p className="health" role="status">
@@ -668,32 +670,26 @@ export default function Terminal() {
             Workspace <span>/</span> <strong>{view}</strong>
           </div>
           <div className="topbar-meta">
-            <span className="simulation-badge">SIMULATION</span>
+          <span className="simulation-badge">Simulation only</span>
             <span className="numeric">
-              SEED {state?.config?.seed ?? config.seed}
+              Seed {state?.config?.seed ?? config.seed}
             </span>
             <span className={connected ? "green" : "muted"} role="status">
-              ● {connection}
+              {title(connection)}
             </span>
           </div>
         </header>
         <main id="main">
           <div className="page-heading">
             <div>
-              <div className="eyebrow">
-                ADAPTIVE MARKET MAKING ENGINE{" "}
-                <span>
-                  / {String(views.indexOf(view) + 1).padStart(2, "0")}
-                </span>
-              </div>
               <h1>{view}</h1>
               <p>{descriptions[views.indexOf(view)]}</p>
             </div>
             <div className="run-state">
               <span className={`live-dot ${running ? "green-dot" : "amber"}`} />
-              <strong>{state?.status || "AWAITING ENGINE"}</strong>
+              <strong>{state?.status ? title(state.status) : "Awaiting engine"}</strong>
               <span className="numeric">
-                STEP {number(s?.step)} / {number(state?.config?.steps)}
+                Step {number(s?.step)} / {number(state?.config?.steps)}
               </span>
             </div>
           </div>
@@ -759,7 +755,7 @@ export default function Terminal() {
               </span>
             )}
           </div>
-          {view === "Overview" && (
+          {view === "Trading Overview" && (
             <>
               <AttributionPanel data={state?.diagnostics?.phase2} />
               <div className="stats-grid">
@@ -825,7 +821,7 @@ export default function Terminal() {
               </div>
             </>
           )}
-          {view === "Live Market" && (
+          {view === "Market Terminal" && (
             <>
               <QuoteReferencePanel data={state?.diagnostics?.phase2} />
               <div className="stats-grid">
@@ -1175,16 +1171,16 @@ export default function Terminal() {
                         }
                       />
                       <span>
-                        Enable adversarial defense
+                        Toxicity-defense master switch
                         <small>
-                          Apply the engine’s defensive quoting policy.
+                          This sets the toxicity-defense flag. Directional spread and adverse-size controls above are independent; the risk gate remains active either way.
                         </small>
                       </span>
                     </label>
                     {!validConfig(config) && (
                       <p role="alert">
-                        Use 10–20,000 steps, integer fees 0–100 bps, latency
-                        0–100, and valid positive strategy parameters.
+                        Use 10 to 20,000 steps, integer fees 0 to 100 bps, latency
+                        0 to 100, and valid positive strategy parameters.
                       </p>
                     )}
                     <div className="form-footer">
@@ -1199,7 +1195,7 @@ export default function Terminal() {
                           !validConfig(config)
                         }
                       >
-                        Run experiment ↗
+                        Run experiment
                       </button>
                       <button
                         type="button"
@@ -1289,20 +1285,20 @@ export default function Terminal() {
                             }))}
                             accessibilityLayer
                           >
-                            <CartesianGrid stroke="#262a30" vertical={false} />
+                            <CartesianGrid stroke="var(--border-subtle)" vertical={false} />
                             <XAxis
                               dataKey="strategy"
-                              tick={{ fill: "#939ba7", fontSize: 11 }}
+                              tick={{ fill: "var(--text-secondary)", fontSize: 11 }}
                             />
                             <YAxis
-                              tick={{ fill: "#939ba7", fontSize: 11 }}
+                              tick={{ fill: "var(--text-secondary)", fontSize: 11 }}
                               tickFormatter={(v) => metric(selectedMetric, v)}
                               width={85}
                             />
                             <Tooltip
                               contentStyle={{
-                                background: "#191c21",
-                                border: "1px solid #3a4049",
+                                background: "var(--surface-elevated)",
+                                border: "1px solid var(--border)",
                               }}
                               formatter={(v) => [
                                 metric(selectedMetric, v),
@@ -1311,7 +1307,7 @@ export default function Terminal() {
                             />
                             <Bar
                               dataKey="value"
-                              fill="#d9ad60"
+                              fill="var(--warning)"
                               radius={[3, 3, 0, 0]}
                               isAnimationActive={false}
                             />
@@ -1337,14 +1333,14 @@ export default function Terminal() {
               </Panel>
             </>
           )}
-          {view === "Adversarial Intelligence" && (
+          {view === "Market Intelligence" && (
             <>
               <DirectionalPanel data={state?.diagnostics?.phase2} summary={state?.summary} />
               <div className="stats-grid">
                 <Stat
                   label="Flow toxicity"
                   value={s ? `${number(s.toxicity * 100, 1)}%` : "—"}
-                  note="Engine estimate · 0–100%"
+                  note="Engine estimate, 0 to 100 percent"
                   tone="amber-text"
                 />
                 <Stat label="Book imbalance" value={number(s?.imbalance, 4)} />
@@ -1356,7 +1352,7 @@ export default function Terminal() {
                   <Series
                     data={history}
                     lines={[
-                      { key: "toxicity", label: "Toxicity", color: "#e7b65d" },
+                      { key: "toxicity", label: "Toxicity", color: "var(--chart-primary)" },
                     ]}
                   />
                 </Panel>
@@ -1370,7 +1366,7 @@ export default function Terminal() {
                       {
                         key: "imbalance",
                         label: "Imbalance",
-                        color: "#8c9fce",
+                        color: "var(--chart-secondary)",
                       },
                     ]}
                   />
@@ -1433,7 +1429,7 @@ export default function Terminal() {
               <Events snapshot={s} />
             </>
           )}
-          {view === "Risk" && (
+          {view === "Risk & Exposure" && (
             <>
               <Panel
                 heading="Independent risk limits"
@@ -1482,7 +1478,7 @@ export default function Terminal() {
                       {
                         key: "inventory",
                         label: "Inventory",
-                        color: "#8c9fce",
+                        color: "var(--chart-secondary)",
                       },
                     ]}
                   />
@@ -1512,7 +1508,7 @@ export default function Terminal() {
                     <span>DEFENSE POLICY</span>
                     <p>
                       {state?.config
-                        ? `Adversarial defense is ${state.config.defenseEnabled ? "enabled" : "disabled"} for this run.`
+                        ? `Toxicity spread defense ${state.config.defenseEnabled ? "on" : "off"}; directional spread ${featureState("directionalDefense")}; adverse sizing ${featureState("toxicitySizing")}. The independent risk gate is always active.`
                         : "Start a run to inspect the active defense policy."}
                     </p>
                   </div>
@@ -1522,14 +1518,14 @@ export default function Terminal() {
                 <Series
                   data={history}
                   lines={[
-                    { key: "drawdown", label: "Drawdown", color: "#e77d83" },
+                    { key: "drawdown", label: "Drawdown", color: "var(--negative)" },
                   ]}
                   percentage
                 />
               </Panel>
             </>
           )}
-          {view === "Analytics" && (
+          {view === "Performance Analytics" && (
             <>
               <><AttributionPanel data={state?.diagnostics?.phase2} /><ExperimentPanel /><PhaseThreePanel /></>
               <Panel
@@ -1594,7 +1590,7 @@ export default function Terminal() {
                     </div>
                     <Metrics summary={benchmark.environment} />
                     <a href="/api/benchmarks" download="benchmark.json">
-                      Export recorded benchmark JSON ↗
+                      Export recorded benchmark JSON
                     </a>
                   </>
                 ) : (
@@ -1622,14 +1618,14 @@ export default function Terminal() {
                       {
                         key: "realizedPnl",
                         label: "Realized P&L",
-                        color: "#59c6a1",
+                        color: "var(--positive)",
                       },
                       {
                         key: "unrealizedPnl",
                         label: "Unrealized P&L",
-                        color: "#8c9fce",
+                        color: "var(--chart-secondary)",
                       },
-                      { key: "fees", label: "Fees", color: "#e7b65d" },
+                      { key: "fees", label: "Fees", color: "var(--chart-primary)" },
                     ]}
                     currency
                   />
@@ -1638,12 +1634,12 @@ export default function Terminal() {
                   <Series
                     data={history}
                     lines={[
-                      { key: "fills", label: "Fills", color: "#59c6a1" },
-                      { key: "orders", label: "Orders", color: "#8c9fce" },
+                      { key: "fills", label: "Fills", color: "var(--positive)" },
+                      { key: "orders", label: "Orders", color: "var(--chart-secondary)" },
                       {
                         key: "rejections",
                         label: "Rejections",
-                        color: "#e77d83",
+                        color: "var(--negative)",
                       },
                     ]}
                   />
@@ -1651,7 +1647,7 @@ export default function Terminal() {
               </div>
             </>
           )}
-          {view === "Audit Replay" && (
+          {view === "Execution Audit & Replay" && (
             <>
               <QuoteReferencePanel data={state?.diagnostics?.phase2} />
               <Panel heading="Replay timeline" detail="RECORDED SNAPSHOTS">
@@ -1743,9 +1739,9 @@ export default function Terminal() {
           )}
           <footer>
             <span>
-              AMME <span className="muted">/</span> Research terminal
+              Orchid <span className="muted">/</span> Market Making &amp; Risk Intelligence
             </span>
-            <span>SIMULATED MARKET · CURRENCY DISPLAYED IN MAJOR UNITS</span>
+            <span>Simulation only · Independent candidate project for Yubi Problem 3</span>
           </footer>
         </main>
       </div>

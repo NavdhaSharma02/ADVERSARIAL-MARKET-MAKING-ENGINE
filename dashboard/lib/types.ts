@@ -182,6 +182,7 @@ export function isPromotedPreset(c: Config): boolean {
   const expected = defaultConfig.adaptiveV2!;
   const actual = c.adaptiveV2 ?? expected;
   return c.strategy === "ADAPTIVE_V2" &&
+    c.defenseEnabled === true &&
     (c.riskAversion ?? 0.05) === 0.05 && (c.arrivalDecay ?? 0.5) === 0.5 &&
     (c.baseSize ?? 5) === 5 && (c.fixedHalfSpread ?? 3) === 3 &&
     Object.entries(expected).every(([key, value]) => actual[key] === value) &&

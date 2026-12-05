@@ -1,0 +1,67 @@
+{
+  "timestamp": "2026-12-05T11:20:23.720Z",
+  "checks": [
+    "Orchid title, description shell and favicon",
+    "keyboard order exposes visible skip link and brand navigation",
+    "REST/SSE connected",
+    "backend idle/reset state exposes frozen promoted parameters",
+    "invalid configuration blocked",
+    "promoted strategy is selected by default and ADAPTIVE_FIXED is selectable",
+    "pause holds virtual time",
+    "opponent and strategy options reached core",
+    "resume and stop",
+    "deterministic engine replay completes",
+    "default sample remains -2856 cents and 505 fills under the frozen preset",
+    "actual validation gates, final outcome, concentration and absolute P&L disclosure",
+    "Phase II doubled-cent conversion labels and selected candidate row",
+    "seven views and actual screenshots",
+    "displayed net P&L reconciles to equity",
+    "five strategy comparison",
+    "historical snapshot slider",
+    "actual JSON export",
+    "responsive 375px no document overflow",
+    "responsive 768px no document overflow",
+    "responsive 1280px no document overflow",
+    "reset restores promoted preset after custom run",
+    "disconnected/error state"
+  ],
+  "consoleErrors": [],
+  "expectedErrorsFromDeliberateApiAbort": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "accessibility": [
+    {
+      "view": "Trading Overview",
+      "violations": []
+    },
+    {
+      "view": "Market Terminal",
+      "violations": []
+    },
+    {
+      "view": "Strategy Laboratory",
+      "violations": []
+    },
+    {
+      "view": "Market Intelligence",
+      "violations": []
+    },
+    {
+      "view": "Risk & Exposure",
+      "violations": []
+    },
+    {
+      "view": "Performance Analytics",
+      "violations": []
+    },
+    {
+      "view": "Execution Audit & Replay",
+      "violations": []
+    }
+  ],
+  "visualRegression": "INCONCLUSIVE: first captured baseline; no previous baseline",
+  "manualScreenReader": "not performed",
+  "vitals": "not benchmarked",
+  "verdict": "SHIP"
+}

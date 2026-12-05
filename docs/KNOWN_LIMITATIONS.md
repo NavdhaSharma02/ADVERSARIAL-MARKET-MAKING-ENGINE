@@ -43,3 +43,8 @@ The experimental candidates did not meet the public execution-contribution valid
 - No official Yubi tournament protocol, venue fee/latency rules, deadline/timezone or external submission status was available for verification.
 - Browser QA found no automated axe violations, but no manual screen reader audit or visual regression baseline was performed.
 - No guarantee of owner mastery or personal review follows from AI-agent implementation and verification logs.
+
+
+## Current Orchid release limits
+
+The current release changes presentation and preset-identification UI only; it does not address the quantitative limitations below. The trading environment and exogenous valuation series are synthetic. ADAPTIVE_V2 was promoted only relative to synthetic control; absolute exogenous P&L was negative, with more than 70% of positive paired advantage in TRENDING. Official Yubi tournament adapter specifications are unavailable, so compatibility is unverified. The assessment PDF gives Sunday 5:00 PM IST without a calendar date; no coordinator confirmation was supplied. Configured Git remote does not prove reviewer access. Manual screen-reader verification and a visual-regression baseline were not performed. `sloplint --render` could not run its render subcheck because the skill tool's optional `puppeteer-core` dependency was unavailable; actual Playwright/axe browser QA did pass.

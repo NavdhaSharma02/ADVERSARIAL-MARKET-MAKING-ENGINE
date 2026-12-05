@@ -1,5 +1,7 @@
 # Implementation walkthrough
 
+The current dashboard is presented as Orchid; AMME package names and frozen evidence remain unchanged. This walkthrough covers the same Java event flow and the current seven-view browser terminal.
+
 > Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
 
 Read MARKET_MAKING_FROM_SCRATCH first. Then run `make run` and open results/sample.json. Numbers in this walkthrough are a hand-worked example, not a claim about a particular random seed.

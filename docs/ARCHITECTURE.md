@@ -1,5 +1,7 @@
 # Architecture
 
+Current user-facing product name: **Orchid — Market Making & Risk Intelligence**. The historical codebase name AMME remains in Java package names and benchmark artifacts. Orchid is an independent simulation project for Yubi Problem 3, not an endorsed product.
+
 > Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
 
 AMME is a funded, long-only, single-asset **synthetic** market-making laboratory. It separates a framework-independent Java21 state machine from an optional Spring MVC service and Next/React terminal. The unit of price/cash is a cent; the unit of quantity is a whole asset unit; the unit of simulated time is a step. One step has no asserted real-time duration. Starting equity is1,500,000 cents:1,000,000 cash and50 units marked/costed at10,000.

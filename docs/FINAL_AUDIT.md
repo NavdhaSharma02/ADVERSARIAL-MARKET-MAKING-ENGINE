@@ -126,3 +126,12 @@ The table below is the authoritative closure disposition at the correction check
 | Archive verification and final local commit | See current external R2 archive record | Complete and review archives are verified after final commit; no push or submission |
 
 The promoted Phase III candidate remains relative to the tested synthetic control only. Its absolute exogenous P&L remains negative. The one-shot final seed records were not rerun. Tournament protocol, coordinator deadline/timezone, remote access and official submission remain external.
+
+
+## Orchid final presentation audit — 2026-12-05
+
+The current candidate-facing name and roll number are corrected in README, SUBMISSION and prepared deliverables; historical Git authorship and earlier checkpoints remain unchanged. The verified engine and experiment source were not altered. Frontend promoted-preset comparison now checks `defenseEnabled`; the regression flips each feature. The current local `make run` result remains −2,856 cents on 505 filled units with deterministic replay, invariants and both attribution channels reconciled. Java suite: 86 methods, 0 failure/error/skip; five jqwik properties and 890 generated checks. Frontend: six tests; TypeScript and production build pass. Latest container browser QA: 23 workflows, seven views, seven axe scans with no violations and zero unexpected console errors.
+
+The actual visual audit found no broken layout in fresh desktop and promoted-config captures. The nav label spacing was corrected and recaptured. Static Hallmark/sloplint ended with zero FAIL and zero WARN; its render subcheck was unavailable because `puppeteer-core` was absent. Automated Playwright screenshots and axe scans ran against the real application instead. The tool emitted 89 spacing notes for the existing data-dense terminal. The stylesheet records the compact spacing waiver. Visual regression is INCONCLUSIVE because no previous baseline exists; manual screen-reader review was not performed.
+
+The Yubi submission PDF was retained and the current submission checker confirms eight sections and 703 words. No independent external test ZIP was available. No new validation or final-seed experiment ran. Remaining BLOCKED items are official tournament protocol, coordinator-confirmed deadline date/timezone, reviewer access, official submission and owner technical mastery. No remote push occurred. Exact final-source commit checks and packages are linked in `deliverables/FINAL_GIT_INFO.txt`, `ORCHID-Archive-Verification.json` and the final verification report.
