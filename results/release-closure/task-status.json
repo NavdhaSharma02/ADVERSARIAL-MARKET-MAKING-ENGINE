@@ -113,12 +113,12 @@
     },
     {
       "taskId": "FIX-13",
-      "status": "CONDITIONALLY_WITHHELD",
-      "title": "Final commit and R2 archives are generated after source commit",
-      "filesChangedOrEvidence": "R2 archives plus external verification metadata",
-      "testsOrChecks": "ZIP CRC, per-payload checksums, archive SHA, Git bundle verification",
+      "status": "PASS",
+      "title": "Final local source checkpoint and R2 archives generated and verified",
+      "filesChangedOrEvidence": "Complete/review ZIPs, internal manifests, external archive record, verified Git history bundle",
+      "testsOrChecks": "ZIP CRC, all 887/429 payload checksums, archive SHA-256, smaller review archive, Git bundle verification",
       "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
-      "remainingLimitation": "Will be changed to PASS only after package generation and verification complete."
+      "remainingLimitation": "Archives are local artifacts; no publication or external download URL claimed."
     }
   ]
 }

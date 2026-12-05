@@ -16,7 +16,7 @@ Current source checkpoint verified in an isolated detached checkout: `01d81a0e50
 | FIX-10 Clean reproducibility | PASS | Clean detached checkout at tested source checkpoint | `make run`, `make test`, `make benchmark`, `make charts`; tracked state clean and hashes match | Cold source compile used cached Maven dependencies; empty-cache time is not claimed |
 | FIX-11 Documentation and logs | PASS | Current release docs synchronized; historical reports retain explicit scope labels | PDF, source, evidence and submission cross-check; logs updated | Owner technical mastery is not asserted |
 | FIX-12 Assessment compliance | PASS locally | Original PDF and matrix; local submission requirements audited | Eight sections, 754 words, local run below 180 seconds | Official protocol, deadline/timezone, repository access and submission are external |
-| FIX-13 Local commit and packages | CONDITIONALLY_WITHHELD | Package generation follows this documentation commit | Pending ZIP, payload hash, archive hash, Git bundle checks | Status becomes PASS only after generated archives verify successfully |
+| FIX-13 Local commit and packages | PASS | Complete/review R2 archives, source diff and Git history bundle | ZIP CRC, 887/429 payload hashes, archive SHA-256, bundle verification; review archive is smaller | Local archives only; no publication or external URL claimed |
 
 ## Current decisions
 

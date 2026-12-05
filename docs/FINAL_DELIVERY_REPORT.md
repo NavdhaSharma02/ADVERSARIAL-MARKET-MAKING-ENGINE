@@ -1,6 +1,6 @@
 # Final local delivery report
 
-This report is the current Phase III correction-cycle summary. The archived Phase II and Phase III reports retain their original source revisions and results. The final package verification record is `AMME-Final-Archive-Verification-R2.json` beside the ZIP files; it records the actual local commit and archive SHA-256 values.
+This report is the current Phase III correction-cycle summary. The archived Phase II and Phase III reports retain their original source revisions and results. The final package verification record is `AMME-Final-Archive-Verification-R2.json` beside the ZIP files; it records the actual local commit and archive SHA-256 values. The complete archive includes the verified Git bundle and source diff; the review archive contains the key summaries and is smaller.
 
 ## Release corrections
 

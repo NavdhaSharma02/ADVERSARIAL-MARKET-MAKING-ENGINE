@@ -43,3 +43,7 @@ All 12 SHA-256 values in `results/release-closure/baseline-manifest.json` matche
 - The dashboard's accessibility scan is automated evidence only, not a formal accessibility certification.
 
 The task-level status vocabulary and dispositions are in [`RELEASE_CLOSURE_TRACKER.md`](RELEASE_CLOSURE_TRACKER.md) and [`results/release-closure/task-status.json`](../results/release-closure/task-status.json).
+
+## Archive verification
+
+The complete and compact R2 archives were generated from the final local source checkpoint. ZIP CRC, every payload SHA-256, archive SHA-256, source-diff provenance, and Git history bundle verification passed. The review archive is smaller than the complete archive. Exact commit, byte sizes, payload counts, checksums and required-file assertions are in [`AMME-Final-Archive-Verification-R2.json`](../AMME-Final-Archive-Verification-R2.json), generated outside Git to avoid commit self-reference. The R2 files do not overwrite the earlier archives.

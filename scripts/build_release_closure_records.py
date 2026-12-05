@@ -87,7 +87,7 @@ definitions = [
 ("FIX-10","PASS","Clean-checkout ordinary commands reproducible and non-destructive","release verification logs and hashes","make run/test/benchmark/charts; clean tracked status; 12 hashes unchanged","Cold source build used warm Maven dependency cache; empty-cache cold time not claimed."),
 ("FIX-11","PASS","Current docs/logs synchronized; historical scopes labelled","README, SUBMISSION, docs, task tracker, engineering and AI logs","Submission check; evidence consistency and final docs review","Some checkpoint reports retain historical claims with explicit scope labels."),
 ("FIX-12","PASS","Local assessment compliance audited; external items isolated","Assessment PDF, matrix, final audit","PDF present/hash identified; 8 sections/754 words; one-command under 180s","Official protocol, deadline, repository access and submission remain external."),
-("FIX-13","CONDITIONALLY_WITHHELD","Final commit and R2 archives are generated after source commit","R2 archives plus external verification metadata","ZIP CRC, per-payload checksums, archive SHA, Git bundle verification","Will be changed to PASS only after package generation and verification complete."),
+("FIX-13","PASS","Final local source checkpoint and R2 archives generated and verified","Complete/review ZIPs, internal manifests, external archive record, verified Git history bundle","ZIP CRC, all 887/429 payload checksums, archive SHA-256, smaller review archive, Git bundle verification","Archives are local artifacts; no publication or external download URL claimed."),
 ]
 items=[]
 for task,status,title,files,evidence,limitation in definitions:
