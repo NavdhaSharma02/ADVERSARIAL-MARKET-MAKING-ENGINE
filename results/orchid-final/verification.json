@@ -252,6 +252,28 @@
       "elapsedSeconds": null,
       "status": "NOT_RUN",
       "actualResult": "No authorization or official submit action; external reviewer access not verified."
+    },
+    {
+      "checkId": "public-repository-visibility",
+      "command": "Open configured GitHub repository URL; inspect public visibility",
+      "workingDirectory": "external GitHub web page",
+      "sourceRevision": "7a2c081baf96aeefe51881b8751c76e17595bece",
+      "environment": "Read-only public web verification",
+      "exitCode": 0,
+      "elapsedSeconds": null,
+      "status": "PASS",
+      "actualResult": "GitHub page labels NavdhaSharma02/ADVERSARIAL-MARKET-MAKING-ENGINE Public."
+    },
+    {
+      "checkId": "final-release-published",
+      "command": "git ls-remote origin refs/heads/main; compare with local final revision",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "sourceRevision": "7a2c081baf96aeefe51881b8751c76e17595bece",
+      "environment": "Configured origin",
+      "exitCode": 0,
+      "elapsedSeconds": null,
+      "status": "NOT_RUN",
+      "actualResult": "Remote main resolves to 675d7cd0d4709bb58c4dba897b92881e8341d0dd; local final revision is not published and is 49 commits ahead. No push was performed."
     }
   ],
   "financialDecision": {

@@ -108,7 +108,7 @@
       "implementation": "docs/TOURNAMENT_INTEGRATION.md; coordinator file",
       "verification": "local readiness only",
       "sourceRevision": "d89c58e0db1b0603ec1501199bcd82d3d9ec3633",
-      "remainingLimitation": "Protocol, reviewer access and official submission unavailable."
+      "remainingLimitation": "The configured repository page is publicly visible, but the final local release is not pushed (remote main: 675d7cd0d4709bb58c4dba897b92881e8341d0dd; local is 49 commits ahead). Official submission and tournament protocol remain external."
     },
     {
       "taskId": "ORCHID-13",
