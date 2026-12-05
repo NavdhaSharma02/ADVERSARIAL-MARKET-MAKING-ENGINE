@@ -19,4 +19,6 @@ These local files support the Yubi Problem 3 submission. They do not replace the
 | `../ORCHID-Complete-Delivery.zip` | Source, documentation, experiment evidence and Git history bundle. |
 | `../ORCHID-Archive-Verification.json` | Per-archive manifest, checksum and integrity verification. |
 
+Exact archive hashes are recorded in `../ORCHID-Archive-Verification.json`; regenerate them after any release commit.
+
 The initial reference images are design guidance, not application screenshots. `screenshots/01-trading-overview.png` through `09-promoted-configuration.png` were captured from the running Orchid app. The additional tablet and disconnected screenshots document responsive and error states.

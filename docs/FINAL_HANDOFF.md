@@ -12,9 +12,9 @@ Run the connected app with `docker compose up --build`, then open `http://localh
 - Candidate identity used in current submission material: Navdha Sharma, 23BCT0133, VIT Vellore.
 - Current sample uses the frozen `PHASE3_PROMOTED_ADAPTIVE_V2` configuration. Phase III selected ADAPTIVE_V2 relative to synthetic control; absolute profitability and broad generalization are not established. Phase II remains `RETAIN_CONTROL`.
 - The final held-out seeds were used once by the frozen experiment and were not rerun during presentation work.
-- Java tests: 86 methods, 0 failures/errors/skips; five jqwik properties and 890 generated checks. Frontend: six tests, typecheck and production build passed. Browser QA: 22 workflows, seven views, seven axe scans without violations; final report at `deliverables/browser-qa.json`.
+- Java tests: 86 methods, 0 failures/errors/skips; five jqwik properties and 890 generated checks. Frontend: six tests, typecheck and production build passed. Browser QA: 23 workflows, seven views, seven axe scans without violations; final report at `deliverables/browser-qa.json`.
 - Final local SHA and remote status: `deliverables/FINAL_GIT_INFO.txt`. The commit does not embed its own SHA.
-- Supplementary ZIPs and their payload checks are indexed in `deliverables/README.md` and `ORCHID-Archive-Verification.json`.
+- Supplementary ZIPs and their payload checks are indexed in `deliverables/README.md` and `ORCHID-Archive-Verification.json`: `ORCHID-Source.zip`, `ORCHID-Reviewer-Evidence.zip`, and `ORCHID-Complete-Delivery.zip`.
 
 ## Owner actions
 

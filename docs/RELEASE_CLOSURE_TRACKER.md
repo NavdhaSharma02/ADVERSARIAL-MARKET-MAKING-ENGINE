@@ -15,10 +15,12 @@ This tracker covers the final presentation/release correction on top of accepted
 | Docker and REST/SSE | PASS on isolated ports | Pinned images and Compose stack | Actual build/startup on 18091/13011; browser confirmed connected engine data | Default ports were occupied by existing stacks; DNS fallback not needed for this cached-layer final build |
 | Ordinary command safety | PASS | Existing Makefile writes ordinary output to ignored `runs/` | Sample, tests and benchmark emitted under `runs`; historical hashes rechecked | Clean-checkout final-SHA repetition is reported separately |
 | Assessment structure and submission | PASS locally | Required root files and current candidate data retained | Checker: 703/800 words, exact eight sections and header | Calendar date/timezone and coordinator self-hash convention unconfirmed |
-| Source patch and packages | PARTIAL until generated | New Orchid source diff, Git bundle and distinct reviewer/source/complete ZIPs are planned in packaging script | Actual `git apply --check`, bundle and archive verifier results will be added to machine record | Remote publication and external reviewer access not authorized/verified |
+| Source patch and packages | PASS locally | `ORCHID-Reviewer-Evidence.zip` (49 payloads), `ORCHID-Source.zip` (156), `ORCHID-Complete-Delivery.zip` (702); external verification metadata and manifests | ZIP CRC and every payload hash pass; source patch applies to accepted base; Git bundle verifies; reviewer archive is smaller | Archives are local; no remote publication or external reviewer access is claimed |
 | Tournament compatibility | BLOCKED | Replaceable local adapter only | No official protocol, venue rules or tournament API supplied | Do not claim compatibility |
 | Official submission | BLOCKED | Copy-ready message prepared | No coordinator submission performed | Candidate/coordinator action required |
 
 ## Preserved financial decisions
 
 Phase II remains `RETAIN_CONTROL`. The Phase III held-out result remains a relative `PROMOTE ADAPTIVE_V2` decision from the original frozen protocol. Its absolute exogenous mean is negative; profitability is not established, and TRENDING concentration limits generalization. No new strategy tuning or final-seed access occurred during this closure.
+
+Final local release revision: `0b5c3e32245d46d32881816ed8b78bdff51f6e06`. Application source tested at `d89c58e0db1b0603ec1501199bcd82d3d9ec3633`; the later change records release evidence only. Archive hashes and counts are in `ORCHID-Archive-Verification.json`. Repository status and external actions are in `deliverables/FINAL_GIT_INFO.txt`.
