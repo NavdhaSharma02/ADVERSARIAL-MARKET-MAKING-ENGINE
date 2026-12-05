@@ -28,10 +28,10 @@ public final class SimulationService {
   private String status = "IDLE";
   private OpponentConfig opponents = OpponentConfig.defaults();
   private MarketModelOptions market = MarketModelOptions.defaults(MarketModel.REFRESH_V1);
-  private AdaptiveV2Parameters candidateA = AdaptiveV2Parameters.defaults();
+  private AdaptiveV2Parameters candidateA = PromotedStrategyPreset.adaptiveV2For(config.strategy());
   private AdaptiveSideAwareStrategy.Thresholds candidateB =
       AdaptiveSideAwareStrategy.Thresholds.defaults();
-  private StrategyOptions options = StrategyOptions.defaults(config.defenseEnabled());
+  private StrategyOptions options = PromotedStrategyPreset.optionsFor(config.strategy(), config.defenseEnabled());
   private StrategyParameters parameters = StrategyParameters.defaults();
 
   private Simulator create() {
@@ -41,6 +41,7 @@ public final class SimulationService {
   private long nextPublish, lastHistoryEvent, lastHistoryTime = -1;
 
   public SimulationService() {
+    publish(null);
     owner.scheduleWithFixedDelay(this::advance, 0, 10, TimeUnit.MILLISECONDS);
   }
 
@@ -49,7 +50,14 @@ public final class SimulationService {
   }
 
   public DashboardState start(SimulationConfig requested) {
-    return start(requested, OpponentConfig.defaults(), StrategyParameters.defaults());
+    return start(
+        requested,
+        OpponentConfig.defaults(),
+        StrategyParameters.defaults(),
+        PromotedStrategyPreset.optionsFor(requested.strategy(), requested.defenseEnabled()),
+        MarketModelOptions.defaults(MarketModel.REFRESH_V1),
+        PromotedStrategyPreset.adaptiveV2For(requested.strategy()),
+        PromotedStrategyPreset.ADVERSE_THRESHOLDS);
   }
 
   public DashboardState start(
@@ -126,6 +134,15 @@ public final class SimulationService {
             case "reset" -> {
               simulator = null;
               history.clear();
+              config = SimulationConfig.defaults();
+              opponents = OpponentConfig.defaults();
+              market = MarketModelOptions.defaults(MarketModel.REFRESH_V1);
+              candidateA = PromotedStrategyPreset.adaptiveV2For(config.strategy());
+              candidateB = PromotedStrategyPreset.ADVERSE_THRESHOLDS;
+              options = PromotedStrategyPreset.optionsFor(config.strategy(), config.defenseEnabled());
+              parameters = PromotedStrategyPreset.STRATEGY_PARAMETERS;
+              lastHistoryEvent = 0;
+              lastHistoryTime = -1;
               status = "IDLE";
             }
             case "replay" -> {
@@ -234,27 +251,7 @@ public final class SimulationService {
             List.copyOf(history),
             summary,
             error,
-            Map.of(
-                "opponentWeights",
-                opponents.weights(),
-                "opponentQuantityMultiplier",
-                opponents.quantityMultiplier(),
-                "riskAversion",
-                parameters.riskAversion(),
-                "arrivalDecay",
-                parameters.arrivalDecay(),
-                "baseSize",
-                parameters.baseSize(),
-                "fixedHalfSpread",
-                parameters.fixedHalfSpread(),
-                "marketModel",
-                market,
-                "features",
-                options,
-                "candidateA",
-                candidateA,
-                "candidateB",
-                candidateB),
+            runOptions(),
             simulator == null
                 ? Map.of()
                 : Map.of(
@@ -264,6 +261,31 @@ public final class SimulationService {
                     simulator.markouts(),
                     "phase2",
                     simulator.researchDiagnostics())));
+  }
+
+  private boolean isPromotedPreset() {
+    return "ADAPTIVE_V2".equals(config.strategy())
+        && PromotedStrategyPreset.ADAPTIVE_V2.equals(candidateA)
+        && PromotedStrategyPreset.OPTIONS.equals(options)
+        && PromotedStrategyPreset.STRATEGY_PARAMETERS.equals(parameters)
+        && PromotedStrategyPreset.ADVERSE_THRESHOLDS.equals(candidateB);
+  }
+
+  private Map<String, Object> runOptions() {
+    Map<String, Object> result = new LinkedHashMap<>();
+    result.put("opponentWeights", opponents.weights());
+    result.put("opponentQuantityMultiplier", opponents.quantityMultiplier());
+    result.put("riskAversion", parameters.riskAversion());
+    result.put("arrivalDecay", parameters.arrivalDecay());
+    result.put("baseSize", parameters.baseSize());
+    result.put("fixedHalfSpread", parameters.fixedHalfSpread());
+    result.put("marketModel", market);
+    result.put("features", options);
+    result.put("candidateA", candidateA);
+    result.put("candidateB", candidateB);
+    result.put("strategyPreset", isPromotedPreset() ? PromotedStrategyPreset.ID :
+        "ADAPTIVE_V2".equals(config.strategy()) ? "CUSTOM_ADAPTIVE_V2" : "GENERIC");
+    return Map.copyOf(result);
   }
 
   @PreDestroy

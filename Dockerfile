@@ -5,6 +5,7 @@ COPY pom.xml ./
 COPY src ./src
 COPY results/phase3/validation/selection-decision.json /build/results/phase3/validation/selection-decision.json
 COPY results/phase3/final/decision.json /build/results/phase3/final/decision.json
+COPY results/phase3/final/frozen-manifest.json /build/results/phase3/final/frozen-manifest.json
 RUN mvn -q verify
 FROM eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
 RUN addgroup -S amme && adduser -S -G amme amme

@@ -1,5 +1,7 @@
 # Phase III verification
 
+> The records below describe the frozen validation/final experiment source revisions. The current release-correction verification is separate: see `RELEASE_CLOSURE_VERIFICATION.md` and `results/release-closure/verification.json`. Final seeds remain consumed and were not rerun.
+
 This record distinguishes executed Phase III experiment runs from release checks. All experiment inputs are synthetic and all financial values use integer cents internally. The Phase II decision remains historical `RETAIN_CONTROL`; the separate prospective Phase III protocol selected `ADAPTIVE_V2` relative to its synthetic control. No real-world profitability or Yubi tournament compatibility is established.
 
 ## Source and environment
@@ -35,6 +37,10 @@ The automated browser suite initially had an exact-label locator that failed bec
 Validation selected `ADAPTIVE_V2` for the held-out test under the prospective Phase III gates. The one-shot final outcome is `PROMOTE` **relative to ADAPTIVE_CONTROL**. Mean exogenous net P&L was −4,870.72 cents/run for V2 (95% seed-block CI −5,934.96 to −3,813.74) and −14,017.92 cents/run for control. The paired improvement was +9,147.19 cents/run (95% CI +9,034.00 to +9,263.06). Both absolute means are negative; the experiment therefore does not establish an absolutely profitable market maker.
 
 V2 public net execution contribution was 2.5158 cents/filled unit versus 2.1244 for control; exogenous execution contribution was −1.8453 versus −1.8195 (difference within the predeclared 0.1-cent tolerance). It traded 201,775 versus 411,445 units (49.0%); mean absolute active inventory was 5.62 versus 13.90 and p95 drawdown was 0.0688 versus 0.1013. More than 70% of positive paired advantage came from TRENDING, so broad generalization is restricted. Full aggregates, paired differences and exact gates are in `results/phase3/{validation,final}/`.
+
+## Current app/release correction
+
+For corrected app-default parity, the 86-test suite, 16-case promoted audit matrix, clean-checkout preservation, browser run, updated screenshots and final package checksums, use `RELEASE_CLOSURE_VERIFICATION.md` and `results/release-closure/verification.json`. The final protocol is one-shot and was not rerun during the correction cycle.
 
 ## Release gaps
 

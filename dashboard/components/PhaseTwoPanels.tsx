@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { executionCentsPerFilledUnit, selectedKeyByCase } from "../lib/types";
 
 type Attribution = {
   referencePolicy: string;
@@ -43,9 +44,9 @@ type Group = {
   meanExogenousPnl2: number;
   meanPublicPnl2: number;
   meanNetExecution2: number;
-  meanPublicNetExecution2?: number;
-  filledVolume?: number;
-  runs: number;
+  meanPublicNetExecution2?: number | null;
+  filledVolume?: number | null;
+  runs?: number | null;
 };
 type Pair = {
   mean2: number;
@@ -243,12 +244,12 @@ export function ExperimentPanel() {
         </label>
         <div className="table-wrap" tabIndex={0} role="region" aria-label="Saved strategy comparisons">
           <table>
-            <thead><tr><th>Policy</th><th>Runs</th><th>Public P&amp;L</th><th>Exogenous P&amp;L</th><th>Public net execution / unit</th><th>Exogenous net execution / unit</th><th>Filled quantity</th><th>Paired 95% CI</th></tr></thead>
+            <thead><tr><th>Policy</th><th>Runs</th><th>Public P&amp;L</th><th>Exogenous P&amp;L</th><th>Public net execution (cents / filled unit)</th><th>Exogenous net execution (cents / filled unit)</th><th>Total filled quantity</th><th>Paired 95% CI</th></tr></thead>
             <tbody>{Object.entries(stage.policies).map(([name, row]) => <tr key={name}>
               <td>{name}</td><td>{row.runs}</td><td>{currency(row.meanPublicPnl2)}</td>
               <td>{currency(row.meanExogenousPnl2)}</td>
-              <td>{row.filledVolume && row.runs ? ((row.meanPublicNetExecution2 ?? 0) * row.runs / row.filledVolume).toFixed(4) : "Unavailable"}</td>
-              <td>{row.filledVolume && row.runs ? (row.meanNetExecution2 * row.runs / row.filledVolume).toFixed(4) : "Unavailable"}</td>
+              <td>{executionCentsPerFilledUnit(row.meanPublicNetExecution2, row.runs, row.filledVolume)}</td>
+              <td>{executionCentsPerFilledUnit(row.meanNetExecution2, row.runs, row.filledVolume)}</td>
               <td>{row.filledVolume ?? "Unavailable"}</td>
               <td>{stage.paired?.[name]?.interval95.map(currency).join(" to ") ?? "Unavailable"}</td>
             </tr>)}</tbody>
@@ -341,6 +342,9 @@ const dollars = (cents?: number | null) => cents === undefined || cents === null
 const centsPerUnit = (cents?: number | null) => cents === undefined || cents === null ? "Unavailable" : `${cents.toFixed(4)}¢ / unit`;
 const researchNumber = (value?: number | null, digits = 0) => value === undefined || value === null ? "Unavailable" : value.toLocaleString("en-US", { maximumFractionDigits: digits });
 const researchPercent = (value?: number | null) => value === undefined || value === null ? "Unavailable" : `${(value * 100).toFixed(2)}%`;
+const quantityRatio = (value?: number | null, control?: number | null) =>
+  value == null || control == null || !Number.isFinite(value) || !Number.isFinite(control) || control <= 0
+    ? "Unavailable" : `${(value / control * 100).toFixed(1)}%`;
 
 export function PhaseThreePanel() {
   const [data, setData] = useState<PhaseThreeReport | null>(null);
@@ -363,8 +367,9 @@ export function PhaseThreePanel() {
   const validation = data.validation;
   const candidate = validation.selectedCandidate ?? "No candidate qualified";
   const control = validation.strategyStatistics.control;
-  const selected = validation.selectedCandidate ? validation.strategyStatistics[validation.selectedCandidate] : undefined;
-  const pair = validation.selectedCandidate ? validation.pairedStatistics[validation.selectedCandidate] : undefined;
+  const selectedKey = selectedKeyByCase(Object.keys(validation.strategyStatistics), validation.selectedCandidate);
+  const selected = selectedKey ? validation.strategyStatistics[selectedKey] : undefined;
+  const pair = selectedKey ? validation.pairedStatistics[selectedKey] : undefined;
   return <section className="panel phase-two">
     <h2>Phase III validation and held-out decision</h2>
     <p>Saved synthetic research evidence · separate from the current live simulation · 50 paired validation seeds and balanced model/regime cells.</p>
@@ -377,27 +382,28 @@ export function PhaseThreePanel() {
         <div><dt>Mean exogenous-reference net P&amp;L</dt><dd>{dollars(selected.meanExogenousNetPnlCents)}</dd></div>
         <div><dt>Public net execution / filled unit</dt><dd>{centsPerUnit(selected.publicNetExecutionCentsPerFilledUnit)}</dd></div>
         <div><dt>Exogenous net execution / filled unit</dt><dd>{centsPerUnit(selected.exogenousNetExecutionCentsPerFilledUnit)}</dd></div>
-        <div><dt>Normal filled quantity vs control</dt><dd>{control?.normalScenarioFilledQuantity ? `${((selected.normalScenarioFilledQuantity ?? 0) / control.normalScenarioFilledQuantity * 100).toFixed(1)}%` : "Unavailable"}</dd></div>
+        <div><dt>Normal-scenario filled quantity vs control</dt><dd>{quantityRatio(selected.normalScenarioFilledQuantity, control?.normalScenarioFilledQuantity)}</dd></div>
         <div><dt>Mean absolute active inventory</dt><dd>{researchNumber(selected.meanAbsoluteActiveInventory, 2)} units</dd></div>
         <div><dt>95th percentile drawdown</dt><dd>{researchPercent(selected.p95MaxDrawdown)}</dd></div>
       </dl>
       <p className="notice">Validation candidates improved portfolio P&amp;L relative to control, but the selected candidate's advantage is concentrated in TRENDING. This limits generalization; it does not establish absolute profitability.</p>
       <h3>Validation strategy comparison</h3>
       <div className="table-wrap" tabIndex={0} role="region" aria-label="Phase III validation strategy comparison">
-        <table><thead><tr><th>Strategy</th><th>Public net P&amp;L</th><th>Exogenous net P&amp;L</th><th>Public execution / unit</th><th>Exogenous execution / unit</th><th>Filled quantity</th><th>Normal quantity vs control</th></tr></thead>
-          <tbody>{Object.entries(validation.strategyStatistics).map(([name, row]) => <tr key={name}>
-            <td>{name}{name.toUpperCase() === validation.selectedCandidate ? " · selected" : ""}</td>
+        <table><thead><tr><th>Strategy</th><th>Public net P&amp;L</th><th>Exogenous net P&amp;L</th><th>Public execution / unit</th><th>Exogenous execution / unit</th><th>Total filled quantity</th><th>Total vs control</th><th>Normal-scenario filled quantity</th><th>Normal quantity vs control</th></tr></thead>
+          <tbody>{Object.entries(validation.strategyStatistics).map(([name, row]) => <tr key={name} aria-selected={name.toUpperCase() === validation.selectedCandidate?.toUpperCase()} className={name.toUpperCase() === validation.selectedCandidate?.toUpperCase() ? "selected-candidate" : undefined}>
+            <td>{name}{name.toUpperCase() === validation.selectedCandidate?.toUpperCase() ? " · selected" : ""}</td>
             <td>{dollars(row.meanPublicNetPnlCents)}</td><td>{dollars(row.meanExogenousNetPnlCents)}</td>
             <td>{centsPerUnit(row.publicNetExecutionCentsPerFilledUnit)}</td>
             <td>{centsPerUnit(row.exogenousNetExecutionCentsPerFilledUnit)}</td>
-            <td>{researchNumber(row.actualFilledQuantity)}</td>
-            <td>{control?.normalScenarioFilledQuantity ? `${((row.normalScenarioFilledQuantity ?? 0) / control.normalScenarioFilledQuantity * 100).toFixed(1)}%` : "Unavailable"}</td>
+            <td>{researchNumber(row.actualFilledQuantity)}</td><td>{quantityRatio(row.actualFilledQuantity, control?.actualFilledQuantity)}</td>
+            <td>{researchNumber(row.normalScenarioFilledQuantity)}</td>
+            <td>{quantityRatio(row.normalScenarioFilledQuantity, control?.normalScenarioFilledQuantity)}</td>
           </tr>)}</tbody></table>
       </div>
       <h3>Frozen eligibility gates</h3>
       <div className="table-wrap" tabIndex={0} role="region" aria-label="Phase III validation eligibility gates">
         <table><thead><tr><th>Gate</th><th>Result</th></tr></thead><tbody>
-          {Object.entries(validation.eligibilityGates[validation.selectedCandidate ?? ""] ?? {}).map(([name, passed]) =>
+          {Object.entries(validation.eligibilityGates[selectedKey ?? ""] ?? {}).map(([name, passed]) =>
             <tr key={name}><td>{name.replaceAll(/([A-Z])/g, " $1")}</td><td>{passed ? "PASS" : "FAIL"}</td></tr>)}
         </tbody></table>
       </div>
@@ -412,11 +418,11 @@ export function PhaseThreePanel() {
       </dl>
       <p>Selected candidate absolute exogenous mean: {dollars(data.final.strategyStatistics[data.final.selectedStrategy.toLowerCase()]?.meanAbsoluteExogenousNetPnlCents)}; seed-block 95% interval: {data.final.strategyStatistics[data.final.selectedStrategy.toLowerCase()]?.absoluteExogenousNetPnl95PercentCI_Cents?.map(dollars).join(" to ") ?? "Unavailable"}.</p>
       <div className="table-wrap" tabIndex={0} role="region" aria-label="Phase III final strategy statistics">
-        <table><thead><tr><th>Strategy</th><th>Mean exogenous P&amp;L</th><th>Exogenous execution / unit</th><th>Filled quantity</th><th>Drawdown</th><th>Active inventory</th></tr></thead>
-          <tbody>{Object.entries(data.final.strategyStatistics).map(([name, row]) => <tr key={name}>
-            <td>{name}</td><td>{dollars(row.meanAbsoluteExogenousNetPnlCents)}</td>
+        <table><thead><tr><th>Strategy</th><th>Mean exogenous P&amp;L</th><th>Exogenous execution / unit</th><th>Total filled quantity</th><th>Normal-scenario filled quantity</th><th>Drawdown</th><th>Active inventory</th></tr></thead>
+          <tbody>{Object.entries(data.final.strategyStatistics).map(([name, row]) => <tr key={name} aria-selected={name.toUpperCase() === data.final?.selectedStrategy.toUpperCase()} className={name.toUpperCase() === data.final?.selectedStrategy.toUpperCase() ? "selected-candidate" : undefined}>
+            <td>{name}{name.toUpperCase() === data.final?.selectedStrategy.toUpperCase() ? " · selected" : ""}</td><td>{dollars(row.meanAbsoluteExogenousNetPnlCents)}</td>
             <td>{centsPerUnit(row.exogenousNetExecutionContributionCentsPerFilledUnit)}</td>
-            <td>{researchNumber(row.actualFilledQuantity)}</td><td>{researchPercent(row.p95MaxDrawdown)}</td>
+            <td>{researchNumber(row.actualFilledQuantity)}</td><td>{researchNumber(row.normalScenarioFilledQuantity)}</td><td>{researchPercent(row.p95MaxDrawdown)}</td>
             <td>{researchNumber(row.meanAbsoluteActiveInventory, 2)}</td>
           </tr>)}</tbody></table>
       </div>

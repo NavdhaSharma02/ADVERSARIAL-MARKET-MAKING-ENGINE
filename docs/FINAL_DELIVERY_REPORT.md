@@ -1,25 +1,26 @@
-# Final delivery report
+# Final local delivery report
 
-AMME Phase III closure is locally release-ready after the final commit, clean-checkout evidence-preservation check and archive verification are recorded below. External publication and official submission are not performed.
+This report is the current Phase III correction-cycle summary. The archived Phase II and Phase III reports retain their original source revisions and results. The final package verification record is `AMME-Final-Archive-Verification-R2.json` beside the ZIP files.
 
-## Decision
+## Release corrections
 
-- Historical Phase II: `RETAIN_CONTROL` under the original gate; unchanged.
-- Prospective Phase III: `PROMOTE` ADAPTIVE_V2 relative to ADAPTIVE_CONTROL after one held-out experiment.
-- Absolute profitability: **not established**. V2 mean exogenous P&L is −4,870.72 cents/run (95% seed-block CI −5,934.96 to −3,813.74). Control is −14,017.92 cents/run. Paired improvement is +9,147.19 cents (95% CI +9,034.00 to +9,263.06).
-- Generalization: limited; TRENDING accounts for more than 70% of positive paired advantage.
+- The default `ADAPTIVE_V2` path now uses `PHASE3_PROMOTED_ADAPTIVE_V2`; generic and explicit configurations remain available.
+- The default sample reproduces the frozen promoted output: −2,856 cents net P&L and 505 filled units. Explicit generic parameters reproduce −3,076 cents and 1,234 units for the same seed/configuration. The new regression also compares complete replay results.
+- Historical Phase II execution reporting converts doubled-cent values exactly once and shows unavailable metrics instead of zero for missing or undefined inputs.
+- Total quantity and normal-scenario quantity have separate labels and ratios. Historical Phase II remains `RETAIN_CONTROL`; Phase III relative promotion remains `PROMOTE ADAPTIVE_V2`.
+- `make run`, `make benchmark`, `make charts`, and tests write generated output under ignored `runs/` or build directories. The obsolete `make verify-release` target and its stale writer were retired.
+- Raw Phase III validation and final JSONL are preserved as lossless gzip copies with byte counts and raw/compressed checksums.
 
-## Verification summary
+## Financial result
 
-79 Java/JUnit methods, 5 jqwik properties/890 generated checks, 3 frontend tests, TypeScript, production build, REST/SSE, Compose health and full browser workflow passed on recorded source revisions. Exact commands, environment, exit status, timing, failures and limits are in `PHASE3_VERIFICATION.md` and `results/phase3/verification.json`.
+The one-shot Phase III held-out decision remains unchanged. ADAPTIVE_V2 mean exogenous net P&L was −4,870.72 cents/run (95% seed-block interval −5,934.96 to −3,813.74), compared with −14,017.92 cents for control. The paired improvement was +9,147.19 cents (95% interval +9,034.00 to +9,263.06). Absolute profitability was not established; TRENDING concentration restricts generalization. The consumed final seeds were not rerun during this correction.
 
-## Release metadata
+## Current verification
 
-- Starting revision: `c51cb9e0e3d35ea368f568b53a88559a9b7c79ae`.
-- Validation source: `6489405fff9d7b45eea5b6b5ebfb88716390a1f9`.
-- Final evaluation source: `9539696f8dd461fad97a09260ab99dcfa3e715d9`.
-- Tested source revision: `e59399aa37575958c95583995d0f7d594e7353ec` (clean checkout, final docs and evidence revision).
-- Final local release SHA: obtain with `git rev-parse HEAD`; the external release metadata records the exact value because a commit cannot contain its own SHA.
-- Complete archive and Review archive checksums: see `AMME-Final-Archive-Verification.json` after packaging.
+The current full Java suite reports 86 tests, zero failures/errors/skips, with five jqwik properties and 890 generated checks. The dashboard suite reports six unit tests. TypeScript, the production build, Docker engine verification, REST/SSE and the seven-view container browser workflow passed. The browser suite reported no console errors and no automated axe violations; visual regression has no prior baseline and manual screen-reader review was not performed. Exact commands, source revisions and timing records are in `docs/RELEASE_CLOSURE_VERIFICATION.md` and `results/release-closure/verification.json`.
 
-No claim is made that the local release has been pushed, that external reviewer access works, that the project owner has personally reproduced every technical result, or that Yubi tournament compatibility is verified.
+The Phase III correction sample ran in 4.09 seconds with dependencies already compiled. Prior clean/empty-cache measurements are labeled by their original source revision; a release clean-checkout measurement is recorded separately when available.
+
+## Boundaries
+
+The project is a deterministic local synthetic simulation. The official Yubi adapter protocol, coordinator-confirmed deadline/timezone, external repository permissions and official submission remain external. No remote push or submission was performed. See `docs/FINAL_HANDOFF.md` for owner actions.

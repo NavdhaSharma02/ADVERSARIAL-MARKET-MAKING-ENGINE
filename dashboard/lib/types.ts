@@ -161,7 +161,50 @@ export const defaultConfig: Config = {
   arrivalDecay: 0.5,
   baseSize: 5,
   fixedHalfSpread: 3,
+  adaptiveV2: {
+    betaW: 1, betaU: 0, inventoryCoefficient: 0.24, volatilityCoefficient: 1.5,
+    latencyCoefficient: 0.2, defenseCoefficient: 12, minHalfSpread: 4,
+    maxHalfSpread: 100, baseQuantity: 3,
+  },
+  weightedTouch: true,
+  trendAdjustment: false,
+  inventorySkew: true,
+  volatilitySpread: true,
+  directionalDefense: true,
+  symmetricDefense: false,
+  toxicitySizing: true,
+  empiricalAdverseSelection: false,
+  preserveQueue: true,
+  maximumRetainedQuoteAge: 10,
 };
+
+export function isPromotedPreset(c: Config): boolean {
+  const expected = defaultConfig.adaptiveV2!;
+  const actual = c.adaptiveV2 ?? expected;
+  return c.strategy === "ADAPTIVE_V2" &&
+    (c.riskAversion ?? 0.05) === 0.05 && (c.arrivalDecay ?? 0.5) === 0.5 &&
+    (c.baseSize ?? 5) === 5 && (c.fixedHalfSpread ?? 3) === 3 &&
+    Object.entries(expected).every(([key, value]) => actual[key] === value) &&
+    c.weightedTouch === true && c.trendAdjustment === false && c.inventorySkew === true &&
+    c.volatilitySpread === true && c.directionalDefense === true && c.symmetricDefense === false &&
+    c.toxicitySizing === true && c.empiricalAdverseSelection === false && c.preserveQueue === true &&
+    (c.maximumRetainedQuoteAge ?? 10) === 10;
+}
+
+export const selectedKeyByCase = (keys: string[], selected?: string | null) =>
+  selected == null ? undefined : keys.find((key) => key.toUpperCase() === selected.toUpperCase());
+
+export function executionCentsPerFilledUnit(
+  meanExecution2?: number | null,
+  runs?: number | null,
+  filledQuantity?: number | null,
+): string {
+  if (meanExecution2 == null || !Number.isFinite(meanExecution2) ||
+      runs == null || !Number.isInteger(runs) || runs <= 0 ||
+      filledQuantity == null || !Number.isFinite(filledQuantity) || filledQuantity <= 0)
+    return "Unavailable";
+  return (meanExecution2 * runs / (2 * filledQuantity)).toFixed(4);
+}
 export const money = (value: unknown) =>
   typeof value === "number" && Number.isFinite(value)
     ? (value / 100).toLocaleString("en-US", {

@@ -1,1 +1,1 @@
-{"seed":42,"steps":2000,"strategy":"ADAPTIVE","regime":"MIXED","latencySteps":2,"feeBps":1,"volatility":2.0,"liquidity":30,"defenseEnabled":true}
+{"seed":42,"steps":2000,"strategy":"ADAPTIVE_V2","regime":"MIXED","latencySteps":2,"feeBps":1,"volatility":2.0,"liquidity":30,"defenseEnabled":true}

@@ -72,6 +72,31 @@ class SimulationApiTest {
   }
 
   @Test
+  void defaultIdleApiStatePublishesPromotedPreset() {
+    var state = http.getForObject("/api/state", Map.class);
+    var options = (Map<?, ?>) state.get("runOptions");
+    assertEquals("PHASE3_PROMOTED_ADAPTIVE_V2", options.get("strategyPreset"));
+    assertEquals(1.0, ((Number) ((Map<?, ?>) options.get("candidateA")).get("betaW")).doubleValue());
+  }
+
+  @Test
+  void defaultAdaptiveV2ApiRunReportsFrozenPromotedConfiguration() {
+    var request = new HashMap<String, Object>(config(100));
+    request.put("strategy", "ADAPTIVE_V2");
+    var response = http.postForEntity("/api/run", request, Map.class);
+    assertEquals(200, response.getStatusCode().value());
+    var options = (Map<?, ?>) response.getBody().get("runOptions");
+    assertEquals("PHASE3_PROMOTED_ADAPTIVE_V2", options.get("strategyPreset"));
+    var candidate = (Map<?, ?>) options.get("candidateA");
+    assertEquals(1.0, ((Number) candidate.get("betaW")).doubleValue());
+    assertEquals(0.24, ((Number) candidate.get("inventoryCoefficient")).doubleValue());
+    assertEquals(3, ((Number) candidate.get("baseQuantity")).intValue());
+    var features = (Map<?, ?>) options.get("features");
+    assertEquals(true, features.get("preserveQueue"));
+    assertEquals(10, features.get("maximumRetainedQuoteAge"));
+  }
+
+  @Test
   void liveControlsAndRealFinancialData() throws Exception {
     assertEquals("ok", http.getForObject("/api/health", Map.class).get("status"));
     assertEquals(

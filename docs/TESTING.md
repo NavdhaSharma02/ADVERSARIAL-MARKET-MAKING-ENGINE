@@ -26,7 +26,7 @@ The original OnlineStatistics returned0 for a zero-variance Sharpe-like ratio. A
 
 No real accounts, external prices or private tournament data are used. Supported local passive-order settlement is the risk assumption; a remote adapter requires additional delayed/recovery tests. Final audit records remaining gaps rather than interpreting passing tests as formal proof.
 
-The optional `make verify-release` reproduces the sequential container/financial/JMH/JFR/browser/system suite after Node dependencies and Playwright Chromium are installed. It bootstraps the generated Java classpath after clean builds. It takes longer than the assessment sample; the three-minute mandate applies to `make run`.
+`make verify-release` is retired. Its former script embedded stale test counts and could overwrite historical evidence. Use the exact commands and scoped evidence in `docs/RELEASE_CLOSURE_VERIFICATION.md`; run each procedure explicitly. Browser QA requires installed dashboard dependencies and Playwright Chromium. The three-minute assessment limit applies to the deterministic core sample `make run`, not the optional verification suite.
 
 ## Phase II foundation
 

@@ -1,0 +1,35 @@
+{
+  "protocol": "AMME_PROMOTED_RELEASE_AUDIT_SCENARIOS_V1",
+  "sourceBase": "68fe3c55d95f361abedfcca820cda12eb0d8ac44",
+  "strategyPreset": "PHASE3_PROMOTED_ADAPTIVE_V2",
+  "runShape": {
+    "marketModels": ["REFRESH_V1", "PERSISTENT_V2"],
+    "stepsPerRun": 200,
+    "independentSeeds": "70100 through 70115",
+    "replaysPerConfiguration": 2,
+    "totalSimulationRuns": 32
+  },
+  "scenariosPerModel": [
+    {"regime": "STABLE", "trendDirection": null, "latencySteps": 2, "feeBps": 1},
+    {"regime": "HIGH_VOLATILITY", "trendDirection": null, "latencySteps": 2, "feeBps": 1, "volatility": 8},
+    {"regime": "LOW_LIQUIDITY", "trendDirection": null, "latencySteps": 2, "feeBps": 1, "liquidity": 5},
+    {"regime": "TOXIC", "trendDirection": null, "latencySteps": 2, "feeBps": 1},
+    {"regime": "TRENDING", "trendDirection": 1, "latencySteps": 2, "feeBps": 1},
+    {"regime": "TRENDING", "trendDirection": -1, "latencySteps": 2, "feeBps": 1},
+    {"regime": "STABLE", "trendDirection": null, "latencySteps": 20, "feeBps": 1},
+    {"regime": "STABLE", "trendDirection": null, "latencySteps": 2, "feeBps": 25}
+  ],
+  "assertions": {
+    "completeResultEqualityOnReplay": "PASS for all 16 configurations",
+    "invariantsVerified": "PASS for all 16 configurations",
+    "exogenousPathFingerprintPresent": "PASS for all 16 configurations",
+    "emergencyStopClearsReservationsAndOpenOrders": "PASS"
+  },
+  "test": "src/test/java/com/marketmaker/strategy/PromotedReleaseAuditTest.java",
+  "note": "Correctness regression matrix only; not a strategy-selection experiment and not used to tune parameters.",
+  "limitations": [
+    "Short 200-step cases are boundary/correctness checks, not financial estimates.",
+    "Emergency stop is also exercised during the container browser workflow; this unit fixture tests immediate stop and reconciliation.",
+    "The separate independent audit-test archive was not supplied and was not run."
+  ]
+}

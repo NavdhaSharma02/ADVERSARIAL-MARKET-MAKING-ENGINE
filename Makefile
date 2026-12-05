@@ -1,6 +1,6 @@
 .SHELLFLAGS := -eu -o pipefail -c
 SHELL := /bin/bash
-.PHONY: run test benchmark jmh profile server dashboard demo clean
+.PHONY: run test benchmark charts jmh profile server dashboard demo clean
 run:
 	source scripts/env.sh; ./mvnw -q -Dmaven.test.skip=true compile exec:java -Dexec.mainClass=com.marketmaker.application.EvaluationCli -Dexec.args="sample runs/sample.json"
 test:
@@ -25,7 +25,5 @@ dashboard:
 	cd dashboard && npm ci && npm run dev -- --hostname 127.0.0.1
 demo:
 	docker compose up --build
-verify-release:
-	source scripts/env.sh; python3 scripts/final_verify.py
 clean:
 	source scripts/env.sh; ./mvnw -q clean

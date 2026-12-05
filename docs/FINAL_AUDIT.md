@@ -1,5 +1,7 @@
 # Final independent and integration audit
 
+> This document preserves audits made at earlier R3/Phase II checkpoints. Current correction findings, their dispositions and latest test evidence are in `RELEASE_CLOSURE_TRACKER.md` and `RELEASE_CLOSURE_VERIFICATION.md`; older test totals and “final seeds unused” statements are historical, not current.
+
 > Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
 
 Date:2026-12-04. Scope: local Java simulator/agent, funded ledger/risk, REST/SSE, Next terminal, builds/tests/measurements/docs and all applicable four-page assessment mandates. The PDF was re-read after implementation. A separate read-only AI reviewer inspected the original integrated core; the parent reproduced/corrected findings and then ran a sequential delivery verification. No formal proof, production certification or candidate personal review is implied.
@@ -102,3 +104,7 @@ The earlier Part A checkpoint above is historical, not the current task status. 
 The full actual browser suite passed on the current Compose stack, including strategy selection, API data, all seven views, responsive widths and error states. Three frontend tests, TypeScript, production build, 79 Java tests and 890 property checks passed. Docker builder inclusion of actual validation/final decision JSON was corrected and then image build/health passed. The initial browser locator mismatch was corrected and the full rerun passed. Current verification JSON is the authoritative release check record.
 
 Remaining limitations: post-commit clean checkout/hash preservation and packaging must be verified; official tournament specification, deadline/timezone, reviewer access and external submission remain unverified; no manual accessibility/visual-diff baseline; no absolute profitability; no formal proof or owner mastery claim.
+
+## Final correction-cycle disposition — 2026-12-05
+
+This section supersedes the preceding “post-commit clean checkout/hash preservation and packaging must be verified” statement once the final verification record is complete. `PromotedStrategyPreset` now matches the frozen manifest field-for-field; default and explicit promoted sample outputs are equal, while generic defaults remain unchanged. Corrected dashboard units, labels, candidate highlighting and non-destructive result paths have targeted regressions. The latest suite is 86 Java/JUnit tests with five jqwik properties/890 generated checks; frontend 6/6, typecheck/build, healthy Compose startup and 19 browser checks all pass. The independent audit test ZIP was not supplied and remains not run. Final source SHA, isolated clean-checkout acceptance and R2 package checksums are the authority in the latest release metadata, not checkpoint values above.

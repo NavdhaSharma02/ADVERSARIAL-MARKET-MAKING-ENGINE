@@ -2,6 +2,8 @@
 
 > Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
 
+> This delivery report is an earlier checkpoint record. Current correction results and release readiness are summarized in `FINAL_DELIVERY_REPORT.md`; the earlier financial and performance tables are not current-release measurements.
+
 The verified local implementation is committed in AMME. This report is a companion to README, ASSESSMENT_REQUIREMENTS and FINAL_AUDIT; the final documentation commit SHA is supplied separately in the delivery message. The reviewed implementation checkpoint is15bf9fc590eeaf44b69b153f0ebffb3ae4c2ed67. No remote push or official submission is performed.
 
 ## Project and implementation
@@ -49,7 +51,7 @@ Independent review reproduced sell settlement/depth overflow, repeated volatilit
 
 The Compose stack is running at http://localhost:3000, API localhost:8080. Screenshots in docs/screenshots are actual container-backed observations. Views: overview, live market, laboratory, adversarial intelligence, risk, analytics and audit/replay. Analytics distinguishes saved host benchmark data from live trading metrics.
 
-`make run`, `make test`, `make benchmark`, `make jmh`, `make profile`, `make charts`, `make server`, `make dashboard`, `make demo`, `make clean`; full-stack `docker compose up --build`, shutdown `docker compose down`. Exact system/browser prerequisites and commands are in TESTING/DEPLOYMENT. Optional make verify-release reproduces the long sequential suite after Node/Playwright setup; it is not the three-minute sample command.
+`make run`, `make test`, `make benchmark`, `make jmh`, `make profile`, `make charts`, `make server`, `make dashboard`, `make demo`, `make clean`; full-stack `docker compose up --build`, shutdown `docker compose down`. Exact system/browser prerequisites and commands are in TESTING/DEPLOYMENT. The formerly documented `make verify-release` command is retired because its verifier used stale counts and could overwrite frozen evidence. Current release checks are listed in `docs/RELEASE_CLOSURE_VERIFICATION.md` and run as explicit commands.
 
 ## Compliance and external checklist
 

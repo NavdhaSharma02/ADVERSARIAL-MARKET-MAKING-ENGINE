@@ -22,6 +22,7 @@ import {
   regimes,
   strategies,
   title,
+  isPromotedPreset,
   type Comparison,
   type Config,
   type Snapshot,
@@ -950,12 +951,17 @@ export default function Terminal() {
                             setConfig({ ...config, strategy: e.target.value })
                           }
                         >
-                          {[...strategies, "ADAPTIVE_CONTROL", "ADAPTIVE_FIXED", "ADAPTIVE_V2", "ADAPTIVE_SIDE_AWARE"].map((v) => (
+                          {[...strategies, "ADAPTIVE_CONTROL", "ADAPTIVE_V2", "ADAPTIVE_FIXED", "ADAPTIVE_SIDE_AWARE"].map((v) => (
                             <option key={v} value={v}>
-                              {title(v)}{["ADAPTIVE_FIXED", "ADAPTIVE_V2", "ADAPTIVE_SIDE_AWARE"].includes(v) ? " (experimental)" : ""}
+                              {v === "ADAPTIVE_V2" ? "ADAPTIVE V2 · Phase III promoted" :
+                                v === "ADAPTIVE_CONTROL" ? "Adaptive control · historical comparator" :
+                                v === "ADAPTIVE_FIXED" || v === "ADAPTIVE_SIDE_AWARE" ? `${title(v)} · experimental, not selected` : title(v)}
                             </option>
                           ))}
                         </select>
+                        {config.strategy === "ADAPTIVE_V2" && <small role="status">
+                          {isPromotedPreset(config) ? "PHASE3_PROMOTED_ADAPTIVE_V2 · frozen preset" : "Custom ADAPTIVE_V2 configuration · not the frozen preset"}
+                        </small>}
                       </label>
                       <label>Liquidity model
                         <select value={config.marketModel ?? "REFRESH_V1"} onChange={(e) =>
@@ -989,17 +995,17 @@ export default function Terminal() {
                               [key]: event.target.value === "" ? undefined : Number(event.target.value)})} />
                         </label>)}
                       {config.strategy === "ADAPTIVE_V2" && ([
-                        ["betaW", "Weighted-touch coefficient", 0.5], ["betaU", "Trend coefficient", 0],
-                        ["inventoryCoefficient", "Inventory coefficient", 0.12], ["volatilityCoefficient", "Volatility coefficient", 1],
-                        ["latencyCoefficient", "Latency coefficient", 0.2], ["defenseCoefficient", "Defense coefficient", 8],
-                        ["minHalfSpread", "Minimum half-spread", 2], ["maxHalfSpread", "Maximum half-spread", 100],
-                        ["baseQuantity", "Candidate base quantity", 5],
+                        ["betaW", "Weighted-touch coefficient", 1], ["betaU", "Trend coefficient", 0],
+                        ["inventoryCoefficient", "Inventory coefficient", 0.24], ["volatilityCoefficient", "Volatility coefficient", 1.5],
+                        ["latencyCoefficient", "Latency coefficient", 0.2], ["defenseCoefficient", "Defense coefficient", 12],
+                        ["minHalfSpread", "Minimum half-spread", 4], ["maxHalfSpread", "Maximum half-spread", 100],
+                        ["baseQuantity", "Candidate base quantity", 3],
                       ] as const).map(([key, label, defaultValue]) => <label key={key}>{label}
                         <input type="number" min={0} step="any" value={config.adaptiveV2?.[key] ?? defaultValue}
                           onChange={(e) => setConfig({...config, adaptiveV2: {
-                            betaW: 0.5, betaU: 0, inventoryCoefficient: 0.12, volatilityCoefficient: 1,
-                            latencyCoefficient: 0.2, defenseCoefficient: 8, minHalfSpread: 2,
-                            maxHalfSpread: 100, baseQuantity: 5, ...config.adaptiveV2, [key]: Number(e.target.value)
+                            betaW: 1, betaU: 0, inventoryCoefficient: 0.24, volatilityCoefficient: 1.5,
+                            latencyCoefficient: 0.2, defenseCoefficient: 12, minHalfSpread: 4,
+                            maxHalfSpread: 100, baseQuantity: 3, ...config.adaptiveV2, [key]: Number(e.target.value)
                           }})} />
                       </label>)}
                       {config.strategy === "ADAPTIVE_SIDE_AWARE" && ([
@@ -1011,7 +1017,7 @@ export default function Terminal() {
                           }})} />
                       </label>)}
                       <label>Maximum retained quote age
-                        <input type="number" min={1} value={config.maximumRetainedQuoteAge ?? 15}
+                        <input type="number" min={1} value={config.maximumRetainedQuoteAge ?? (config.strategy === "ADAPTIVE_V2" ? 10 : 15)}
                           onChange={(e) => setConfig({...config, maximumRetainedQuoteAge: Number(e.target.value)})} />
                       </label>
                       {([
@@ -1220,6 +1226,23 @@ export default function Terminal() {
                     {state?.config && (
                       <>
                         <h3>Active configuration</h3>
+                        {state.runOptions && <>
+                          <p>Last engine-reported preset: {String(state.runOptions.strategyPreset ?? "Unavailable")}</p>
+                          {state.config.strategy === "ADAPTIVE_V2" && (() => {
+                            const candidate = state.runOptions?.candidateA as Record<string, unknown> | undefined;
+                            const features = state.runOptions?.features as Record<string, unknown> | undefined;
+                            return <dl>
+                              <div><dt>Effective weighted-touch coefficient</dt><dd>{number(candidate?.betaW, 3)}</dd></div>
+                              <div><dt>Effective inventory coefficient</dt><dd>{number(candidate?.inventoryCoefficient, 3)}</dd></div>
+                              <div><dt>Effective volatility coefficient</dt><dd>{number(candidate?.volatilityCoefficient, 3)}</dd></div>
+                              <div><dt>Effective directional defense</dt><dd>{number(candidate?.defenseCoefficient, 3)}</dd></div>
+                              <div><dt>Effective minimum half-spread</dt><dd>{number(candidate?.minHalfSpread, 3)} cents</dd></div>
+                              <div><dt>Effective base quantity</dt><dd>{number(candidate?.baseQuantity)}</dd></div>
+                              <div><dt>Queue preservation</dt><dd>{String(features?.preserveQueue ?? "Unavailable")}</dd></div>
+                              <div><dt>Maximum retained quote age</dt><dd>{number(features?.maximumRetainedQuoteAge)} steps</dd></div>
+                            </dl>;
+                          })()}
+                        </>}
                         <Metrics
                           summary={
                             state.config as unknown as Record<string, unknown>

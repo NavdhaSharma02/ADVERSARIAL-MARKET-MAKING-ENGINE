@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "REST/SSE connected",
+    "backend idle/reset state exposes frozen promoted parameters",
+    "invalid configuration blocked",
+    "promoted strategy is selected by default and ADAPTIVE_FIXED is selectable",
+    "pause holds virtual time",
+    "opponent and strategy options reached core",
+    "resume and stop",
+    "deterministic engine replay completes"
+  ],
+  "errors": [],
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(reportText.includes(\"Total filled quantity\"))\n"
+}

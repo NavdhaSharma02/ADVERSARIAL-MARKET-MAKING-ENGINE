@@ -108,7 +108,11 @@ public final class Simulator {
     this(
         config,
         OpponentConfig.defaults(),
-        StrategyOptions.defaultsFor(config.strategy(), config.defenseEnabled()));
+        PromotedStrategyPreset.optionsFor(config.strategy(), config.defenseEnabled()),
+        StrategyParameters.defaults(),
+        MarketModelOptions.defaults(MarketModel.REFRESH_V1),
+        PromotedStrategyPreset.adaptiveV2For(config.strategy()),
+        PromotedStrategyPreset.ADVERSE_THRESHOLDS);
   }
 
   public Simulator(

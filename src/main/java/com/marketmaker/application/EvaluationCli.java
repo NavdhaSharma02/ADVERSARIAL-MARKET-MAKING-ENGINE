@@ -105,6 +105,9 @@ public final class EvaluationCli {
     Map<String, Object> report = new LinkedHashMap<>();
     report.put("environment", environment());
     report.put("config", c);
+    report.put("strategyPreset", PromotedStrategyPreset.ID);
+    report.put("effectiveAdaptiveV2", PromotedStrategyPreset.adaptiveV2For(c.strategy()));
+    report.put("effectiveStrategyOptions", PromotedStrategyPreset.optionsFor(c.strategy(), c.defenseEnabled()));
     report.put("summary", first.summary());
     report.put("simulationRuntimeMs", elapsed / 1e6);
     report.put("stepsPerSecond", c.steps() * 1e9 / elapsed);

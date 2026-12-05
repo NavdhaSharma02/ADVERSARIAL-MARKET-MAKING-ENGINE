@@ -19,3 +19,4 @@ results/phase3/validation/*
 !results/phase3/final/
 results/phase3/final/*
 !results/phase3/final/decision.json
+!results/phase3/final/frozen-manifest.json

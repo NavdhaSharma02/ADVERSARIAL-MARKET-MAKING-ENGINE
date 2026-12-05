@@ -40,7 +40,14 @@ try {
   await page.getByText("Engine connected", { exact: true }).waitFor();
   checks.push("REST/SSE connected");
   await page.getByRole("button", { name: /Reset/ }).click();
-  assert.equal((await state()).status, "IDLE");
+  const resetState = await state();
+  assert.equal(resetState.status, "IDLE");
+  assert.equal(resetState.runOptions.strategyPreset, "PHASE3_PROMOTED_ADAPTIVE_V2");
+  assert.equal(resetState.runOptions.candidateA.betaW, 1);
+  assert.equal(resetState.runOptions.candidateA.baseQuantity, 3);
+  assert.equal(resetState.runOptions.features.preserveQueue, true);
+  assert.equal(resetState.runOptions.features.maximumRetainedQuoteAge, 10);
+  checks.push("backend idle/reset state exposes frozen promoted parameters");
   await nav("Strategy Laboratory");
   await page.getByLabel("Duration (steps)", { exact: true }).fill("5");
   await page.waitForTimeout(250);
@@ -54,6 +61,18 @@ try {
   const strategySelect = page.locator("select").filter({ has: page.locator('option[value="ADAPTIVE_FIXED"]') }).first();
   assert.ok((await strategySelect.locator("option").allTextContents()).some((text) => text.includes("Adaptive fixed")));
   assert.equal(await strategySelect.inputValue(), "ADAPTIVE_V2");
+  await page.getByText("PHASE3_PROMOTED_ADAPTIVE_V2 · frozen preset", { exact: true }).waitFor();
+  assert.equal(await page.getByLabel("Weighted-touch coefficient", { exact: true }).inputValue(), "1");
+  assert.equal(await page.getByLabel("Inventory coefficient", { exact: true }).inputValue(), "0.24");
+  assert.equal(await page.getByLabel("Maximum retained quote age", { exact: true }).inputValue(), "10");
+  assert.equal(
+    await page
+      .locator("label")
+      .filter({ hasText: "Queue preservation" })
+      .locator("select")
+      .inputValue(),
+    "true",
+  );
   checks.push("promoted strategy is selected by default and ADAPTIVE_FIXED is selectable");
   await page.getByLabel("Fee (basis points)", { exact: true }).fill("2");
   await page.getByLabel("Opposing flow").selectOption("INFORMED");
@@ -67,6 +86,11 @@ try {
   checks.push("pause holds virtual time");
   assert.equal(paused.runOptions.riskAversion, 0.1);
   assert.equal(paused.runOptions.opponentWeights.INFORMED, 1);
+  assert.equal(paused.runOptions.candidateA.betaW, 1);
+  assert.equal(paused.runOptions.candidateA.inventoryCoefficient, 0.24);
+  assert.equal(paused.runOptions.features.maximumRetainedQuoteAge, 10);
+  assert.equal(paused.runOptions.strategyPreset, "CUSTOM_ADAPTIVE_V2");
+  await page.getByText("Custom ADAPTIVE_V2 configuration · not the frozen preset", { exact: true }).waitFor();
   checks.push("opponent and strategy options reached core");
   await page.getByRole("button", { name: /Resume/ }).click();
   await waitStatus("RUNNING");
@@ -111,12 +135,24 @@ try {
       })),
     });
     if (name === "Analytics") {
-      const reportText = await page.locator("body").innerText();
-      assert.ok(reportText.includes("Phase III validation and held-out decision"));
-      assert.ok(reportText.includes("PROMOTE"));
-      assert.ok(reportText.includes("Absolute profitability not established"));
-      assert.ok(reportText.includes("TRENDING"));
+      await page
+        .getByRole("heading", {
+          name: "Phase III validation and held-out decision",
+          exact: true,
+        })
+        .waitFor();
+      const reportText = (await page.locator("body").innerText()).toLowerCase();
+      assert.ok(reportText.includes("phase iii validation and held-out decision"));
+      assert.ok(reportText.includes("promote"));
+      assert.ok(reportText.includes("absolute profitability not established"));
+      assert.ok(reportText.includes("trending"));
+      assert.ok(reportText.includes("total filled quantity"));
+      assert.ok(reportText.includes("normal-scenario filled quantity"));
+      assert.ok((await page.locator('tr[aria-selected="true"]').count()) >= 1);
+      assert.ok(reportText.includes("public net execution (cents / filled unit)"));
+      assert.ok(reportText.includes("exogenous net execution (cents / filled unit)"));
       checks.push("actual validation gates, final outcome, concentration and absolute P&L disclosure");
+      checks.push("Phase II doubled-cent conversion labels and selected candidate row");
     }
   }
   checks.push("seven views and actual screenshots");
@@ -180,6 +216,11 @@ try {
   await page.context().setOffline(true);
   await page.reload().catch(() => {});
   await page.context().setOffline(false);
+  await page.getByRole("button", { name: /Reset/ }).click();
+  const resetAgain = await state();
+  assert.equal(resetAgain.status, "IDLE");
+  assert.equal(resetAgain.runOptions.strategyPreset, "PHASE3_PROMOTED_ADAPTIVE_V2");
+  checks.push("reset restores promoted preset after custom run");
   await page.goto(baseUrl);
   await page.route("**/api/**", (r) => r.abort());
   await page.reload();

@@ -1,5 +1,7 @@
 # Phase III handoff
 
+> The source-run checkpoints below preserve original Phase III evidence. The latest promoted-default correction, 86-test suite, browser QA and release-package status are tracked in `RELEASE_CLOSURE_TRACKER.md`, `RELEASE_CLOSURE_VERIFICATION.md` and `FINAL_HANDOFF.md`.
+
 ## Local release state
 
 - Starting reviewed baseline: `c51cb9e0e3d35ea368f568b53a88559a9b7c79ae` (R3).
@@ -21,3 +23,7 @@ Read [`PHASE3_EVIDENCE_INDEX.md`](PHASE3_EVIDENCE_INDEX.md) first, then [`PHASE3
 ## Remaining limits
 
 This is a local simulation research project, not real-market deployment. Absolute returns are negative, the exogenous reference is synthetic, market calibration is limited, manual screen-reader and visual-diff baseline checks were not performed, and owner technical mastery is not certified by agent-run evidence.
+
+## Final correction-cycle disposition
+
+The application now uses the field-matched `PHASE3_PROMOTED_ADAPTIVE_V2` preset by default. Same-seed default and explicit-promoted simulations match exactly; generic constructor defaults remain unchanged. Latest source, clean-checkout run, test totals, screenshots and R2 archives are tracked by `RELEASE_CLOSURE_VERIFICATION.md`, `RELEASE_CLOSURE_TRACKER.md` and `AMME-Final-Archive-Verification-R2.json`. These current documents supersede the release metadata above after correction; experimental source revisions and historical results do not change.

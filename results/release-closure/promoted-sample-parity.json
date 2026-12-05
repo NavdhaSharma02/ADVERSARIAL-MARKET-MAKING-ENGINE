@@ -1,0 +1,58 @@
+{
+  "protocol": "AMME_PROMOTED_DEFAULT_PARITY_V1",
+  "sourceBase": "68fe3c55d95f361abedfcca820cda12eb0d8ac44",
+  "configuration": {
+    "seed": 42,
+    "steps": 2000,
+    "strategy": "ADAPTIVE_V2",
+    "regime": "MIXED",
+    "latencySteps": 2,
+    "feeBps": 1,
+    "volatility": 2.0,
+    "liquidity": 30,
+    "defenseEnabled": true,
+    "marketModel": "REFRESH_V1"
+  },
+  "promotedPreset": "PHASE3_PROMOTED_ADAPTIVE_V2",
+  "promotedParameters": {
+    "betaW": 1.0,
+    "betaU": 0.0,
+    "inventoryCoefficient": 0.24,
+    "volatilityCoefficient": 1.5,
+    "latencyCoefficient": 0.2,
+    "defenseCoefficient": 12.0,
+    "minHalfSpread": 4.0,
+    "maxHalfSpread": 100.0,
+    "baseQuantity": 3,
+    "maximumRetainedQuoteAge": 10,
+    "preserveQueue": true
+  },
+  "expectedOutcomes": {
+    "defaultPromoted": {
+      "netPnlCents": -2856,
+      "filledQuantity": 505
+    },
+    "explicitPromoted": {
+      "netPnlCents": -2856,
+      "filledQuantity": 505
+    },
+    "explicitGeneric": {
+      "netPnlCents": -3076,
+      "filledQuantity": 1234
+    }
+  },
+  "assertions": {
+    "defaultEqualsExplicitPromotedCompleteSimulationResult": "PASS",
+    "independentPromotedExpectedPnlAndVolume": "PASS",
+    "independentGenericExpectedPnlAndVolume": "PASS",
+    "genericDefaultsRemainUnchanged": "PASS",
+    "frozenManifestFieldParity": "PASS",
+    "apiCustomOverridesPreserved": "PASS"
+  },
+  "test": "src/test/java/com/marketmaker/strategy/PromotedStrategyPresetTest.java",
+  "limitations": [
+    "The exact expected outputs are for the frozen seed and synthetic sample configuration only.",
+    "Timing metrics are intentionally excluded from replay equality.",
+    "No held-out final seeds were run during this verification."
+  ]
+}

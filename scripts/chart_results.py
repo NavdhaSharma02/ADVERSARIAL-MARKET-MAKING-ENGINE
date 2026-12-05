@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Render standalone evidence charts solely from saved benchmark JSON."""
-import json,csv,statistics
+"""Render charts from saved evidence into a local output directory by default."""
+import argparse,json,csv,statistics
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-root=Path("results");data=json.loads((root/"benchmark.json").read_text())
+parser=argparse.ArgumentParser()
+parser.add_argument("--input",default="results/benchmark.json")
+parser.add_argument("--output-dir",default="runs/charts")
+args=parser.parse_args()
+root=Path(args.output_dir);root.mkdir(parents=True,exist_ok=True)
+data=json.loads(Path(args.input).read_text())
 rows=[r for r in data["rows"] if r["group"]=="out-of-sample"]
 strategies=["FIXED","INVENTORY","VOLATILITY","AVELLANEDA","ADAPTIVE"]
 regimes=["STABLE","TRENDING","MEAN_REVERTING","HIGH_VOLATILITY","LOW_LIQUIDITY","SHOCK","TOXIC","AGGRESSIVE","MIXED"]

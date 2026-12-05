@@ -55,7 +55,7 @@ public record RunRequest(
   }
 
   public AdaptiveV2Parameters candidateA() {
-    return adaptiveV2 == null ? AdaptiveV2Parameters.defaults() : adaptiveV2;
+    return adaptiveV2 == null ? PromotedStrategyPreset.adaptiveV2For(strategy) : adaptiveV2;
   }
 
   public AdaptiveSideAwareStrategy.Thresholds candidateB() {
@@ -65,7 +65,7 @@ public record RunRequest(
   }
 
   public StrategyOptions options() {
-    var defaults = StrategyOptions.defaultsFor(strategy, defenseEnabled);
+    var defaults = PromotedStrategyPreset.optionsFor(strategy, defenseEnabled);
     return new StrategyOptions(
         defaultTo(inventorySkew, true),
         defaultTo(volatilitySpread, true),
@@ -76,7 +76,7 @@ public record RunRequest(
         defaultTo(toxicitySizing, defenseEnabled),
         defaultTo(empiricalAdverseSelection, defaults.empiricalAdverseSelection()),
         defaultTo(preserveQueue, defaults.preserveQueue()),
-        maximumRetainedQuoteAge == null ? 15 : maximumRetainedQuoteAge,
+        maximumRetainedQuoteAge == null ? defaults.maximumRetainedQuoteAge() : maximumRetainedQuoteAge,
         defaultTo(symmetricDefense, false));
   }
 
