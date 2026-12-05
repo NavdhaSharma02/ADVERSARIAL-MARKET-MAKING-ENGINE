@@ -16,6 +16,12 @@ The project studies the trade-off between spread capture, adverse selection, inv
 
 ## Getting started
 
+For deployed website:
+
+Live Demo Password: navdha_yubi_amme
+
+Otherwise:
+
 Run the sample from the repository root:
 
 ```bash
