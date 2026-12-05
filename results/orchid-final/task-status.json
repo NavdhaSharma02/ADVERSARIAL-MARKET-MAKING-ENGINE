@@ -125,7 +125,7 @@
     "metadata": "ORCHID-Archive-Verification.json",
     "reviewPayloads": 49,
     "sourcePayloads": 156,
-    "completePayloads": 702,
+    "completePayloads": 703,
     "completeIncludesVerifiedGitBundle": true,
     "sourcePatchApplyCheckExitCode": 0,
     "releaseCommitShaLocation": "ORCHID-Archive-Verification.json (generated externally after the final commit)"
