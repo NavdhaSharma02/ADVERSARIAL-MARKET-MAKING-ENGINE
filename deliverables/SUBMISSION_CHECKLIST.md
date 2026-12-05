@@ -16,7 +16,7 @@
 
 - [ ] Confirm the calendar date and timezone for the assessment's Sunday 5:00 PM IST cutoff. The PDF gives the weekday/time but not a date.
 - [ ] Confirm how the coordinator wants the immutable commit hash represented, since a commit cannot embed its own final SHA.
-- [ ] Confirm the repository is public or grant the required evaluator/representative access. The configured remote URL alone does not prove reviewer access.
+- [x] Confirm the configured GitHub repository page is publicly visible. The current remote still points to the older `675d7cd0d4709bb58c4dba897b92881e8341d0dd` revision; the final local commit is not published, so evaluator access to this release is not yet established.
 - [ ] Publish the intended frozen local commit only if it meets the coordinator's deadline rules; do not push later changes to a frozen submission branch.
 - [ ] Send the prepared submission through the official channel.
 - [ ] Do not claim Yubi tournament compatibility until official protocol details are provided.
