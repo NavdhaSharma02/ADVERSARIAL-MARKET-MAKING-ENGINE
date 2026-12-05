@@ -225,7 +225,7 @@ export function ExperimentPanel() {
   const [selected, setSelected] = useState("screening");
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/phase2", { signal: controller.signal })
+    fetch("/research/phase2.json", { signal: controller.signal })
       .then((response) => response.ok ? response.json() : null)
       .then(setData)
       .catch(() => {});
@@ -351,7 +351,7 @@ export function PhaseThreePanel() {
   const [state, setState] = useState<"loading" | "ready" | "missing" | "error">("loading");
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/phase3", { signal: controller.signal })
+    fetch("/research/phase3.json", { signal: controller.signal })
       .then(async (response) => {
         if (response.status === 404) { setState("missing"); return null; }
         if (!response.ok) throw new Error(`HTTP ${response.status}`);

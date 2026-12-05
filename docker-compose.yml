@@ -14,6 +14,7 @@ services:
       dockerfile: ../dashboard.Dockerfile
     environment:
       BACKEND_URL: http://engine:8080
+      AMME_LOCAL_DEMO: "true"
     ports: ["127.0.0.1:${AMME_DASHBOARD_PORT:-3000}:3000"]
     depends_on:
       engine:

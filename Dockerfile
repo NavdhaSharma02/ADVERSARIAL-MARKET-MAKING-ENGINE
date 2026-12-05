@@ -16,6 +16,6 @@ COPY results/phase2/continuation/publication.json /app/results/phase2/continuati
 COPY results/phase3/validation/selection-decision.json /app/results/phase3/validation/selection-decision.json
 COPY results/phase3/final/decision.json /app/results/phase3/final/decision.json
 USER amme
-ENV SERVER_ADDRESS=0.0.0.0
+ENV SERVER_ADDRESS=0.0.0.0 JAVA_TOOL_OPTIONS="-Xmx256m -XX:+ExitOnOutOfMemoryError"
 EXPOSE 8080
-ENTRYPOINT ["java","-Xmx512m","-jar","/app/server.jar"]
+ENTRYPOINT ["java","-jar","/app/server.jar"]

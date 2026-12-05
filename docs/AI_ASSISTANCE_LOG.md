@@ -138,3 +138,9 @@ Codex (T3 Code, gpt-6-luna, medium effort per runtime context) applied the reque
 ## 2026-12-05 — Git commit identity correction
 
 The project owner clarified that the laptop's global Git identity had been Aayush Dwivedi by default while Navdha Sharma was operating the project through this agent and the NavdhaSharma02 GitHub account. At the owner's direction, the existing local commit history was rewritten so author and committer metadata consistently uses the GitHub-linked Navdha identity. Original author and committer timestamps, messages, trees, parent topology and refs were verified unchanged apart from the rewritten commit IDs. AI-assisted implementation remains disclosed in this log and was not reattributed as unaided work. The repository-local future Git identity now uses Navdha's account-specific noreply address; the global laptop identity was not changed.
+
+## Railway and Vercel deployment branch
+
+Codex assisted with the hosted authentication, demo session, static research publication, resource limits, deployment guide, and local verification. The prior dashboard opened Railway-bound state and SSE requests on page load. The deployment branch removes the unrestricted rewrite and the initial live requests. The browser regression checks zero initial live requests and checks that neither backend URLs nor bearer credentials are used by browser requests. The cloud environment was outside the local verification scope.
+
+One browser verification attempt sent 25 authenticated probes sequentially and failed to observe a 429 because the bucket could refill while the requests ran. The harness now sends a bounded parallel burst, which reproduces the intended limit without changing its production settings.

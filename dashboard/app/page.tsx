@@ -1,6 +1,6 @@
 "use client";
 import { AttributionPanel, DirectionalPanel, ExperimentPanel, PhaseThreePanel, QuoteReferencePanel } from "../components/PhaseTwoPanels";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import {
   CartesianGrid,
   Line,
@@ -138,15 +138,15 @@ function validConfig(c: Config) {
 async function request<T>(
   path: string,
   body?: unknown,
-  signal?: AbortSignal,
+  csrf?: string,
 ): Promise<T> {
   const response = await fetch(`/api/${path}`, {
     method: body === undefined ? "GET" : "POST",
     headers:
-      body === undefined ? undefined : { "Content-Type": "application/json" },
+      body === undefined ? undefined : { "Content-Type": "application/json", "X-CSRF-Token": csrf ?? "" },
     body: body === undefined ? undefined : JSON.stringify(body),
     cache: "no-store",
-    signal: signal || AbortSignal.timeout(120000),
+    signal: AbortSignal.timeout(50_000),
   });
   if (!response.ok)
     throw new Error(
@@ -436,7 +436,13 @@ export default function Terminal() {
   const [config, setConfig] = useState<Config>(defaultConfig);
   const [connection, setConnection] = useState<
     "connecting" | "live" | "disconnected"
-  >("connecting");
+  >("disconnected");
+  const [csrf, setCsrf] = useState<string | null>(null);
+  const [local, setLocal] = useState(false);
+  const [liveRequested, setLiveRequested] = useState(false);
+  const [password, setPassword] = useState("");
+  const [signingIn, setSigningIn] = useState(false);
+  const [sessionError, setSessionError] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState("");
   const [retry, setRetry] = useState(0);
@@ -457,47 +463,128 @@ export default function Terminal() {
   } | null>(null);
   const [benchmarkError, setBenchmarkError] = useState("");
   useEffect(() => {
-    if (view === "Performance Analytics")
-      request<NonNullable<typeof benchmark>>("benchmarks")
-        .then(setBenchmark)
-        .catch((e) => setBenchmarkError(String(e)));
+    if (view !== "Performance Analytics") return;
+    const controller = new AbortController();
+    fetch("/research/benchmark.json", { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Saved benchmark unavailable");
+        return response.json();
+      })
+      .then(setBenchmark)
+      .catch((e) => { if (!controller.signal.aborted) setBenchmarkError(String(e)); });
+    return () => controller.abort();
   }, [view]);
+
   useEffect(() => {
     const controller = new AbortController();
-    let received = false;
-    let active = true;
-    const stream = new EventSource("/api/stream");
-    setConnection("connecting");
-    setError("");
-    request<State>("state", undefined, controller.signal)
-      .then((value) => {
-        if (!received && active) setState(value);
+    fetch("/api/session", { signal: controller.signal, cache: "no-store" })
+      .then((response) => response.json())
+      .then((session) => {
+        if (controller.signal.aborted) return;
+        setCsrf(session.csrf);
+        setLocal(session.local);
+        if (session.local) setLiveRequested(true);
       })
-      .catch((e) => {
-        if (active && !received)
-          setError(`Cannot load engine state: ${e.message}`);
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    if (!csrf || !liveRequested) return;
+    let stream: EventSource | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let retries = 0;
+    let lastStatus: string | undefined;
+    let cancelled = false;
+
+    function disconnect() {
+      stream?.close();
+      clearTimeout(timer);
+      setConnection("disconnected");
+    }
+
+    function connect() {
+      if (cancelled || document.hidden) return;
+      let received = false;
+      const source = new EventSource("/api/stream");
+      stream = source;
+      setConnection("connecting");
+      source.addEventListener("state", (event) => {
+        if (cancelled || source.readyState === EventSource.CLOSED) return;
+        try {
+          const value = JSON.parse((event as MessageEvent).data) as State;
+          if (!value.status) throw new Error();
+          received = true;
+          lastStatus = value.status;
+          setState(value);
+          if (value.status === "IDLE") setReplayStep(null);
+          setConnection("live");
+        } catch {
+          setError("The engine sent an unreadable state event.");
+        }
       });
-    stream.addEventListener("state", (event) => {
-      if (!active) return;
-      try {
-        const value = JSON.parse((event as MessageEvent).data) as State;
-        if (!value.status) throw new Error();
-        received = true;
-        setState(value);
-        setConnection("live");
-      } catch {
-        setError("The engine sent an unreadable state event.");
+      source.onerror = () => {
+        disconnect();
+        if (cancelled || document.hidden) return;
+        if (!local && received && lastStatus !== "RUNNING") {
+          setLiveRequested(false);
+        } else if (retries < 2) {
+          timer = setTimeout(connect, [2000, 5000][retries++]);
+        } else {
+          setError("Live connection ended. Reconnect to try again. A restarted engine returns an empty run.");
+          setLiveRequested(false);
+        }
+      };
+    }
+
+    function hide() {
+      if (document.hidden && !local) {
+        disconnect();
+        setLiveRequested(false);
       }
-    });
-    stream.onerror = () => {
-      if (active) setConnection("disconnected");
-    };
+    }
+
+    connect();
+    document.addEventListener("visibilitychange", hide);
     return () => {
-      active = false;
-      controller.abort();
-      stream.close();
+      cancelled = true;
+      stream?.close();
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", hide);
     };
-  }, [retry]);
+  }, [csrf, liveRequested, local, retry]);
+
+  async function signIn(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSigningIn(true);
+    setSessionError("");
+    try {
+      const session = await request<{ csrf: string }>("demo-login", { password });
+      setCsrf(session.csrf);
+      setPassword("");
+    } catch (e) {
+      setSessionError(e instanceof Error ? e.message : "Sign-in failed");
+    } finally {
+      setSigningIn(false);
+    }
+  }
+
+  async function signOut() {
+    try {
+      const response = await fetch("/api/session", { method: "DELETE",
+        headers: { "X-CSRF-Token": csrf ?? "" } });
+      if (!response.ok) throw new Error("Sign-out failed");
+      setCsrf(null);
+      setLiveRequested(false);
+      setConnection("disconnected");
+      setState(null);
+      setComparisons([]);
+      setHealth("");
+    } catch {
+      setSessionError("Sign-out failed. Try again.");
+    }
+  }
+
   const history = useMemo(
     () => (state?.history || []).slice(-2000),
     [state?.history],
@@ -526,17 +613,20 @@ export default function Terminal() {
   const selectedMetric = numericKeys.includes(compareMetric)
     ? compareMetric
     : numericKeys[0] || "";
+  const withinHostedLimits = (steps: number) =>
+    local || (config.steps <= steps && (config.arrivalsPerStep ?? 1) <= 2);
+
   async function action(label: string, path: string, body: unknown) {
-    if (path === "run" && !validConfig(config)) {
+    if (path === "run" && (!validConfig(config) || !withinHostedLimits(5000))) {
       setError(
-        "Enter valid finite configuration values in Strategy Laboratory before running.",
+        "Use a valid configuration. Hosted runs allow 5,000 steps and two opposing arrivals per step.",
       );
       return;
     }
     setPending(label);
     setError("");
     try {
-      setState(await request<State>(path, body));
+      setState(await request<State>(path, body, csrf ?? undefined));
       if (path === "run" || (body as { action?: string }).action === "reset")
         setReplayStep(null);
       if ((body as { action?: string }).action === "reset") {
@@ -555,9 +645,9 @@ export default function Terminal() {
     }
   }
   async function compare() {
-    if (!validConfig(config)) {
+    if (!validConfig(config) || !withinHostedLimits(2000)) {
       setError(
-        "Enter valid finite configuration values before comparing strategies.",
+        "Use a valid configuration. Hosted comparisons allow 2,000 steps and two opposing arrivals per step.",
       );
       return;
     }
@@ -565,7 +655,7 @@ export default function Terminal() {
     setError("");
     try {
       setComparisons(
-        (await request<{ results: Comparison[] }>("compare", config)).results ||
+        (await request<{ results: Comparison[] }>("compare", config, csrf ?? undefined)).results ||
           [],
       );
     } catch (e) {
@@ -645,6 +735,7 @@ export default function Terminal() {
           </p>
           <button
             className="text-button"
+            disabled={!csrf}
             onClick={async () => {
               try {
                 setHealth(JSON.stringify(await request<unknown>("health")));
@@ -698,14 +789,32 @@ export default function Terminal() {
               {error || state?.error}
             </div>
           )}
-          {!connected && (
-            <div className="connection-banner" role="status">
-              <span>
-                {connection === "connecting"
-                  ? "Connecting to the simulation engine…"
-                  : "Stream disconnected. Last observations remain visible; reconnection is automatic."}
+          {!csrf && (
+            <form className="connection-banner" onSubmit={signIn}>
+              <label htmlFor="demo-password">Live demo password</label>
+              <input id="demo-password" type="password" autoComplete="current-password"
+                required maxLength={256} value={password} onChange={(e) => setPassword(e.target.value)} />
+              <button disabled={signingIn}>Sign in</button>
+            </form>
+          )}
+          {sessionError && <div className="alert" role="alert">{sessionError}</div>}
+          {csrf && (
+            <div className="connection-banner">
+              <span role="status">
+                {connection === "connecting" ? "Connecting. A sleeping engine may take a moment."
+                  : connected ? "Live engine · shared demo"
+                  : "Live feed closed. Last observations may be stale. Engine restarts clear runs."}
               </span>
-              <button onClick={() => setRetry((n) => n + 1)}>Reconnect</button>
+              {!connected && connection !== "connecting" && <button onClick={() => {
+                setError("");
+                setLiveRequested(true);
+                setRetry((n) => n + 1);
+              }}>{state ? "Reconnect" : "Connect live engine"}</button>}
+              {!local && connected && <button onClick={() => {
+                setLiveRequested(false);
+                setConnection("disconnected");
+              }}>Disconnect</button>}
+              {!local && <button onClick={signOut}>Sign out</button>}
             </div>
           )}
           <div className="control-bar">
@@ -1589,7 +1698,7 @@ export default function Terminal() {
                       </table>
                     </div>
                     <Metrics summary={benchmark.environment} />
-                    <a href="/api/benchmarks" download="benchmark.json">
+                    <a href="/research/benchmark.json" download="benchmark.json">
                       Export recorded benchmark JSON
                     </a>
                   </>

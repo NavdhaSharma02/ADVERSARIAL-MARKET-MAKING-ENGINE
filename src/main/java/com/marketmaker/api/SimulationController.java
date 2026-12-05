@@ -14,7 +14,9 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 @RequestMapping("/api")
 public final class SimulationController {
   private final SimulationService service;
-  private final Semaphore streams = new Semaphore(16);
+  private final boolean hosted = ApiSecurityFilter.hosted();
+  private final Semaphore streams = new Semaphore(hosted ? 2 : 16);
+  private final Semaphore hostedWork = new Semaphore(1);
   private final Semaphore comparison = new Semaphore(1);
 
   public SimulationController(SimulationService service) {
@@ -33,14 +35,29 @@ public final class SimulationController {
 
   @PostMapping("/run")
   public DashboardState run(@RequestBody RunRequest request) {
-    return service.start(request);
+    if (!hosted) return service.start(request);
+    checkHostedLimits(request, 5_000);
+    acquireHostedWork();
+    try {
+      rejectIfActive();
+      return service.start(request);
+    } finally {
+      hostedWork.release();
+    }
   }
 
   public record Control(String action) {}
 
   @PostMapping("/control")
   public DashboardState control(@RequestBody Control control) {
-    return service.control(control.action());
+    if (!hosted) return service.control(control.action());
+    acquireHostedWork();
+    try {
+      if ("replay".equals(control.action())) rejectIfActive();
+      return service.control(control.action());
+    } finally {
+      hostedWork.release();
+    }
   }
 
   @GetMapping("/benchmarks")
@@ -104,6 +121,33 @@ public final class SimulationController {
 
   @PostMapping("/compare")
   public Map<String, Object> compare(@RequestBody RunRequest request) {
+    if (!hosted) return compareRuns(request);
+    checkHostedLimits(request, 2_000);
+    acquireHostedWork();
+    try {
+      rejectIfActive();
+      return compareRuns(request);
+    } finally {
+      hostedWork.release();
+    }
+  }
+
+  private void checkHostedLimits(RunRequest request, int steps) {
+    if (request.config().steps() > steps || request.marketOptions().arrivalsPerStep() > 2)
+      throw new IllegalArgumentException("Hosted limit: " + steps + " steps and 2 arrivals per step");
+  }
+
+  private void acquireHostedWork() {
+    if (!hostedWork.tryAcquire()) throw new BusyException("Engine is busy");
+  }
+
+  private void rejectIfActive() {
+    String status = service.state().status();
+    if ("RUNNING".equals(status) || "PAUSED".equals(status))
+      throw new BusyException("Stop the active simulation first");
+  }
+
+  private Map<String, Object> compareRuns(RunRequest request) {
     SimulationConfig c = request.config();
     var opponents = request.opponents();
     var parameters = request.parameters();
@@ -158,8 +202,8 @@ public final class SimulationController {
 
   @GetMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
   public SseEmitter stream() {
-    if (!streams.tryAcquire()) throw new BusyException("Maximum 16 live consumers reached");
-    SseEmitter emitter = new SseEmitter(60_000L);
+    if (!streams.tryAcquire()) throw new BusyException("Maximum live consumers reached");
+    SseEmitter emitter = new SseEmitter(hosted ? 25_000L : 60_000L);
     AtomicBoolean closed = new AtomicBoolean();
     Runnable release =
         () -> {
@@ -172,9 +216,14 @@ public final class SimulationController {
     Thread.startVirtualThread(
         () -> {
           try {
+            DashboardState previous = null;
             while (!closed.get()) {
-              emitter.send(SseEmitter.event().name("state").data(service.state()));
-              Thread.sleep(250);
+              DashboardState current = service.state();
+              if (!hosted || current != previous) {
+                emitter.send(SseEmitter.event().name("state").data(current));
+                previous = current;
+              }
+              Thread.sleep(hosted ? 750 : 250);
             }
           } catch (IOException | IllegalStateException e) {
             emitter.complete();
