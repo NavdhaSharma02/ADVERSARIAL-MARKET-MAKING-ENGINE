@@ -4,7 +4,7 @@
 
 Primary source: supplied **Yubi Engineering Campus Challenge: Guidelines & Protocol**, four pages. Read completely before implementation and re-read during the Phase III closure audit on 2026-12-05 (PDF SHA-256 `7d96cb768d37494f426bca90899476add0c318b155c93fad4fd783b0722d4ce8`). A copy is included in the local complete review archive; no external link is claimed. PASS means implemented and exercised in the stated local scope, not official tournament acceptance. No real-market profitability or formal verification is implied.
 
-Current correction-cycle evidence supersedes older row-specific totals below where source revisions differ. The latest `make test` result is 86 tests/0 failures/errors/skips, five jqwik properties/890 generated checks; dashboard tests are 6/6, the submission checker is 753/800 words, and browser/Compose details are in `RELEASE_CLOSURE_VERIFICATION.md`. The clean-checkout acceptance and final archive verification are separately recorded in `results/release-closure/verification.json` when complete.
+Current correction-cycle evidence supersedes older row-specific totals below where source revisions differ. The latest `make test` result is 86 tests/0 failures/errors/skips, five jqwik properties/890 generated checks; dashboard tests are 6/6, the submission checker is 754/800 words, and browser/Compose details are in `RELEASE_CLOSURE_VERIFICATION.md`. The clean-checkout acceptance is recorded in `results/release-closure/verification.json`; final archive checksums are external in `AMME-Final-Archive-Verification-R2.json`.
 
 ## Exact assessment mandates
 

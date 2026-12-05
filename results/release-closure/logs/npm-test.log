@@ -1,0 +1,16 @@
+npm notice run amme-terminal@1.0.0 test
+npm notice run node --test tests/*.test.mjs
+✔ net P&L subtracts actual fees (0.774896ms)
+✔ drawdown ratios render as percentages, money as cents (19.542702ms)
+✔ missing or undefined metrics stay absent (0.180349ms)
+✔ default and reset configuration identify the frozen promoted preset (0.278653ms)
+✔ candidate highlighting normalizes API strategy casing (0.195588ms)
+✔ Phase II doubled-cent execution conversion is cents per filled unit (0.154139ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 143.054197

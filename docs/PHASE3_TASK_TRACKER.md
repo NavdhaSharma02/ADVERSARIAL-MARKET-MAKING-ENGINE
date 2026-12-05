@@ -15,7 +15,7 @@ This file records the completed Phase III quantitative experiment. Current final
 | II-16 dashboard | PASS | Seven connected views, REST/SSE, current browser report/screenshots | Corrected app revision | No manual screen-reader or visual baseline comparison. |
 | II-17 documentation | PASS | Learning, architecture, math, strategy, audit and submission docs | Current docs plus checkpoint labels | Personal mastery remains owner work. |
 | II-18 verification | PASS | Historical experiment verification plus current `RELEASE_CLOSURE_VERIFICATION.md` | Per-command source revisions recorded separately | Independent audit ZIP was unavailable. |
-| II-19 evidence archives | PARTIAL until FIX-13 closes | Previous complete/review archives remain preserved; current R2 packages are tracked in release closure | Current correction source | Do not treat R1/R2 archives as final until R2 checksum verification record says PASS. |
+| II-19 evidence archives | PASS for final local R2 packages | Complete and compact archives plus payload checksums and Git history bundle are verified; current evidence is indexed in `AMME-Final-Archive-Verification-R2.json` | Final local correction commit (see external archive metadata) | No public hosting/publishing is claimed.
 
 ## Research decisions
 

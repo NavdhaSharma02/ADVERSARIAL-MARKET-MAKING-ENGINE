@@ -1,0 +1,73 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  286.1kB
+Step 1/13 : FROM node:26.13.1-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+ ---> 6bd9ab43c0ec
+Step 2/13 : RUN npm install --global npm@12.2.3
+ ---> Using cache
+ ---> f3acf4029059
+Step 3/13 : WORKDIR /app
+ ---> Using cache
+ ---> 77a8b6295a89
+Step 4/13 : COPY package.json package-lock.json ./
+ ---> Using cache
+ ---> 80a0d706f29f
+Step 5/13 : RUN npm ci
+ ---> Using cache
+ ---> 0f081dd7b17d
+Step 6/13 : COPY . .
+ ---> 404f84fdcb22
+Step 7/13 : ARG BACKEND_URL=http://engine:8080
+ ---> Running in 11ddb987471e
+ ---> Removed intermediate container 11ddb987471e
+ ---> 1c2ae1407599
+Step 8/13 : ENV BACKEND_URL=$BACKEND_URL
+ ---> Running in 26561824453a
+ ---> Removed intermediate container 26561824453a
+ ---> e689bbb1f318
+Step 9/13 : ENV NEXT_TELEMETRY_DISABLED=1
+ ---> Running in 8805518d71dc
+ ---> Removed intermediate container 8805518d71dc
+ ---> a30cb57a648f
+Step 10/13 : RUN npm run build
+ ---> Running in 3400edd3b6f9
+[91mnpm notice run amme-terminal@1.0.0 build
+[0m[91mnpm notice run next build --webpack
+[0m▲ Next.js 16.5.0 (webpack)
+✓ Running next.config.ts took 31ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 6.8s
+  Running TypeScript ...
+  Finished TypeScript in 2.6s ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/3) ...
+✓ Generating static pages using 4 workers (3/3) in 293ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+└ ○ /_not-found
+
+
+○  (Static)  prerendered as static content
+
+ ---> Removed intermediate container 3400edd3b6f9
+ ---> c888ea34bcd3
+Step 11/13 : EXPOSE 3000
+ ---> Running in 85e3176bf283
+ ---> Removed intermediate container 85e3176bf283
+ ---> 2846a508e176
+Step 12/13 : USER node
+ ---> Running in 08f4e294033d
+ ---> Removed intermediate container 08f4e294033d
+ ---> f543253077aa
+Step 13/13 : CMD ["npm","run","start","--","--hostname","0.0.0.0"]
+ ---> Running in 05e2f6bb2e0a
+ ---> Removed intermediate container 05e2f6bb2e0a
+ ---> 69800a345618
+Successfully built 69800a345618
+Successfully tagged amme-dashboard:latest

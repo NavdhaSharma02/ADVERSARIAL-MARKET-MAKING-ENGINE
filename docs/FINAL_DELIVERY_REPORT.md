@@ -1,6 +1,6 @@
 # Final local delivery report
 
-This report is the current Phase III correction-cycle summary. The archived Phase II and Phase III reports retain their original source revisions and results. The final package verification record is `AMME-Final-Archive-Verification-R2.json` beside the ZIP files.
+This report is the current Phase III correction-cycle summary. The archived Phase II and Phase III reports retain their original source revisions and results. The final package verification record is `AMME-Final-Archive-Verification-R2.json` beside the ZIP files; it records the actual local commit and archive SHA-256 values.
 
 ## Release corrections
 
@@ -19,7 +19,7 @@ The one-shot Phase III held-out decision remains unchanged. ADAPTIVE_V2 mean exo
 
 The current full Java suite reports 86 tests, zero failures/errors/skips, with five jqwik properties and 890 generated checks. The dashboard suite reports six unit tests. TypeScript, the production build, Docker engine verification, REST/SSE and the seven-view container browser workflow passed. The browser suite reported no console errors and no automated axe violations; visual regression has no prior baseline and manual screen-reader review was not performed. Exact commands, source revisions and timing records are in `docs/RELEASE_CLOSURE_VERIFICATION.md` and `results/release-closure/verification.json`.
 
-The Phase III correction sample ran in 4.09 seconds with dependencies already compiled. Prior clean/empty-cache measurements are labeled by their original source revision; a release clean-checkout measurement is recorded separately when available.
+In the clean detached release checkout, the first source build/sample completed in 3.408 seconds with Maven dependencies warm; the warm repeat took 2.035 seconds. `make test` took 7.886 seconds, benchmark 13.351 seconds, and charts 8.320 seconds. An empty Maven-cache timing is not claimed for this revision. The ordinary sample remains below 180 seconds.
 
 ## Boundaries
 

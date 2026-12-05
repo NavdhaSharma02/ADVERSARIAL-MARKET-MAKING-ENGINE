@@ -1,0 +1,37 @@
+time="2026-12-05T08:33:30+05:30" level=warning msg="buildx Docker CLI plugin not found: falling back to the classic builder. BuildKit-only build features (multi-arch, secrets, ssh, additional contexts, ...) will not be available"
+ Image amme-r2-final-engine Building 
+ Image amme-r2-final-engine Building 
+Sending build context to Docker daemon  549.2kBSending build context to Docker daemon  3.696MBSending build context to Docker daemon  4.142MB
+Step 1/21 : FROM maven:3.9.11-eclipse-temurin-21-alpine@sha256:922927df2c662cdd47ddb116443d6bec4696cfae3de1a0ddac8fcc7b87ce61ae AS build
+ ---> 922927df2c66
+Step 2/21 : WORKDIR /build
+ ---> Using cache
+ ---> f4511c9a8a2b
+Step 3/21 : COPY pom.xml ./
+ ---> Using cache
+ ---> 5c19c89ddebc
+Step 4/21 : COPY src ./src
+ ---> 283b3fe076dc
+Step 5/21 : COPY results/phase3/validation/selection-decision.json /build/results/phase3/validation/selection-decision.json
+ ---> 59f86b7dd24a
+Step 6/21 : COPY results/phase3/final/decision.json /build/results/phase3/final/decision.json
+ ---> 0ddda0314fd2
+Step 7/21 : COPY results/phase3/final/frozen-manifest.json /build/results/phase3/final/frozen-manifest.json
+ ---> cdea6e898e59
+Step 8/21 : RUN mvn -q verify
+ ---> Running in cc68acd37707
+[ERROR] [ERROR] Some problems were encountered while processing the POMs:
+[FATAL] Non-resolvable parent POM for com.marketmaker:amme:1.0.0: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.5.16 (absent): Could not transfer artifact org.springframework.boot:spring-boot-starter-parent:pom:3.5.16 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org: Try again and 'parent.relativePath' points at no local POM @ line 4, column 10
+ @ 
+[ERROR] The build could not read 1 project -> [Help 1]
+[ERROR]   
+[ERROR]   The project com.marketmaker:amme:1.0.0 (/build/pom.xml) has 1 error
+[ERROR]     Non-resolvable parent POM for com.marketmaker:amme:1.0.0: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.5.16 (absent): Could not transfer artifact org.springframework.boot:spring-boot-starter-parent:pom:3.5.16 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org: Try again and 'parent.relativePath' points at no local POM @ line 4, column 10: Unknown host repo.maven.apache.org: Try again -> [Help 2]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+[ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
+The command '/bin/sh -c mvn -q verify' returned a non-zero code: 1

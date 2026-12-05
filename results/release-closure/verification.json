@@ -1,0 +1,368 @@
+{
+  "schema": "AMME_RELEASE_CLOSURE_VERIFICATION_V1",
+  "recordedAtUtc": "2026-12-05T03:46:20.072534+00:00",
+  "startingReviewedRevision": "68fe3c55d95f361abedfcca820cda12eb0d8ac44",
+  "testedApplicationSourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+  "testedCheckout": "/tmp/amme-release-r2-checkout",
+  "testedBranch": "detached at source checkpoint",
+  "environment": {
+    "os": "Linux x86_64",
+    "logicalProcessors": 12,
+    "java": "21.0.12.1+1-LTS",
+    "mavenWrapper": "3.9.11",
+    "node": "26.13.1",
+    "npm": "12.2.3",
+    "docker": "29.10.1",
+    "compose": "5.8.1",
+    "heap": "512 MiB",
+    "cacheConditions": "Maven artifacts warm; detached target/build output initially clean."
+  },
+  "overall": "PASS_WITH_LIMITATIONS",
+  "checks": [
+    {
+      "checkId": "clean-build-output",
+      "command": "make clean",
+      "workingDirectory": "/tmp/amme-release-r2-checkout",
+      "exitCode": 0,
+      "elapsedSeconds": 1.135,
+      "status": "PASS",
+      "evidence": "results/release-closure/logs/make-clean.log",
+      "limitation": "Detached build output clean; Maven wrapper and dependency cache were warm.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "sample-cold-source-warm-dependencies",
+      "command": "make run",
+      "workingDirectory": "/tmp/amme-release-r2-checkout",
+      "exitCode": 0,
+      "elapsedSeconds": 3.408,
+      "status": "PASS",
+      "evidence": "results/release-closure/logs/make-run-cold.log",
+      "limitation": "Cold build directory/source compile; Maven wrapper and dependencies were already cached. Not an empty-cache measurement.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "sample-warm",
+      "command": "make run",
+      "workingDirectory": "/tmp/amme-release-r2-checkout",
+      "exitCode": 0,
+      "elapsedSeconds": 2.035,
+      "status": "PASS",
+      "evidence": "results/release-closure/logs/make-run-warm.log",
+      "limitation": "Promoted preset, critical invariants and deterministic replay reported true.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "java-maven-junit-jqwik",
+      "command": "make test",
+      "workingDirectory": "/tmp/amme-release-r2-checkout",
+      "exitCode": 0,
+      "elapsedSeconds": 7.886,
+      "status": "PASS",
+      "evidence": "results/release-closure/logs/make-test-clean-checkout.log",
+      "limitation": "86 test methods, 0 failures/errors/skips; five jqwik properties, 890 generated checks; submission checker 754/800.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "benchmark",
+      "command": "make benchmark",
+      "workingDirectory": "/tmp/amme-release-r2-checkout",
+      "exitCode": 0,
+      "elapsedSeconds": 13.351,
+      "status": "PASS",
+      "evidence": "results/release-closure/logs/make-benchmark.log",
+      "limitation": "Synthetic development benchmark output went to ignored runs/benchmark.json.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "charts",
+      "command": "make charts",
+      "workingDirectory": "/tmp/amme-release-r2-checkout",
+      "exitCode": 0,
+      "elapsedSeconds": 8.32,
+      "status": "PASS",
+      "evidence": "results/release-closure/logs/make-charts.log",
+      "limitation": "Charts and summary generated from local benchmark under ignored runs/charts/.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "dashboard-clean-install",
+      "command": "npm ci",
+      "workingDirectory": "/tmp/amme-release-r2-checkout/dashboard",
+      "exitCode": 0,
+      "elapsedSeconds": 3.78,
+      "status": "PASS",
+      "evidence": "results/release-closure/logs/npm-ci.log",
+      "limitation": "Pinned lockfile dependencies; audit reported zero vulnerabilities.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "dashboard-unit-tests",
+      "command": "npm test",
+      "workingDirectory": "/tmp/amme-release-r2-checkout/dashboard",
+      "exitCode": 0,
+      "elapsedSeconds": 0.278,
+      "status": "PASS",
+      "evidence": "results/release-closure/logs/npm-test.log",
+      "limitation": "6 tests passed.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "dashboard-typescript",
+      "command": "npm run typecheck",
+      "workingDirectory": "/tmp/amme-release-r2-checkout/dashboard",
+      "exitCode": 0,
+      "elapsedSeconds": 2.612,
+      "status": "PASS",
+      "evidence": "results/release-closure/logs/npm-typecheck.log",
+      "limitation": "Run sequentially after dependency install; initial overlapping Next generation is not counted.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "dashboard-production-build",
+      "command": "npm run build",
+      "workingDirectory": "/tmp/amme-release-r2-checkout/dashboard",
+      "exitCode": 0,
+      "elapsedSeconds": 15.897,
+      "status": "PASS",
+      "evidence": "results/release-closure/logs/npm-build.log",
+      "limitation": "Next.js 16.5.0 production build.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "docker-engine-default-bridge",
+      "command": "docker build -f Dockerfile -t amme-r2-final-engine .",
+      "workingDirectory": "/tmp/amme-release-r2-checkout",
+      "exitCode": 1,
+      "elapsedSeconds": null,
+      "status": "BLOCKED",
+      "evidence": "results/release-closure/logs/docker-compose-bridge-failure.log",
+      "limitation": "Builder DNS could not resolve repo.maven.apache.org; supported host-network retry passed.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "docker-engine-host-network",
+      "command": "docker build --network=host -f Dockerfile -t amme-r2-final-engine .",
+      "workingDirectory": "/tmp/amme-release-r2-checkout",
+      "exitCode": 0,
+      "elapsedSeconds": 53.08,
+      "status": "PASS",
+      "evidence": "results/release-closure/logs/docker-engine-host-network-build.log",
+      "limitation": "Image build ran Maven verify successfully.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "docker-dashboard-host-network",
+      "command": "docker build --network=host -f dashboard/Dockerfile -t amme-r2-final-dashboard dashboard",
+      "workingDirectory": "/tmp/amme-release-r2-checkout",
+      "exitCode": 0,
+      "elapsedSeconds": 27.973,
+      "status": "PASS",
+      "evidence": "results/release-closure/logs/docker-dashboard-host-network-build.log",
+      "limitation": "Production frontend image built.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "compose-start-health-http",
+      "command": "docker compose up --no-build -d",
+      "workingDirectory": "/tmp/amme-release-r2-checkout",
+      "exitCode": 0,
+      "elapsedSeconds": 6.347,
+      "status": "PASS",
+      "evidence": "results/release-closure/logs/compose-start.log",
+      "limitation": "Isolated ports; engine health endpoint and dashboard HTTP 200 verified; stack then stopped.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "browser-seven-view-workflows",
+      "command": "node dashboard/tests/phase3-container-qa.mjs",
+      "workingDirectory": "/tmp/amme-release-r2-checkout",
+      "exitCode": 0,
+      "elapsedSeconds": 16.987,
+      "status": "PASS",
+      "evidence": "results/release-closure/clean-checkout-browser-qa.json",
+      "limitation": "19 workflows; seven views; responsive 375/768; REST/SSE; no console errors; zero automated axe violations.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "historical-artifact-preservation",
+      "command": "sha256 compare against results/release-closure/baseline-manifest.json",
+      "workingDirectory": "/tmp/amme-release-r2-checkout",
+      "exitCode": 0,
+      "elapsedSeconds": null,
+      "status": "PASS",
+      "evidence": "results/release-closure/baseline-manifest.json",
+      "limitation": "All 12 baseline historical evidence hashes compared after ordinary run/test/benchmark/chart commands.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "clean-checkout-tracked-state",
+      "command": "git status --porcelain",
+      "workingDirectory": "/tmp/amme-release-r2-checkout",
+      "exitCode": 0,
+      "elapsedSeconds": null,
+      "status": "PASS",
+      "evidence": "results/release-closure/logs/make-clean.log",
+      "limitation": "Tracked working tree remained clean after commands; ignored build/run output only.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "submission-checker",
+      "command": "python3 scripts/check_submission.py",
+      "workingDirectory": "/tmp/amme-release-r2-checkout",
+      "exitCode": 0,
+      "elapsedSeconds": null,
+      "status": "PASS",
+      "evidence": "results/release-closure/logs/make-test-clean-checkout.log",
+      "limitation": "754/800 words, all eight sections and required header fields present.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "independent-reviewer-test-zip",
+      "command": "inspect AMME-independent-audit-tests.zip if supplied",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "exitCode": null,
+      "elapsedSeconds": null,
+      "status": "NOT_RUN",
+      "evidence": null,
+      "limitation": "The optional archive was not present in the supplied workspace/Downloads; no substitute harness was fabricated.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    },
+    {
+      "checkId": "final-seed-rerun",
+      "command": "none by design",
+      "workingDirectory": "/home/aayushdwivedi/Projects/AMME",
+      "exitCode": null,
+      "elapsedSeconds": null,
+      "status": "NOT_APPLICABLE",
+      "evidence": null,
+      "limitation": "Held-out final seeds are consumed and were not rerun.",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "environment": "see environment"
+    }
+  ],
+  "testTotals": {
+    "javaTestMethods": 86,
+    "javaFailures": 0,
+    "javaErrors": 0,
+    "javaSkipped": 0,
+    "jqwikProperties": 5,
+    "jqwikGeneratedChecks": 890,
+    "frontendTests": 6,
+    "browserWorkflows": 19,
+    "browserViews": 7,
+    "axeViolations": 0,
+    "consoleErrors": 0
+  },
+  "coldWarm": {
+    "sourceCompileColdWithWarmDependenciesSeconds": 3.408,
+    "warmSampleSeconds": 2.035,
+    "emptyMavenCacheMeasured": false,
+    "within180Seconds": true
+  },
+  "historicalArtifactChecks": [
+    {
+      "path": "results/benchmark.json",
+      "expectedSha256": "72ac0feeb1862a2708ed521857b25608f828ac4154bdeb7c2f7797b885fe19f1",
+      "actualSha256": "72ac0feeb1862a2708ed521857b25608f828ac4154bdeb7c2f7797b885fe19f1",
+      "status": "PASS"
+    },
+    {
+      "path": "results/calibration.json",
+      "expectedSha256": "e84612a135b557600921debe71da9e0098834fd3adddaf37f9c1c27f5dedb5cd",
+      "actualSha256": "e84612a135b557600921debe71da9e0098834fd3adddaf37f9c1c27f5dedb5cd",
+      "status": "PASS"
+    },
+    {
+      "path": "results/strategy-summary.csv",
+      "expectedSha256": "a76e093facfa44ad271f58ec6eb44bc381732abfe8085769ba730c34a661dcce",
+      "actualSha256": "a76e093facfa44ad271f58ec6eb44bc381732abfe8085769ba730c34a661dcce",
+      "status": "PASS"
+    },
+    {
+      "path": "results/verification.json",
+      "expectedSha256": "fde740b834227ab77dbb26348fac9017bcb60c2e1f5dd0845ded1919c77982be",
+      "actualSha256": "fde740b834227ab77dbb26348fac9017bcb60c2e1f5dd0845ded1919c77982be",
+      "status": "PASS"
+    },
+    {
+      "path": "results/stress.json",
+      "expectedSha256": "0d29d8e4e9d42943d9c75b2e6e97c74e5db836d52e9ab7450aeb5003bb7d1f35",
+      "actualSha256": "0d29d8e4e9d42943d9c75b2e6e97c74e5db836d52e9ab7450aeb5003bb7d1f35",
+      "status": "PASS"
+    },
+    {
+      "path": "results/phase2/completion/verification.json",
+      "expectedSha256": "cc95f82a96d030b2971fb2294a6e0b98ab7e8f034b6fb35757f5e0da19161daa",
+      "actualSha256": "cc95f82a96d030b2971fb2294a6e0b98ab7e8f034b6fb35757f5e0da19161daa",
+      "status": "PASS"
+    },
+    {
+      "path": "results/phase3/verification.json",
+      "expectedSha256": "a9fb39fb4b2fdc38d8431813fdbf59907b7be0ed63073daa6a5135094ad02ef3",
+      "actualSha256": "a9fb39fb4b2fdc38d8431813fdbf59907b7be0ed63073daa6a5135094ad02ef3",
+      "status": "PASS"
+    },
+    {
+      "path": "results/phase3/validation/frozen-manifest.json",
+      "expectedSha256": "bc1c708898805f92a92b16364855ae444b7d0d17dfabfa2bc0c25cecf75539d2",
+      "actualSha256": "bc1c708898805f92a92b16364855ae444b7d0d17dfabfa2bc0c25cecf75539d2",
+      "status": "PASS"
+    },
+    {
+      "path": "results/phase3/validation/selection-decision.json",
+      "expectedSha256": "d5d5a81bf8d3b8417e1c4a544c34f6f1cdb44abc3477cbbfabe9a945369b1c7d",
+      "actualSha256": "d5d5a81bf8d3b8417e1c4a544c34f6f1cdb44abc3477cbbfabe9a945369b1c7d",
+      "status": "PASS"
+    },
+    {
+      "path": "results/phase3/final/frozen-manifest.json",
+      "expectedSha256": "289eb42d07efb6ded251eed1d274b8b0ad24f170220f9c504586259ee92e435e",
+      "actualSha256": "289eb42d07efb6ded251eed1d274b8b0ad24f170220f9c504586259ee92e435e",
+      "status": "PASS"
+    },
+    {
+      "path": "results/phase3/final/decision.json",
+      "expectedSha256": "954f1499cbbf17b1f1c1bc5089f5bbeca6f48cfdb3c499b916857243e50e817e",
+      "actualSha256": "954f1499cbbf17b1f1c1bc5089f5bbeca6f48cfdb3c499b916857243e50e817e",
+      "status": "PASS"
+    },
+    {
+      "path": "results/phase3/final/paired-differences.csv",
+      "expectedSha256": "d04c6e38abd9c71e7f572908e252a404d7b94d901dad60b628225eae1327d263",
+      "actualSha256": "d04c6e38abd9c71e7f572908e252a404d7b94d901dad60b628225eae1327d263",
+      "status": "PASS"
+    }
+  ],
+  "finalSeeds": {
+    "range": "30001-30100",
+    "rerun": false,
+    "reason": "one-shot data consumed; strict no-rerun instruction"
+  },
+  "externalLimitations": [
+    "Official tournament protocol and compatibility unavailable",
+    "Coordinator deadline/timezone unconfirmed",
+    "No remote push or official submission",
+    "Manual screen-reader and prior visual-regression baseline not performed",
+    "Independent reviewer ZIP absent"
+  ]
+}

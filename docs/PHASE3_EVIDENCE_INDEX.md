@@ -37,7 +37,7 @@ Evidence is organized by source revision and experiment. The original Phase I an
 - Latest browser report and screenshots: `results/phase3/phase3-final-browser-qa.json`, `results/phase3/phase3-final-views/`.
 - Seven previous dashboard views and Phase II screenshots remain under their original directories; they are historical and not overwritten.
 - Task state: `results/phase3/task-status.json` and [`PHASE3_TASK_TRACKER.md`](PHASE3_TASK_TRACKER.md).
-- Final commit, archive paths and checksums: [`PHASE3_HANDOFF.md`](PHASE3_HANDOFF.md), `AMME-Final-Archive-Verification.json`.
+- Final commit, archive paths and checksums: [`PHASE3_HANDOFF.md`](PHASE3_HANDOFF.md), `AMME-Final-Archive-Verification-R2.json`.
 
 ## Reproduction and interpretation
 

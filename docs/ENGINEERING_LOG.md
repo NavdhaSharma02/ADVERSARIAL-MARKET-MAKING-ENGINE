@@ -100,3 +100,12 @@ During final review of `results/phase3/verification.json`, an array-index edit h
 - The independent reviewer test ZIP named in the request was absent from the workspace and Downloads; that optional harness was not run. Clean detached-checkout verification and final archives remain for the next entry.
 
 **Remaining:** Complete unit/table browser regressions, full Java/frontend/container/browser checks, clean-checkout command/hash preservation, update current docs and task state, verify no held-out final rerun, commit only intentional files, and create R2 archives. No independent-audit ZIP was found in repository or Downloads during initial search.
+
+## 2026-12-05 — Release closure verification and packaging
+
+- **Source checkpoint:** `01d81a0e50b357cd3b87c648ad60f20855f15af2`, detached from the corrected application commit. Starting reviewed R3 source: `68fe3c55d95f361abedfcca820cda12eb0d8ac44`.
+- **Work performed:** Prepared a detached checkout, ran ordinary sample/test/benchmark/chart commands, npm install/tests/typecheck/production build, both Docker images, Compose health/HTTP checks, and actual seven-view browser QA. Wrote the machine-readable command record and synchronized the release tracker. No Java or dashboard application code changed in this closure step.
+- **Observed results:** 86 Java test methods, zero failures/errors/skips, five jqwik properties and 890 generated checks; frontend tests 6/6; browser QA 19 workflows, seven views, zero browser console errors and zero axe violations. First source build with warm Maven dependencies: 3.408 seconds; warm sample: 2.035 seconds; tests 7.886 seconds; benchmark 13.351 seconds; charts 8.320 seconds. All are recorded with logs under `results/release-closure/`.
+- **Container/network issue:** The clean-checkout bridge builder could not resolve Maven Central. Retrying the same pinned engine and frontend Docker builds with host networking passed; Compose health, dashboard HTTP 200, and Playwright passed. The initial failure and supported retry logs are preserved.
+- **Evidence integrity:** All 12 historical hashes matched after ordinary commands; detached tracked status remained clean. The one-shot final seed set was not run again. Independent audit ZIP not supplied. Manual screen-reader and prior visual baseline checks remain unperformed.
+- **Remaining release work at this entry:** Commit the synchronized records, generate distinct Complete-R2 and Review-R2 ZIP files, verify manifests/checksums and bundle, then update external archive metadata. No push or official submission.

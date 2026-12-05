@@ -1,35 +1,45 @@
 # Release closure verification
 
-This is the current correction-cycle verification record; older `PHASE2_*` and Phase III records retain the revision and scope for which they were created. The authoritative machine-readable record is [`results/release-closure/verification.json`](../results/release-closure/verification.json). The sample output is local-only under ignored `runs/` and the sample configuration is `configs/sample.json`.
+This is the current correction-cycle record. The tested application source is `01d81a0e50b357cd3b87c648ad60f20855f15af2`, a detached checkout based on reviewed revision `68fe3c55d95f361abedfcca820cda12eb0d8ac44`. Per-command machine records, including environment, exit status, time, evidence and limitations, are in [`results/release-closure/verification.json`](../results/release-closure/verification.json). This documentation update does not change application code.
 
-## Commands run in the correction workspace
+## Clean detached checkout
 
-| Check | Command / environment | Result |
-|---|---|---|
-| Full Java suite and submission checker | `time make test`; Java 21.0.12.1+1, Maven Wrapper 3.9.11 | PASS; 86 tests, 0 failures/errors/skips; five jqwik properties, 890 generated checks; submission checker 753/800 words. |
-| Promoted replay parity | Included in `PromotedStrategyPresetTest` | PASS; default and explicit promoted outputs match; promoted −2,856 cents/505 units; generic −3,076 cents/1,234 units. |
-| Release scenario matrix | `PromotedReleaseAuditTest` within `make test` | PASS; 16 configurations across both market models, four regimes, ± trend, increased latency and fees; deterministic repeat and invariants checked; emergency stop checked. |
-| Dashboard unit tests | `npm test` in `dashboard/` | PASS; 6/6. |
-| TypeScript | `npm run typecheck` after production build completed | PASS. An earlier concurrent build/typecheck attempt raced over `.next/types`; it was rerun sequentially and passed. |
-| Production dashboard build | `npm run build` in `dashboard/` | PASS; Next.js 16.5.0 production build. |
-| Sample evaluation | `time make run` | PASS; 2,000 steps, invariant flag true, deterministic replay true, effective promoted config reported; 4.09 seconds with compiled dependencies. |
-| Benchmark | `time make benchmark` | PASS; synthetic development benchmark saved under ignored `runs/benchmark.json`; 15.89 seconds. Historical `results/benchmark.json` unchanged. |
-| Charts | `time make charts` | PASS; charts generated under ignored `runs/charts/`; 5.28 seconds using pinned local plotting environment. |
-| Docker | `docker compose up --build -d` | Both images built. Default ports were occupied, so runtime was repeated on ports 18088/13006; engine healthy and dashboard HTTP 200. Stack then shut down. |
-| Browser QA | `dashboard/tests/phase3-container-qa.mjs`, Playwright Chromium, Compose on ports 18088/13006 | PASS; 19 workflow checks, 7 views, responsive 375/768, REST/SSE, reset/default/custom config, pause/resume/stop, replay/export/comparison and disconnect state; no console errors; zero axe violations. Screenshots in `results/release-closure/browser-screenshots/`. |
-| Submission structure/word count | `python3 scripts/check_submission.py` | PASS; 753/800 words and all required sections/header fields. |
-| Historical evidence preservation | SHA-256 comparison against `baseline-manifest.json` | PASS; 12 recorded historical artifact hashes matched after sample, test, benchmark and chart commands. |
-| Independent reviewer ZIP | Search of supplied attachment and `~/Downloads` | BLOCKED / NOT_RUN; `AMME-independent-audit-tests.zip` was not present. No test harness was fabricated. |
+The checkout was created at `/tmp/amme-release-r2-checkout`. Java was 21.0.12.1+1-LTS with Maven Wrapper 3.9.11; Node was 26.13.1 with npm 12.2.3; Docker was 29.10.1 with Compose 5.8.1. The host was Linux x86_64 with 12 logical CPUs and a 512 MiB Java heap. Maven artifacts were cached, while the detached target/build output was clean. Therefore the first sample is a cold source/build-directory run with warm dependencies, not an empty Maven-cache measurement.
 
-The browser QA first exposed two QA-script assumptions: a label selector was too strict and case-sensitive text checks assumed mixed-case table headings. The selectors/assertions were corrected; the complete final workflow passed. The actual product DOM showed the frozen queue option and the saved Phase III results. See `AI_ASSISTANCE_LOG.md` for the audit trail.
+| Command | Exit | Elapsed | Result/evidence |
+|---|---:|---:|---|
+| `make clean` | 0 | 1.135 s | Fresh ignored build output removed; `logs/make-clean.log` |
+| `make run` (first source build) | 0 | 3.408 s | Promoted preset; invariants and deterministic replay true; `logs/make-run-cold.log` |
+| `make run` (warm) | 0 | 2.035 s | Same sample; `logs/make-run-warm.log` |
+| `make test` | 0 | 7.886 s | 86 test methods, 0 failures/errors/skips; 5 jqwik properties, 890 generated checks; `logs/make-test-clean-checkout.log` |
+| `make benchmark` | 0 | 13.351 s | Actual synthetic benchmark written to ignored `runs/benchmark.json`; `logs/make-benchmark.log` |
+| `make charts` | 0 | 8.320 s | Charts generated under ignored `runs/charts/`; `logs/make-charts.log` |
+| `npm ci` | 0 | 3.780 s | Lockfile install, zero reported vulnerabilities; `logs/npm-ci.log` |
+| `npm test` | 0 | 0.278 s | 6/6 passed; `logs/npm-test.log` |
+| `npm run typecheck` | 0 | 2.612 s | Sequential typecheck; `logs/npm-typecheck.log` |
+| `npm run build` | 0 | 15.897 s | Next.js 16.5.0 production build; `logs/npm-build.log` |
 
-## Clean-checkout acceptance
+The clean-checkout sample is well below the Yubi three-minute limit. It uses local synthetic input and requires no credentials or external market data. No empty Maven dependency-cache timing is claimed for this source revision.
 
-The clean detached checkout check is recorded in `results/release-closure/verification.json` with the release source SHA, baseline `git status --porcelain`, `make run`, `make test`, `make benchmark`, post-run status and historical artifact hashes. Cold-source/warm-dependency and warm repeat timings are reported separately. Do not infer an empty Maven-cache result from a warm dependency cache.
+## Docker and browser
 
-## Unperformed and external
+The clean-checkout default bridge build failed because its builder could not resolve `repo.maven.apache.org`; the exact failure is preserved in `logs/docker-compose-bridge-failure.log`. Retrying the existing images with host networking succeeded: engine image build (53.080 s, including Maven verification) and dashboard image build (27.973 s). Compose started on isolated ports in 6.347 s; engine health passed and dashboard returned HTTP 200. The stack was stopped. Logs: `docker-engine-host-network-build.log`, `docker-dashboard-host-network-build.log`, `compose-start.log`, and `compose-down.log`.
 
-- No Phase III final seed was rerun; the frozen final range has already been consumed once.
-- No manual screen-reader or visual-regression baseline review was performed.
-- No official Yubi protocol, tournament credentials, deadline/timezone confirmation or remote reviewer access was available.
-- `make verify-release` is retired; `scripts/final_verify.py` prints a non-writing retirement notice and exits 2. This is intentional, not a failed current verification command.
+Playwright Chromium QA against the actual container stack passed 19 workflows across all seven views in 16.987 s. It covered REST/SSE, promoted defaults, custom/reset config, pause/resume/stop, replay, comparison, export, disconnect, and 375/768px layouts. Browser console errors: 0; automated axe violations: 0. The report and new actual screenshots are under `results/release-closure/clean-checkout-browser-qa.json` and `clean-checkout-screenshots/`. A manual screen-reader review and a visual-regression comparison against a prior baseline were not performed.
+
+## Historical evidence and final-seed protection
+
+All 12 SHA-256 values in `results/release-closure/baseline-manifest.json` matched after the ordinary sample, test, benchmark and chart commands. The detached checkout's tracked status remained clean; generated output was ignored. The captured blank porcelain output is in `results/release-closure/clean-checkout-status.json`. Current hashes are repeated in `verification.json`. No Phase III held-out final seed was rerun; the one-shot dataset remains consumed and unchanged.
+
+## Preset and financial regression evidence
+
+`PromotedStrategyPresetTest` matches the frozen manifest field-for-field. On the recorded seed-42, 2,000-step synthetic configuration, application-default and explicit promoted configuration both produce −2,856 cents and 505 filled units; explicit generic parameters produce −3,076 cents and 1,234 units. This sample parity is a configuration regression, not a profitability estimate. Six frontend tests cover doubled-cent conversion, missing values and candidate selection. The original raw Phase III validation/final records remain byte-identical after lossless decompression using `results/phase3/evidence/release-closure/manifest.json`.
+
+## Not run or limited
+
+- The optional external `AMME-independent-audit-tests.zip` was not present, so that independent harness is `NOT_RUN`.
+- The old `make verify-release` target is intentionally retired. Its script emits a non-writing retirement notice and exits nonzero; it is not a current verification command.
+- No final-seed rerun, official tournament adapter test, remote push or official submission was performed.
+- The dashboard's accessibility scan is automated evidence only, not a formal accessibility certification.
+
+The task-level status vocabulary and dispositions are in [`RELEASE_CLOSURE_TRACKER.md`](RELEASE_CLOSURE_TRACKER.md) and [`results/release-closure/task-status.json`](../results/release-closure/task-status.json).

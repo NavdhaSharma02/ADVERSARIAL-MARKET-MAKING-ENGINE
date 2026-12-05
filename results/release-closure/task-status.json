@@ -1,0 +1,124 @@
+{
+  "schema": "AMME_RELEASE_CLOSURE_TASK_STATUS_V1",
+  "baselineRevision": "68fe3c55d95f361abedfcca820cda12eb0d8ac44",
+  "testedSourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+  "tasks": [
+    {
+      "taskId": "FIX-01",
+      "status": "PASS",
+      "title": "Promoted preset and default wiring",
+      "filesChangedOrEvidence": "PromotedStrategyPreset.java; CLI, simulator, API, dashboard; parity evidence",
+      "testsOrChecks": "PromotedStrategyPresetTest, API test; exact sample replay",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "remainingLimitation": "No final seeds rerun; independent reviewer ZIP unavailable."
+    },
+    {
+      "taskId": "FIX-02",
+      "status": "PASS",
+      "title": "Doubled-cent conversion and missing-data semantics",
+      "filesChangedOrEvidence": "PhaseTwoPanels.tsx; frontend tests",
+      "testsOrChecks": "6 dashboard tests; 800 doubled cents fixture yields 4 cents/unit",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "remainingLimitation": "No archived financial data modified."
+    },
+    {
+      "taskId": "FIX-03",
+      "status": "PASS",
+      "title": "Total versus normal-scenario quantity labels",
+      "filesChangedOrEvidence": "README, dashboard Analytics and current reports",
+      "testsOrChecks": "Decision JSON cross-check; browser Analytics",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "remainingLimitation": "Synthetic participation only."
+    },
+    {
+      "taskId": "FIX-04",
+      "status": "PASS",
+      "title": "Candidate labels and selected-row key normalization",
+      "filesChangedOrEvidence": "dashboard/app/page.tsx; dashboard tests",
+      "testsOrChecks": "Selected-row unit test and browser workflow",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "remainingLimitation": "Promotion applies only to frozen candidate configuration."
+    },
+    {
+      "taskId": "FIX-05",
+      "status": "PASS",
+      "title": "Ordinary commands write under ignored runs/; obsolete verifier retired",
+      "filesChangedOrEvidence": "Makefile, scripts/chart_results.py, scripts/final_verify.py, .gitignore",
+      "testsOrChecks": "Clean-checkout run/test/benchmark/charts; 12 hashes unchanged",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "remainingLimitation": "make verify-release deliberately retired, not run."
+    },
+    {
+      "taskId": "FIX-06",
+      "status": "PASS",
+      "title": "Raw Phase III evidence losslessly compressed and indexed",
+      "filesChangedOrEvidence": "results/phase3/evidence/release-closure/; evidence index",
+      "testsOrChecks": "Raw and compressed SHA-256, byte/count manifests",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "remainingLimitation": "Payload is committed in source package; no public hosting claimed."
+    },
+    {
+      "taskId": "FIX-07",
+      "status": "PASS",
+      "title": "Eight-section submission, measured metrics and AI disclosure",
+      "filesChangedOrEvidence": "SUBMISSION.md; checker",
+      "testsOrChecks": "754/800 words, checker success",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "remainingLimitation": "Final SHA provided externally after commit; owner handles submission."
+    },
+    {
+      "taskId": "FIX-08",
+      "status": "PARTIAL",
+      "title": "Existing tests and targeted regressions pass",
+      "filesChangedOrEvidence": "Java/JUnit/jqwik, frontend, browser test suites",
+      "testsOrChecks": "86 Java, 890 generated, 6 frontend, 19 browser workflows",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "remainingLimitation": "Separate independent audit-test ZIP was not supplied, so that optional harness is NOT_RUN."
+    },
+    {
+      "taskId": "FIX-09",
+      "status": "PASS",
+      "title": "Actual Compose startup and seven-view browser QA",
+      "filesChangedOrEvidence": "Dockerfiles, Compose, Playwright report/screenshots",
+      "testsOrChecks": "Host-network image builds, API health, dashboard HTTP200, 19 workflows",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "remainingLimitation": "Manual screen-reader and visual-regression baseline not performed."
+    },
+    {
+      "taskId": "FIX-10",
+      "status": "PASS",
+      "title": "Clean-checkout ordinary commands reproducible and non-destructive",
+      "filesChangedOrEvidence": "release verification logs and hashes",
+      "testsOrChecks": "make run/test/benchmark/charts; clean tracked status; 12 hashes unchanged",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "remainingLimitation": "Cold source build used warm Maven dependency cache; empty-cache cold time not claimed."
+    },
+    {
+      "taskId": "FIX-11",
+      "status": "PASS",
+      "title": "Current docs/logs synchronized; historical scopes labelled",
+      "filesChangedOrEvidence": "README, SUBMISSION, docs, task tracker, engineering and AI logs",
+      "testsOrChecks": "Submission check; evidence consistency and final docs review",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "remainingLimitation": "Some checkpoint reports retain historical claims with explicit scope labels."
+    },
+    {
+      "taskId": "FIX-12",
+      "status": "PASS",
+      "title": "Local assessment compliance audited; external items isolated",
+      "filesChangedOrEvidence": "Assessment PDF, matrix, final audit",
+      "testsOrChecks": "PDF present/hash identified; 8 sections/754 words; one-command under 180s",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "remainingLimitation": "Official protocol, deadline, repository access and submission remain external."
+    },
+    {
+      "taskId": "FIX-13",
+      "status": "CONDITIONALLY_WITHHELD",
+      "title": "Final commit and R2 archives are generated after source commit",
+      "filesChangedOrEvidence": "R2 archives plus external verification metadata",
+      "testsOrChecks": "ZIP CRC, per-payload checksums, archive SHA, Git bundle verification",
+      "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+      "remainingLimitation": "Will be changed to PASS only after package generation and verification complete."
+    }
+  ]
+}

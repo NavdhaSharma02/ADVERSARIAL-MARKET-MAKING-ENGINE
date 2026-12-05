@@ -1,6 +1,6 @@
 # Final independent and integration audit
 
-> This document preserves audits made at earlier R3/Phase II checkpoints. Current correction findings, their dispositions and latest test evidence are in `RELEASE_CLOSURE_TRACKER.md` and `RELEASE_CLOSURE_VERIFICATION.md`; older test totals and “final seeds unused” statements are historical, not current.
+> This document preserves audits made at earlier R3/Phase II checkpoints. Current correction findings, their dispositions and latest test evidence are in `RELEASE_CLOSURE_TRACKER.md`, `RELEASE_CLOSURE_VERIFICATION.md`, and `results/release-closure/verification.json`; the Phase I/R3/Phase II tables below preserve their original checkpoint scope. “Final seeds unused” statements are historical and do not describe Phase III.
 
 > Phase II continuation: see [continuation guide](PHASE2_CONTINUATION.md), [task tracker](PHASE2_TASK_TRACKER.md) and [verification](PHASE2_VERIFICATION.md) for newer implementation and evidence. Earlier measurements below retain their original scope.
 
@@ -107,4 +107,22 @@ Remaining limitations: post-commit clean checkout/hash preservation and packagin
 
 ## Final correction-cycle disposition — 2026-12-05
 
-This section supersedes the preceding “post-commit clean checkout/hash preservation and packaging must be verified” statement once the final verification record is complete. `PromotedStrategyPreset` now matches the frozen manifest field-for-field; default and explicit promoted sample outputs are equal, while generic defaults remain unchanged. Corrected dashboard units, labels, candidate highlighting and non-destructive result paths have targeted regressions. The latest suite is 86 Java/JUnit tests with five jqwik properties/890 generated checks; frontend 6/6, typecheck/build, healthy Compose startup and 19 browser checks all pass. The independent audit test ZIP was not supplied and remains not run. Final source SHA, isolated clean-checkout acceptance and R2 package checksums are the authority in the latest release metadata, not checkpoint values above.
+This section supersedes the preceding “post-commit clean checkout/hash preservation and packaging must be verified” statement. The final verification record and R2 package record are complete. `PromotedStrategyPreset` now matches the frozen manifest field-for-field; default and explicit promoted sample outputs are equal, while generic defaults remain unchanged. Corrected dashboard units, labels, candidate highlighting and non-destructive result paths have targeted regressions. The latest suite is 86 Java/JUnit tests with five jqwik properties/890 generated checks; frontend 6/6, typecheck/build, healthy Compose startup and 19 browser checks all pass. The detached clean checkout remained tracked-clean after ordinary commands and 12 historical SHA-256 values matched. The independent audit test ZIP was not supplied and remains NOT_RUN. The final reviewable SHA, isolated clean-checkout acceptance and R2 package checksums are in the external archive verification metadata, not checkpoint values above.
+
+## Current release-correction findings and disposition
+
+The table below is the authoritative closure disposition at the correction checkpoint. Machine-readable entries are in `results/release-closure/task-status.json`; exact test evidence and limitations are in `results/release-closure/verification.json`.
+
+| Finding | Current disposition | Evidence |
+|---|---|---|
+| Default selected ADAPTIVE_V2 differed from frozen promoted config | Fixed; PASS | Preset parity test and default/explicit complete simulation replay match, frozen field-by-field manifest comparison |
+| Doubled-cent dashboard units and unavailable metrics | Fixed; PASS | Six frontend tests, unit fixture and actual browser analytics workflow |
+| Total versus normal quantity wording and strategy highlight casing | Fixed; PASS | Decision JSON comparison, UI regression and browser workflow |
+| Ordinary commands risked overwriting frozen evidence | Fixed; PASS | Clean detached checkout run/test/benchmark/charts; all 12 historical hashes match and checkout porcelain is empty |
+| Reviewer access to raw Phase III records | Fixed locally; PASS | Lossless compressed copies, raw/compressed checksums and manifest |
+| Submission coverage and AI disclosure | PASS locally | Original assessment PDF present; checker confirms 754/800 words and all eight sections |
+| Application regressions and connected dashboard | PASS locally | 86 Java tests, 890 generated checks, 6 frontend tests, 19 Playwright workflows; all seven views; Compose health and HTTP 200 |
+| Independent test ZIP requested conditionally | NOT_RUN | The separately named archive was not supplied; no synthetic substitute was claimed |
+| Archive verification and final local commit | See current external R2 archive record | Complete and review archives are verified after final commit; no push or submission |
+
+The promoted Phase III candidate remains relative to the tested synthetic control only. Its absolute exogenous P&L remains negative. The one-shot final seed records were not rerun. Tournament protocol, coordinator deadline/timezone, remote access and official submission remain external.

@@ -1,0 +1,9 @@
+{
+  "sourceRevision": "01d81a0e50b357cd3b87c648ad60f20855f15af2",
+  "command": "git status --porcelain",
+  "workingDirectory": "/tmp/amme-release-r2-checkout",
+  "capturedAtUtc": "2026-12-05T03:46:20.034620+00:00",
+  "stdout": "",
+  "trackedWorkingTreeClean": true,
+  "note": "A blank porcelain output means no tracked or untracked non-ignored changes; ignored target, runs and dashboard build outputs are excluded."
+}

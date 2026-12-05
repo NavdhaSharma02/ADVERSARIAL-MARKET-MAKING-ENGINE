@@ -1,0 +1,517 @@
+source scripts/env.sh; ./mvnw -q -Dmaven.test.skip=true compile exec:java -Dexec.mainClass=com.marketmaker.application.EvaluationCli -Dexec.args="sample runs/sample.json"
+{
+  "environment" : {
+    "java" : "21.0.12.1+1-LTS",
+    "vm" : "OpenJDK 64-Bit Server VM",
+    "os" : "Linux 7.3.6-3-cachyos",
+    "arch" : "amd64",
+    "processors" : 12,
+    "maxHeapBytes" : 536870912,
+    "timestampUtc" : "2026-12-05T03:02:37.458987577Z",
+    "input" : "SYNTHETIC; integer cents; no real-world return or annualization claim"
+  },
+  "config" : {
+    "seed" : 42,
+    "steps" : 2000,
+    "strategy" : "ADAPTIVE_V2",
+    "regime" : "MIXED",
+    "latencySteps" : 2,
+    "feeBps" : 1,
+    "volatility" : 2.0,
+    "liquidity" : 30,
+    "defenseEnabled" : true
+  },
+  "strategyPreset" : "PHASE3_PROMOTED_ADAPTIVE_V2",
+  "effectiveAdaptiveV2" : {
+    "betaW" : 1.0,
+    "betaU" : 0.0,
+    "inventoryCoefficient" : 0.24,
+    "volatilityCoefficient" : 1.5,
+    "latencyCoefficient" : 0.2,
+    "defenseCoefficient" : 12.0,
+    "minHalfSpread" : 4.0,
+    "maxHalfSpread" : 100.0,
+    "baseQuantity" : 3
+  },
+  "effectiveStrategyOptions" : {
+    "inventorySkew" : true,
+    "volatilitySpread" : true,
+    "toxicityDefense" : true,
+    "trendAdjustment" : false,
+    "weightedTouch" : true,
+    "directionalDefense" : true,
+    "toxicitySizing" : true,
+    "empiricalAdverseSelection" : false,
+    "preserveQueue" : true,
+    "maximumRetainedQuoteAge" : 10,
+    "symmetricDefense" : false
+  },
+  "summary" : {
+    "opponentWeights" : "REGIME_DRIVEN",
+    "opponentQuantityMultiplier" : 1.0,
+    "strategyOptions" : {
+      "inventorySkew" : true,
+      "volatilitySpread" : true,
+      "toxicityDefense" : true,
+      "trendAdjustment" : false,
+      "weightedTouch" : true,
+      "directionalDefense" : true,
+      "toxicitySizing" : true,
+      "empiricalAdverseSelection" : false,
+      "preserveQueue" : true,
+      "maximumRetainedQuoteAge" : 10,
+      "symmetricDefense" : false
+    },
+    "strategyParameters" : {
+      "baseSize" : 5,
+      "fixedHalfSpread" : 3.0,
+      "riskAversion" : 0.05,
+      "arrivalDecay" : 0.5
+    },
+    "markouts" : {
+      "horizonSteps" : 10,
+      "maturedFills" : 230,
+      "maturedVolume" : 503,
+      "censoredFills" : 1,
+      "grossCentsPerUnit" : 1.323061630218688,
+      "netCentsPerUnit" : 0.19980119284294234,
+      "selectionCentsPerUnit" : -3.3429423459244534
+    },
+    "marketModel" : {
+      "model" : "REFRESH_V1",
+      "cancellationProbability" : 0.1,
+      "externalTtl" : 30,
+      "repricingTicks" : 8,
+      "arrivalsPerStep" : 1,
+      "trendDirection" : null,
+      "competitorPlacementLatency" : null,
+      "competitorCancellationLatency" : null
+    },
+    "trendDirection" : 1,
+    "scheduler" : "DECISION_BEFORE_FLOW",
+    "exogenousPathSha256" : "fbd3d01a899574e06cb190b926c4078f44b7429475b6f0229d4b0b72486f8bc1",
+    "arrivalPolicy" : "CURRENT_TWO_SIDED_REFERENCE_AND_ORIGIN_AGE",
+    "economicMarkouts" : [ {
+      "side" : "BUY",
+      "horizon" : 1,
+      "matured" : 113,
+      "censored" : {
+        "INVALID_HORIZON_REFERENCE" : 5
+      }
+    }, {
+      "side" : "SELL",
+      "horizon" : 1,
+      "matured" : 105,
+      "censored" : {
+        "INVALID_HORIZON_REFERENCE" : 8
+      }
+    }, {
+      "side" : "BUY",
+      "horizon" : 5,
+      "matured" : 112,
+      "censored" : {
+        "INVALID_HORIZON_REFERENCE" : 6
+      }
+    }, {
+      "side" : "SELL",
+      "horizon" : 5,
+      "matured" : 106,
+      "censored" : {
+        "TERMINAL_CENSORING" : 1,
+        "INVALID_HORIZON_REFERENCE" : 6
+      }
+    }, {
+      "side" : "BUY",
+      "horizon" : 10,
+      "matured" : 111,
+      "censored" : {
+        "INVALID_HORIZON_REFERENCE" : 7
+      }
+    }, {
+      "side" : "SELL",
+      "horizon" : 10,
+      "matured" : 106,
+      "censored" : {
+        "TERMINAL_CENSORING" : 1,
+        "INVALID_HORIZON_REFERENCE" : 6
+      }
+    }, {
+      "side" : "BUY",
+      "horizon" : 25,
+      "matured" : 115,
+      "censored" : {
+        "TERMINAL_CENSORING" : 1,
+        "INVALID_HORIZON_REFERENCE" : 2
+      }
+    }, {
+      "side" : "SELL",
+      "horizon" : 25,
+      "matured" : 105,
+      "censored" : {
+        "TERMINAL_CENSORING" : 2,
+        "INVALID_HORIZON_REFERENCE" : 6
+      }
+    } ],
+    "quoteOutcomes" : {
+      "ordersWithFills" : 224,
+      "admittedOrders" : 750
+    },
+    "empiricalEstimator" : [ {
+      "side" : "BUY",
+      "index" : 0,
+      "count" : 0,
+      "sumAdverse2" : 0,
+      "sideCount" : 111,
+      "predictionCents" : 7.13963963963964
+    }, {
+      "side" : "BUY",
+      "index" : 1,
+      "count" : 3,
+      "sumAdverse2" : 21,
+      "sideCount" : 111,
+      "predictionCents" : 6.664904034469252
+    }, {
+      "side" : "BUY",
+      "index" : 2,
+      "count" : 88,
+      "sumAdverse2" : 858,
+      "sideCount" : 111,
+      "predictionCents" : 5.294377711044378
+    }, {
+      "side" : "BUY",
+      "index" : 3,
+      "count" : 1,
+      "sumAdverse2" : 19,
+      "sideCount" : 111,
+      "predictionCents" : 7.252037752037753
+    }, {
+      "side" : "BUY",
+      "index" : 4,
+      "count" : 19,
+      "sumAdverse2" : 687,
+      "sideCount" : 111,
+      "predictionCents" : 12.469045969045968
+    }, {
+      "side" : "SELL",
+      "index" : 0,
+      "count" : 0,
+      "sumAdverse2" : 0,
+      "sideCount" : 106,
+      "predictionCents" : 6.429245283018868
+    }, {
+      "side" : "SELL",
+      "index" : 1,
+      "count" : 1,
+      "sumAdverse2" : 46,
+      "sideCount" : 106,
+      "predictionCents" : 7.218328840970351
+    }, {
+      "side" : "SELL",
+      "index" : 2,
+      "count" : 98,
+      "sumAdverse2" : 897,
+      "sideCount" : 106,
+      "predictionCents" : 4.8905500479693
+    }, {
+      "side" : "SELL",
+      "index" : 3,
+      "count" : 7,
+      "sumAdverse2" : 420,
+      "sideCount" : 106,
+      "predictionCents" : 12.540181691125087
+    }, {
+      "side" : "SELL",
+      "index" : 4,
+      "count" : 0,
+      "sumAdverse2" : 0,
+      "sideCount" : 106,
+      "predictionCents" : 6.429245283018868
+    } ],
+    "directionalMarkoutDiagnostics" : [ {
+      "axis" : "side",
+      "bucket" : "BUY",
+      "fills" : 111,
+      "adverseFills" : 72,
+      "quantity" : 238,
+      "meanSelectionCents" : -3.630630630630631,
+      "medianSelectionCents" : -3.5,
+      "quantityWeightedSelectionCents" : -2.6281512605042017,
+      "meanPredictedAdverseCents" : 5.531371747929583,
+      "meanGrossCents" : 0.21171171171171171,
+      "medianGrossCents" : 0.0,
+      "meanNetCents" : -0.9204204204204206,
+      "medianNetCents" : -1.0
+    }, {
+      "axis" : "toxicity",
+      "bucket" : "0",
+      "fills" : 172,
+      "adverseFills" : 113,
+      "quantity" : 387,
+      "meanSelectionCents" : -3.2267441860465116,
+      "medianSelectionCents" : -3.0,
+      "quantityWeightedSelectionCents" : -2.590439276485788,
+      "meanPredictedAdverseCents" : 5.1074984334336255,
+      "meanGrossCents" : 1.127906976744186,
+      "medianGrossCents" : 0.0,
+      "meanNetCents" : -0.00484496124031003,
+      "medianNetCents" : -1.0
+    }, {
+      "axis" : "imbalance",
+      "bucket" : "2",
+      "fills" : 186,
+      "adverseFills" : 111,
+      "quantity" : 409,
+      "meanSelectionCents" : -1.282258064516129,
+      "medianSelectionCents" : -2.0,
+      "quantityWeightedSelectionCents" : -0.773838630806846,
+      "meanPredictedAdverseCents" : 4.593179890956647,
+      "meanGrossCents" : 2.360215053763441,
+      "medianGrossCents" : 1.5,
+      "meanNetCents" : 1.2267025089605734,
+      "medianNetCents" : 0.3333333333333333
+    }, {
+      "axis" : "predictedAdverseCents",
+      "bucket" : "0",
+      "fills" : 40,
+      "adverseFills" : 27,
+      "quantity" : 91,
+      "meanSelectionCents" : -3.025,
+      "medianSelectionCents" : -2.5,
+      "quantityWeightedSelectionCents" : -2.9175824175824174,
+      "meanPredictedAdverseCents" : 0.0,
+      "meanGrossCents" : -0.2875,
+      "medianGrossCents" : -0.75,
+      "meanNetCents" : -1.4083333333333334,
+      "medianNetCents" : -1.75
+    }, {
+      "axis" : "side",
+      "bucket" : "SELL",
+      "fills" : 106,
+      "adverseFills" : 63,
+      "quantity" : 239,
+      "meanSelectionCents" : -3.7122641509433962,
+      "medianSelectionCents" : -2.0,
+      "quantityWeightedSelectionCents" : -4.179916317991632,
+      "meanPredictedAdverseCents" : 4.67733127143044,
+      "meanGrossCents" : 1.2311320754716981,
+      "medianGrossCents" : 1.5,
+      "meanNetCents" : 0.09748427672955974,
+      "medianNetCents" : 0.5
+    }, {
+      "axis" : "imbalance",
+      "bucket" : "4",
+      "fills" : 19,
+      "adverseFills" : 15,
+      "quantity" : 43,
+      "meanSelectionCents" : -16.657894736842106,
+      "medianSelectionCents" : -18.5,
+      "quantityWeightedSelectionCents" : -16.023255813953487,
+      "meanPredictedAdverseCents" : 9.08158691609844,
+      "meanGrossCents" : -6.447368421052632,
+      "medianGrossCents" : -8.0,
+      "meanNetCents" : -7.587719298245615,
+      "medianNetCents" : -9.0
+    }, {
+      "axis" : "toxicity",
+      "bucket" : "1",
+      "fills" : 31,
+      "adverseFills" : 14,
+      "quantity" : 68,
+      "meanSelectionCents" : -7.354838709677419,
+      "medianSelectionCents" : 0.5,
+      "quantityWeightedSelectionCents" : -9.580882352941176,
+      "meanPredictedAdverseCents" : 5.369747301267309,
+      "meanGrossCents" : -2.161290322580645,
+      "medianGrossCents" : 3.5,
+      "meanNetCents" : -3.2903225806451615,
+      "medianNetCents" : 2.5
+    }, {
+      "axis" : "toxicity",
+      "bucket" : "2",
+      "fills" : 14,
+      "adverseFills" : 8,
+      "quantity" : 22,
+      "meanSelectionCents" : -0.9642857142857143,
+      "medianSelectionCents" : -2.25,
+      "quantityWeightedSelectionCents" : 1.3409090909090908,
+      "meanPredictedAdverseCents" : 4.630534421567093,
+      "meanGrossCents" : 1.9285714285714286,
+      "medianGrossCents" : -0.75,
+      "meanNetCents" : 0.7857142857142857,
+      "medianNetCents" : -1.75
+    }, {
+      "axis" : "imbalance",
+      "bucket" : "1",
+      "fills" : 4,
+      "adverseFills" : 3,
+      "quantity" : 8,
+      "meanSelectionCents" : -7.625,
+      "medianSelectionCents" : -5.25,
+      "quantityWeightedSelectionCents" : -7.625,
+      "meanPredictedAdverseCents" : 7.763609247300979,
+      "meanGrossCents" : -3.0,
+      "medianGrossCents" : -1.75,
+      "meanNetCents" : -4.125,
+      "medianNetCents" : -2.75
+    }, {
+      "axis" : "predictedAdverseCents",
+      "bucket" : "4+",
+      "fills" : 174,
+      "adverseFills" : 106,
+      "quantity" : 380,
+      "meanSelectionCents" : -3.7385057471264367,
+      "medianSelectionCents" : -2.5,
+      "quantityWeightedSelectionCents" : -3.444736842105263,
+      "meanPredictedAdverseCents" : 6.316918018365748,
+      "meanGrossCents" : 1.0833333333333333,
+      "medianGrossCents" : 1.25,
+      "meanNetCents" : -0.04597701149425277,
+      "medianNetCents" : 0.08333333333333333
+    }, {
+      "axis" : "predictedAdverseCents",
+      "bucket" : "[2,4)",
+      "fills" : 3,
+      "adverseFills" : 2,
+      "quantity" : 6,
+      "meanSelectionCents" : -8.333333333333334,
+      "medianSelectionCents" : -18.5,
+      "quantityWeightedSelectionCents" : -8.333333333333334,
+      "meanPredictedAdverseCents" : 3.545214532056637,
+      "meanGrossCents" : -7.666666666666667,
+      "medianGrossCents" : -18.0,
+      "meanNetCents" : -9.166666666666666,
+      "medianNetCents" : -19.5
+    }, {
+      "axis" : "imbalance",
+      "bucket" : "3",
+      "fills" : 8,
+      "adverseFills" : 6,
+      "quantity" : 17,
+      "meanSelectionCents" : -26.375,
+      "medianSelectionCents" : -8.5,
+      "quantityWeightedSelectionCents" : -32.8235294117647,
+      "meanPredictedAdverseCents" : 6.4804163348498545,
+      "meanGrossCents" : -18.8125,
+      "medianGrossCents" : -2.5,
+      "meanNetCents" : -19.916666666666668,
+      "medianNetCents" : -3.75
+    } ],
+    "candidateParameters" : {
+      "betaW" : 1.0,
+      "betaU" : 0.0,
+      "inventoryCoefficient" : 0.24,
+      "volatilityCoefficient" : 1.5,
+      "latencyCoefficient" : 0.2,
+      "defenseCoefficient" : 12.0,
+      "minHalfSpread" : 4.0,
+      "maxHalfSpread" : 100.0,
+      "baseQuantity" : 3
+    },
+    "marketObservation" : {
+      "bestBid" : 9952,
+      "bestAsk" : 9956,
+      "bidQuantity" : 39,
+      "askQuantity" : 17,
+      "imbalance" : 0.048458149779735685,
+      "step" : 2000,
+      "eventSequence" : 35363,
+      "reference" : {
+        "doubledCents" : 19908,
+        "observedStep" : 2000,
+        "eventSequence" : 35363,
+        "valid" : true,
+        "source" : "PUBLIC_TOUCH"
+      }
+    },
+    "publicAttribution" : {
+      "initialMarkedEquity2" : 3000000,
+      "markedEquity2" : 2994288,
+      "cash" : 989490,
+      "inventory" : 51,
+      "reference2" : 19908,
+      "executionEdge2" : 4720,
+      "inventoryRevaluation2" : -9298,
+      "fees2" : 1134,
+      "netPnl2" : -5712,
+      "fundedInventoryCarry2" : -4600,
+      "activeInventoryCarry2" : -4698,
+      "excessVsFundedHold2" : -1112,
+      "residual2" : 0,
+      "legacyEquityBridge2" : 0
+    },
+    "exogenousAttribution" : {
+      "initialMarkedEquity2" : 3000000,
+      "markedEquity2" : 2994288,
+      "cash" : 989490,
+      "inventory" : 51,
+      "reference2" : 19908,
+      "executionEdge2" : 1761,
+      "inventoryRevaluation2" : -6339,
+      "fees2" : 1134,
+      "netPnl2" : -5712,
+      "fundedInventoryCarry2" : -4600,
+      "activeInventoryCarry2" : -1739,
+      "excessVsFundedHold2" : -1112,
+      "residual2" : 0,
+      "legacyEquityBridge2" : 0
+    },
+    "carriedReferenceFills" : 0,
+    "detection" : {
+      "threshold" : 0.55,
+      "positiveLabel" : "INFORMED synthetic behavior only; post-step score; no prediction claim",
+      "truePositives" : 0,
+      "falsePositives" : 19,
+      "trueNegatives" : 1741,
+      "falseNegatives" : 240,
+      "precision" : 0.0,
+      "recall" : 0.0
+    },
+    "meanAbsoluteActiveInventory" : 4.336,
+    "averageInventory" : 49.528,
+    "nearLimitFraction" : 0.0,
+    "fillRatioDefinition" : "execution records / order attempts; may exceed one under partial fills",
+    "executionRecordsPerOrderAttempt" : 0.30394736842105263,
+    "fillRatio" : 0.30394736842105263,
+    "completedSteps" : 2000,
+    "stoppedEarly" : false,
+    "initialEquity" : 1500000,
+    "finalEquity" : 1497144,
+    "pnl" : -2856,
+    "grossPnl" : -2289,
+    "buyAndHoldPnl" : -2300,
+    "excessPnlOverBuyAndHold" : -556,
+    "spreadCaptureCentsPerUnit" : 4.673267326732673,
+    "maxInventory" : 61,
+    "realizedPnl" : -2850,
+    "unrealizedPnl" : 561,
+    "fees" : 567,
+    "maxDrawdown" : 0.010207014476476473,
+    "fills" : 231,
+    "volume" : 505,
+    "acceptedOrderQuantity" : 1687,
+    "fillRate" : 0.2993479549496147,
+    "fillRateDefinition" : "filled units / all admitted order units, including subsequently canceled remainder",
+    "orders" : 760,
+    "cancellations" : 531,
+    "retainedQuotes" : 40,
+    "exchangeSubmissions" : 23641,
+    "exchangeExecutions" : 3169,
+    "opposingArrivals" : 2000,
+    "retainedOrderIds" : 23641,
+    "retainedExecutionIds" : 231,
+    "pendingEconomicLabels" : 0,
+    "retainedAuditEvents" : 100,
+    "rejections" : 10,
+    "inventory" : 51,
+    "meanSpread" : 4.803053435114504,
+    "sharpe" : -0.2885651117590608,
+    "sharpeDefinition" : "equity-change mean / sample SD * sqrt(steps); Sharpe-like diagnostic, not conventional annualized percentage-return Sharpe",
+    "invariantsVerified" : true,
+    "historySamples" : 1001,
+    "riskStatus" : "OK"
+  },
+  "simulationRuntimeMs" : 263.215238,
+  "stepsPerSecond" : 7598.344287347072,
+  "deterministicReplay" : true
+}
+Saved /tmp/amme-release-r2-checkout/runs/sample.json
