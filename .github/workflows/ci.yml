@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
         with:
           distribution: temurin
-          java-version: '21.0.12.1+1'
+          java-version: '21'
           cache: maven
       - run: make run
       - run: python3 scripts/check_submission.py
