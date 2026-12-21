@@ -2,10 +2,6 @@
 
 Adversarial Market-Making Engine is a local research terminal for testing market-making strategies against a deterministic synthetic exchange, with risk checks and financial attribution kept in the Java engine. AMME remains the repository acronym in package names and historical experiment artifacts.
 
-**Candidate:** Navdha Sharma · 23BCT0133 · VIT Vellore<br>
-**Assessment:** Yubi Engineering Campus Challenge · Problem 3 — Adversarial Market-Making Agent<br>
-**Repository:** [NavdhaSharma02/ADVERSARIAL-MARKET-MAKING-ENGINE](https://github.com/NavdhaSharma02/ADVERSARIAL-MARKET-MAKING-ENGINE)
-
 ![Adversarial Market-Making Engine trading overview from the local simulation dashboard](deliverables/screenshots/01-trading-overview.png)
 
 *The dashboard shows simulated exchange data. It is not a live trading application.*
